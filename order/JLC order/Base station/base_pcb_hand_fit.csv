@@ -4,16 +4,16 @@ C2,100n,0603 X7R,C1591,top,,
 C3,22u,1206 X5R 10 V,C12891,top,,
 C4,22u,1206 X5R 10 V,C12891,top,,
 C5,22u,1206 X5R 10 V,C12891,top,,
-C6,1u,0603 X5R 10 V,C15849,top,,
+C6,1u,0603 X5R 10 V,C128624,top,,"Yageo 1 uF X5R 50 V 0603: same value, higher voltage rating. Sold in multiples of 20."
 C7,10u,0603 X5R 10 V,C19702,top,,
 C8,22u,1206 X5R 10 V,C12891,top,,
 C9,47u,1206 X5R 6.3 V,C96123,top,,
 C10,10u,0603 X5R 10 V,C19702,top,,
 C11,100n,0603 X7R,C1591,top,,
-C14,100p,0603 C0G 50 V,C14858,top,,
+C14,100p,0603 C0G 50 V,C1635,top,,"FH 0603CG101J500NT: 100 pF C0G 50 V, the same spec as the Samsung part."
 C15,100n,0603 X7R,C1591,top,,
-C16,100p,0603 C0G 50 V,C14858,top,,
-C17,100p,0603 C0G 50 V,C14858,top,,
+C16,100p,0603 C0G 50 V,C1635,top,,"FH 0603CG101J500NT: 100 pF C0G 50 V, the same spec as the Samsung part."
+C17,100p,0603 C0G 50 V,C1635,top,,"FH 0603CG101J500NT: 100 pF C0G 50 V, the same spec as the Samsung part."
 C19,100n,0603 X7R,C1591,top,,
 C20,10u,0603 X5R 10 V,C19702,top,,
 C21,10n,0603 X7R,C1589,top,,
@@ -37,11 +37,11 @@ D3,SMAJ26A,SMAJ26A,C19077543,top,,
 D4,green,Lite-On LTST-C191KGKT,C125098,top,,
 ENC1,EC11,"EC11 encoder with push switch, 20 mm shaft",C470742,top,,Alps EC11E09244BS (push switch)
 FB1,0R,0603 0R (or Murata BLM18PG121SN1D),C21189,top,,0R link
-J1,DC 7-24 V,"CUI PJ-063AH (5.5 x 2.1 mm, centre +)",C22434582,top,,
+J1,DC 7-24 V,"CUI PJ-063AH (5.5 x 2.1 mm, centre +)",C52125078,top,,"WARNING: JXTCONN DC-007B-20 does NOT fit this footprint. Its pins are round holes in a different layout from the PJ-063AH slots and locating peg. Fit the CUI PJ-063AH (C22434582, in stock 2 Dec 2026) instead."
 J2,Antenna A,"Molex 73251-2120 SMA edge-mount jack, 1.6 mm board",C22467594,top,,"MyAntenna A-SMA-KE-13.5A edge SMA: same pads as the Molex footprint, a fifth of the price"
 J3,Antenna B,"Molex 73251-2120 SMA edge-mount jack, 1.6 mm board",C22467594,top,,"MyAntenna A-SMA-KE-13.5A edge SMA: same pads as the Molex footprint, a fifth of the price"
 J5,OLED,"1x4 female socket for a 1.3 in 128x64 I2C OLED module (SH1106, address 0x3C)",C2718488,top,,1x4 female socket (the OLED module: elsewhere)
-L1,4.7u,"4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)",C1330726,top,,Bourns SRN4018TA-4R7M
+L1,4.7u,"4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)",C50198663,top,,"YOUCHI HNRT4018-4R7M: same 4 x 4 mm size and pads as the Bourns. Rated 2.0 A rms / 2.2 A saturation, 96 mOhm (Bourns: 2.5 A, 70 mOhm); enough for the base station load."
 L2,0,0603 0R or RF inductor,C21189,top,,0R until tuned
 LED1,WS2812B-Mini,Worldsemi WS2812B-Mini-V3J,C22371519,top,,
 LED2,WS2812B-Mini,Worldsemi WS2812B-Mini-V3J,C22371519,top,,
@@ -79,4 +79,4 @@ U3,TLV75733,TI TLV75733PDBVR,C485517,top,,
 U4,LR2021,Elecrow LR2021 module (LMM16121D),,top,"Elecrow (elecrow.com), LR2021 LoRa module",
 U5,PE4259,pSemi PE4259-63,C48031087,top,,
 U6,TCA9555PWR,TI TCA9555PWR,C465732,top,,
-U7,74AHCT1G125,74AHCT1G125 (SOT-23-5),C7484,top,,TI SN74AHCT1G125DBVR
+U7,74AHCT1G125,74AHCT1G125 (SOT-23-5),C12494,top,,"Nexperia 74AHCT1G125GV (SOT-753, the same 5-pin SOT-23 package and pinout as the TI part). Swapped in for the TI part in the order."

@@ -5,7 +5,7 @@ C22843,100,0603WAF1501T5E,1.5k 0603 1%,2,2131200,100,100,0.0029,0.29,Beltpack ma
 C22775,100,0603WAF1000T5E,100 0603 1%,4,1210700,100,100,0.0034,0.34,Beltpack main R37; Beltpack main R35,
 C25803,100,0603WAF1003T5E,100k 0603 1%,17,9070700,100,100,0.0043,0.43,Beltpack main R38; Beltpack main R36; Beltpack main R8; Beltpack main R33; Beltpack main R6; Beltpack main R7; Beltpack main R11; Beltpack main R17; Base station R8,
 C1591,100,CL10B104KB8NNNC,100n 0603 X7R,37,3541100,100,100,0.0107,1.07,Beltpack main C22; Beltpack main C26; Beltpack main C24; Beltpack main C9; Beltpack main C13; Beltpack main C7; Beltpack main C40; Beltpack main C17; Beltpack main C41; Beltpack top C1; Base station C19; Base station C28; Base station C35; Base station C15; Base station C32; Base station C2; Base station C37; Base station C36; Base station C25; Base station C26; Base station C30; Base station C33; Base station C29; Base station C27; Base station C11; Base station C34; Base station C31,replaces JLC's C14663 (not stocked at LCSC)
-C14858,50,CL10C101JB8NNNC,100p 0603 C0G 50 V,9,1373150,50,50,0.0119,0.59,Beltpack main C18; Beltpack main C16; Beltpack main C19; Base station C17; Base station C14; Base station C16,
+C1635,20,0603CG101J500NT,100p 0603 C0G 50 V,9,607880,20,20,0.0066,0.13,Beltpack main C18; Beltpack main C16; Beltpack main C19; Base station C17; Base station C14; Base station C16,"FH 0603CG101J500NT: 100 pF C0G 50 V, the same spec as the Samsung part."
 C15008,10,CL31A107MQHNNNE,100u 1206 X5R 6.3 V,4,1120280,10,10,0.1573,1.57,Beltpack main C36; Beltpack main C35,
 C25804,100,0603WAF1002T5E,10k 0603 1%,29,1541900,100,100,0.0031,0.31,Beltpack main R31; Beltpack main R12; Beltpack main R30; Beltpack main R9; Beltpack top R19; Beltpack top R13; Beltpack top R17; Beltpack top R16; Beltpack top R15; Beltpack top R20; Beltpack top R14; Beltpack top R18; Beltpack top R9; Base station R12; Base station R11; Base station R13,
 C1589,50,CL10B103KB8NNNC,10n 0603 X7R,12,1781850,50,50,0.0107,0.54,Beltpack main C39; Beltpack top C8; Beltpack top C10; Beltpack top C9; Beltpack top C11; Base station C21; Base station C22,replaces JLC's C57112 (not stocked at LCSC)
@@ -14,14 +14,14 @@ C33546013,5,HGC1206R7106K500NSPJ,10u 1206 X7R 50 V,1,127070,5,5,0.1732,0.87,Base
 C136701,10,K2-1103DP-Q4SW-04,12 x 12 mm tactile switch with round cap,4,12060,5,5,0.1163,1.16,Base station SW2; Base station SW1; Base station SW3; Base station SW4,"HRO K2-1103DP, 12 x 12 x 12 mm"
 C22809,100,0603WAF1502T5E,15k 0603 1%,2,4153971,100,100,0.0041,0.41,Beltpack top R1,
 C21190,100,0603WAF1001T5E,1k 0603 1%,7,5604700,100,100,0.0024,0.24,Beltpack main R18; Beltpack main R19; Base station R9; Base station R3; Base station R10,
-C15849,50,CL10A105KB8NNNC,1u 0603 X5R 10 V,23,104800,50,50,0.02,1.0,Beltpack main C38; Beltpack main C30; Beltpack main C29; Beltpack main C37; Beltpack main C10; Beltpack main C4; Beltpack top C7; Beltpack top C3; Beltpack top C13; Beltpack top C14; Beltpack top C2; Base station C6,
+C128624,40,CC0603KRX5R9BB105,1u 0603 X5R 10 V,23,49660,20,20,0.0282,1.13,Beltpack main C38; Beltpack main C30; Beltpack main C29; Beltpack main C37; Beltpack main C10; Beltpack main C4; Beltpack top C7; Beltpack top C3; Beltpack top C13; Beltpack top C14; Beltpack top C2; Base station C6,"Yageo 1 uF X5R 50 V 0603: same value, higher voltage rating. Sold in multiples of 20."
 C2718488,10,2.54-1*4P,"1x4 female socket for a 1.3 in 128x64 I2C OLED module (SH1106, address 0x3C)",1,110420,10,10,0.1193,1.19,Base station J5,1x4 female socket (the OLED module: elsewhere)
 C4190,100,0603WAF2201T5E,2.2k 0603 1%,2,2960500,100,100,0.0026,0.26,Beltpack main R32,
 C12891,20,CL31A226KAHNNNE,22u 1206 X5R 10 V,8,101120,20,20,0.1702,3.4,Beltpack main C3; Beltpack main C6; Base station C3; Base station C5; Base station C4; Base station C8,
 C282138,5,204-15UTC/S400-X9-L,"3 mm white LED, 20 mA",2,19725,5,5,0.184,0.92,Beltpack main D10,"Everlight 204-15UTC, white, 3 mm"
 C23140,100,0603WAF330JT5E,33 0603 1%,1,2019000,100,100,0.0034,0.34,Base station R14,
 C4216,100,0603WAF3302T5E,33k 0603 1%,2,2417200,100,100,0.003,0.3,Beltpack main R10,
-C1330726,5,SRN4018TA-4R7M,"4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)",1,5070,5,5,0.5112,2.56,Base station L1,Bourns SRN4018TA-4R7M
+C50198663,10,HNRT4018-4R7M,"4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)",1,240,10,10,0.0825,0.83,Base station L1,"YOUCHI HNRT4018-4R7M: same 4 x 4 mm size and pads as the Bourns. Rated 2.0 A rms / 2.2 A saturation, 96 mOhm (Bourns: 2.5 A, 70 mOhm); enough for the base station load."
 C23162,100,0603WAF4701T5E,4.7k 0603 1%,4,3267000,100,100,0.004,0.4,Beltpack top R11; Beltpack top R10,
 C19666,10,CL10A475KO8NNNC,4.7u 0603 X5R 10 V,8,1511720,10,10,0.0245,0.24,Beltpack main C23; Beltpack main C28; Beltpack main C27; Beltpack top C6,
 C69335,10,CL10A475KA8NQNC,4.7u 0603 X5R 25 V,4,739130,10,10,0.0618,0.61,Beltpack top C4; Beltpack top C5,
@@ -32,7 +32,7 @@ C25196,100,0603WAF560JT5E,56 0603 1%,2,413900,100,100,0.0039,0.39,Beltpack main 
 C23203,100,0603WAF5603T5E,560k 0603 1%,2,120900,100,100,0.0021,0.21,Beltpack top R12,
 C2837523,20,KH-6X6X13H-TJ,"6 x 6 mm tactile switch, 13 mm tall",2,10300,20,20,0.0309,0.61,Base station SW5; Base station SW6,Kinghelm KH-6X6X13H-TJ
 C4260,100,0603WAF6201T5E,6.2k 0603 1%,2,435400,100,100,0.0033,0.33,Beltpack main R4,
-C7484,5,SN74AHCT1G125DBVR,74AHCT1G125 (SOT-23-5),1,17090,5,5,0.1446,0.73,Base station U7,TI SN74AHCT1G125DBVR
+C12494,5,"74AHCT1G125GV,125",74AHCT1G125 (SOT-23-5),1,2410,5,5,0.315,1.57,Base station U7,"Nexperia 74AHCT1G125GV (SOT-753, the same 5-pin SOT-23 package and pinout as the TI part). Swapped in for the TI part in the order."
 C20917,5,AO3400A,AOS AO3400A,4,600305,5,5,0.1283,0.64,Beltpack main Q3; Beltpack main Q4,
 C15127,5,AO3401A,AOS AO3401A,2,524260,5,5,0.1386,0.69,Beltpack main Q1,
 C470704,4,EC11N1520402,Alps EC11N1520402,4,288,1,1,1.8925,7.56,Beltpack top ENC2; Beltpack top ENC1,"Alps EC11, no switch, 30 detents / 15 pulses; fits the PEC12R footprint"
@@ -40,8 +40,8 @@ C110293,5,SKRTLAE010,Alps SKRTLAE010,2,36285,5,5,0.2059,1.03,Beltpack main SW1,
 C2682616,3,MAX17048G+T10,Analog MAX17048G+T10,2,22755,1,1,3.0233,9.07,Beltpack main U4,
 C496579,2,BW915JWX105-10KJ,"Antenna, 915 MHz rubber whip, SMA male, 105 mm",2,480,1,1,1.5128,3.03,Base station J2/J3 (off board),BAT WIRELESS BW915JWX105-10KJ
 C8598,20,B5819W SL,B5819W (SOD-123),2,231980,20,20,0.0379,0.76,Beltpack main D12,Dock power diode
-C2689510,15,PTS815SJM250SMTRLFS,C&K PTS815 SJM 250 SMTR LFS,14,25660,5,5,0.3469,5.21,Beltpack main SW2; Beltpack main SW4; Beltpack main SW3; Beltpack top SW2; Beltpack top SW4; Beltpack top SW1; Beltpack top SW3,
-C22434582,1,PJ-063AH,"CUI PJ-063AH (5.5 x 2.1 mm, centre +)",1,334,1,1,3.9471,3.95,Base station J1,
+C2910647,20,YTS815SJM,C&K PTS815 SJM 250 SMTR LFS,14,730,10,10,0.1085,2.17,Beltpack main SW2; Beltpack main SW4; Beltpack main SW3; Beltpack top SW2; Beltpack top SW4; Beltpack top SW1; Beltpack top SW3,"YIYUAN YTS815SJM, a PTS815 clone (180 gf): same 4.2 x 3.2 x 2.5 mm body, same 2.15 mm pad pitch, same pins joined. Fits either way round; never turned 90 degrees (it would read as always pressed)."
+C52125078,1,DC-007B-20,"CUI PJ-063AH (5.5 x 2.1 mm, centre +)",1,103,1,1,1.1963,1.2,Base station J1,"WARNING: JXTCONN DC-007B-20 does NOT fit this footprint. Its pins are round holes in a different layout from the PJ-063AH slots and locating peg. Fit the CUI PJ-063AH (C22434582, in stock 2 Dec 2026) instead."
 C2071056,1,AP63205WU-7,Diodes AP63205WU-7,1,29996,1,1,0.6671,0.67,Base station U2,
 C7502694,50,BAT54WS,Diodes BAT54WS,6,114100,50,50,0.0183,0.92,Beltpack main D11; Beltpack main D3; Beltpack main D2,any BAT54WS
 C470742,1,EC11E09244BS,"EC11 encoder with push switch, 20 mm shaft",1,3587,1,1,3.3265,3.33,Base station ENC1,Alps EC11E09244BS (push switch)
@@ -49,10 +49,10 @@ C2913201,2,ESP32-S3-WROOM-1-N8R8,Espressif ESP32-S3-WROOM-1-N8R8,2,3870,1,1,7.27
 C165948,5,TYPE-C-31-M-12,GCT USB4105-GF-A,2,273725,5,5,0.2703,1.36,Beltpack main J1,HRO TYPE-C-31-M-12: same land pattern; the GCT part is out of stock
 C88374,5,U.FL-R-SMT-1(80),Hirose U.FL-R-SMT-1(10),4,71905,5,5,0.1723,0.86,Beltpack main J5; Beltpack main J6,"U.FL-R-SMT-1(80), same part, bigger reel"
 C158012,20,B2B-XH-A(LF)(SN),JST B2B-XH-A(LF)(SN),2,241293,20,10,0.0585,1.17,Beltpack main J11,"JST XH 2-pin battery input, pin 1 +"
-C495539,5,BM04B-SRSS-TBT(LF)(SN),JST BM04B-SRSS-TB(LF)(SN),2,7360,5,5,0.5109,2.56,Beltpack main J12,JST BM04B-SRSS-TBT: the same socket in other tape packaging (the -TB is out of stock)
-C160396,3,BM10B-SRSS-TB(LF)(SN),JST BM10B-SRSS-TB,2,43685,1,1,0.6311,1.89,Beltpack top J1,
-C160404,5,SM04B-SRSS-TB(LF)(SN),JST SM04B-SRSS-TB(LF)(SN),2,57650,5,5,0.31,1.54,Beltpack dock contacts J5,Dock socket on the main board (J12)
-C160409,3,SM10B-SRSS-TB(LF)(SN),JST SM10B-SRSS-TB,2,78802,1,1,0.6225,1.87,Beltpack main J4,
+C42382838,5,W1001130-4PW2431,JST BM04B-SRSS-TB(LF)(SN),2,7195,5,5,0.0825,0.41,Beltpack main J12,"HMTCONN W1001130-4PW2431, a JST SH clone: both JST BM04B versions (-TB, -TBT) are out of stock. Narrower housing: centre its solder tabs on the pads, not the body on the outline."
+C53895871,5,1.0-P-10PB-RX-0,JST BM10B-SRSS-TB,2,1495,5,5,0.1547,0.77,Beltpack top J1,"GUOCONN 1.0-P-10PB-RX-0, a JST SH clone: its land pattern matches the BM10B footprint within about 0.1 mm."
+C2919605,10,1.0K-BH-4PWB,JST SM04B-SRSS-TB(LF)(SN),2,2930,10,10,0.0761,0.76,Beltpack dock contacts J5,"HDGC 1.0K-BH-4PWB, a JST SH clone: same land pattern as the JST SM04B. The cable from main board J12 plugs in here."
+C54803290,5,JXT-SH1.0-10PWB-P43,JST SM10B-SRSS-TB,2,925,5,5,0.138,0.69,Beltpack main J4,"JXTCONN JXT-SH1.0-10PWB-P43, a JST SH clone with a narrower housing: its tabs sit 0.2 mm inside the pad centres. Centre the tabs on the pads, not the body on the outline."
 C125098,60,LTST-C191KGKT,Lite-On LTST-C191KGKT,1,104460,50,20,0.0332,1.99,Base station D4,
 C458749,20,LTST-C19HE1WT,Lite-On LTST-C19HE1WT,12,80597,10,10,0.1048,2.1,Beltpack top D4; Beltpack top D3; Beltpack top D5; Beltpack top D6; Beltpack top D2; Beltpack top D1,
 C19330,50,BLM18AG601SN1D,Murata BLM18PG601SN1D,2,561800,50,50,0.0174,0.87,Beltpack main FB1,600R 0603 bead (any 600R at 100 MHz)

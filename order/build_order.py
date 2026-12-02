@@ -9,7 +9,7 @@ import os, sys, csv, json, re, math, pickle, shutil, importlib.util
 os.environ.setdefault("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 import pcbnew
 FX = 1.43   # USD -> AUD (Wise mid-market, 30 Oct 2026); LCSC and JLC prices are listed in USD
-HAND_SUB = {"C14663": "C1591", "C57112": "C1589", "C1002": "C19330", "C470892": "C48031087"}   # PE4259: LCSC has none; ZHHXDZ HX4259-63-ST is pin- and logic-identical   # JLC-only or out of stock at LCSC: same value, LCSC stock
+HAND_SUB = {"C14858": "C1635", "C15849": "C128624", "C14663": "C1591", "C57112": "C1589", "C1002": "C19330", "C470892": "C48031087"}   # PE4259: LCSC has none; ZHHXDZ HX4259-63-ST is pin- and logic-identical   # JLC-only or out of stock at LCSC: same value, LCSC stock
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 IDX = pickle.load(open("/tmp/claude-0/-home-claude/9660d662-dc3d-52a1-975c-6584461bcbcb/scratchpad/jlc/idx.pkl", "rb"))
 ROT_DB = "/tmp/claude-0/-home-claude/9660d662-dc3d-52a1-975c-6584461bcbcb/scratchpad/ext/JLCKicadTools/jlc_kicad_tools/cpl_rotations_db.csv"
@@ -44,21 +44,21 @@ MPN = {
     "600R 0603 ferrite bead (Sunlord GZ1608D601TF or equal)": ("C1002", ""),
     "0603 0R (or Murata BLM18PG121SN1D)": ("C21189", "0R link"), "0603 0R or RF inductor": ("C21189", "0R until tuned"),
     "GCT USB4105-GF-A": ("C165948", "HRO TYPE-C-31-M-12: same land pattern; the GCT part is out of stock"),
-    "PJ-320D": ("C431535", "SHOU HAN PJ-320D: pads match the footprint"), "JST SM10B-SRSS-TB": ("C160409", ""),
+    "PJ-320D": ("C431535", "SHOU HAN PJ-320D: pads match the footprint"), "JST SM10B-SRSS-TB": ("C54803290", "JXTCONN JXT-SH1.0-10PWB-P43, a JST SH clone with a narrower housing: its tabs sit 0.2 mm inside the pad centres. Centre the tabs on the pads, not the body on the outline."),
     "Hirose U.FL-R-SMT-1(10)": ("C88374", "U.FL-R-SMT-1(80), same part, bigger reel"), "Alps SKRTLAE010": ("C110293", ""),
-    "C&K PTS815 SJM 250 SMTR LFS": ("C2689510", ""), "Lite-On LTST-C191KRKT": ("C125099", ""), "Lite-On LTST-C191KGKT": ("C125098", ""), "Lite-On LTST-C19HE1WT": ("C458749", ""), "TI LP5024RSMR": ("C427525", ""),
-    "Hirose FH12-30S-0.5SH(55)": ("C506793", ""), "JST BM10B-SRSS-TB": ("C160396", ""),
+    "C&K PTS815 SJM 250 SMTR LFS": ("C2910647", "YIYUAN YTS815SJM, a PTS815 clone (180 gf): same 4.2 x 3.2 x 2.5 mm body, same 2.15 mm pad pitch, same pins joined. Fits either way round; never turned 90 degrees (it would read as always pressed)."), "Lite-On LTST-C191KRKT": ("C125099", ""), "Lite-On LTST-C191KGKT": ("C125098", ""), "Lite-On LTST-C19HE1WT": ("C458749", ""), "TI LP5024RSMR": ("C427525", ""),
+    "Hirose FH12-30S-0.5SH(55)": ("C506793", ""), "JST BM10B-SRSS-TB": ("C53895871", "GUOCONN 1.0-P-10PB-RX-0, a JST SH clone: its land pattern matches the BM10B footprint within about 0.1 mm."),
     "3 mm white LED, 20 mA": ("C282138", "Everlight 204-15UTC, white, 3 mm"),
     "Diodes AP63205WU-7": ("C2071056", ""), "SS34 (SMA)": ("C8678", ""), "SMAJ26A": ("C19077543", ""),
-    "4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)": ("C1330726", "Bourns SRN4018TA-4R7M"),
+    "4.7 uH, 2.5 A, 4x4 mm (Bourns SRN4018-4R7M or equal)": ("C50198663", "YOUCHI HNRT4018-4R7M: same 4 x 4 mm size and pads as the Bourns. Rated 2.0 A rms / 2.2 A saturation, 96 mOhm (Bourns: 2.5 A, 70 mOhm); enough for the base station load."),
     "Xinyangze YZ08415060P-02": ("C7471674", "Xinyangze spring pin: 4.5 mm free, 4.0 working, 3.7 fully in; 0.8 mm tail in the 1.0 mm hole"),
     "Alps EC11N1520402": ("C470704", "Alps EC11, no switch, 30 detents / 15 pulses; fits the PEC12R footprint"),
     "JST B2B-XH-A(LF)(SN)": ("C158012", "JST XH 2-pin battery input, pin 1 +"),
-    "JST SM04B-SRSS-TB(LF)(SN)": ("C160404", "Dock socket on the main board (J12)"),
-    "JST BM04B-SRSS-TB(LF)(SN)": ("C495539", "JST BM04B-SRSS-TBT: the same socket in other tape packaging (the -TB is out of stock)"),
+    "JST SM04B-SRSS-TB(LF)(SN)": ("C2919605", "HDGC 1.0K-BH-4PWB, a JST SH clone: same land pattern as the JST SM04B. The cable from main board J12 plugs in here."),
+    "JST BM04B-SRSS-TB(LF)(SN)": ("C42382838", "HMTCONN W1001130-4PW2431, a JST SH clone: both JST BM04B versions (-TB, -TBT) are out of stock. Narrower housing: centre its solder tabs on the pads, not the body on the outline."),
     "B5819W (SOD-123)": ("C8598", "Dock power diode"),
-    "74AHCT1G125 (SOT-23-5)": ("C7484", "TI SN74AHCT1G125DBVR"), "Worldsemi WS2812B-Mini-V3J": ("C22371519", ""),
-    "Molex 73251-2120 SMA edge-mount jack, 1.6 mm board": ("C22467594", "MyAntenna A-SMA-KE-13.5A edge SMA: same pads as the Molex footprint, a fifth of the price"), "CUI PJ-063AH (5.5 x 2.1 mm, centre +)": ("C22434582", ""),
+    "74AHCT1G125 (SOT-23-5)": ("C12494", "Nexperia 74AHCT1G125GV (SOT-753, the same 5-pin SOT-23 package and pinout as the TI part). Swapped in for the TI part in the order."), "Worldsemi WS2812B-Mini-V3J": ("C22371519", ""),
+    "Molex 73251-2120 SMA edge-mount jack, 1.6 mm board": ("C22467594", "MyAntenna A-SMA-KE-13.5A edge SMA: same pads as the Molex footprint, a fifth of the price"), "CUI PJ-063AH (5.5 x 2.1 mm, centre +)": ("C52125078", "WARNING: JXTCONN DC-007B-20 does NOT fit this footprint. Its pins are round holes in a different layout from the PJ-063AH slots and locating peg. Fit the CUI PJ-063AH (C22434582, in stock 2 Dec 2026) instead."),
     "12 x 12 mm tactile switch with round cap": ("C136701", "HRO K2-1103DP, 12 x 12 x 12 mm"),
     "6 x 6 mm tactile switch, 13 mm tall": ("C2837523", "Kinghelm KH-6X6X13H-TJ"),
     "EC11 encoder with push switch, 20 mm shaft": ("C470742", "Alps EC11E09244BS (push switch)"),

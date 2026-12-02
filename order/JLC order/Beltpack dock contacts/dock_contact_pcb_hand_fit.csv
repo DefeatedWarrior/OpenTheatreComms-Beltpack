@@ -1,2 +1,2 @@
 Designator,Value,Part,LCSC Part #,Side,Other supplier,Note
-J5,To main J12,JST SM04B-SRSS-TB(LF)(SN),C160404,bottom,,Dock socket on the main board (J12)
+J5,To main J12,JST SM04B-SRSS-TB(LF)(SN),C2919605,bottom,,"HDGC 1.0K-BH-4PWB, a JST SH clone: same land pattern as the JST SM04B. The cable from main board J12 plugs in here."
