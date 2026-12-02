@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenTheatreComms Assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same bench as the Ghostlight Node guide: sticky board map on the left, step workbench on the right; stacked on phones.
+   Palette: bench paper + solder-flux amber over a solder-mask green board. */
+:root{
+  --bg:#f1f3ef; --surface:#fafbf8; --ink:#17201b; --muted:#59675f; --line:#d3dad4;
+  --accent:#b5530a; --accent-ink:#ffffff; --accent-soft:#f6e4d2; --ok:#1d7a4b; --ok-soft:#d9eee2; --warn:#c2410c;
+  --mask:#1c4e3c; --mask-edge:#0f2f24; --pad:#c9a24a; --part-idle:#7fb09b; --part-done:#cdeedd; --part-cur:#f0a43a; --label:#d9efe4;
+  --mark:#ffd27a; --share:#2f5f9e; --share-soft:#dde8f6;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1512; --surface:#16201b; --ink:#e5ece7; --muted:#92a39a; --line:#27342d;
+  --accent:#f0a43a; --accent-ink:#1a1204; --accent-soft:#3a2a12; --ok:#5fd29b; --ok-soft:#173a2a; --warn:#fb923c;
+  --mask:#173f31; --mask-edge:#0a2118; --share:#8db8ef; --share-soft:#1b2a3d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1512; --surface:#16201b; --ink:#e5ece7; --muted:#92a39a; --line:#27342d;
+  --accent:#f0a43a; --accent-ink:#1a1204; --accent-soft:#3a2a12; --ok:#5fd29b; --ok-soft:#173a2a; --warn:#fb923c;
+  --mask:#173f31; --mask-edge:#0a2118; --share:#8db8ef; --share-soft:#1b2a3d; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;max-width:64ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-weight:500;font-size:13px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:13px;font-weight:500;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.small button{padding:4px 9px;font-size:12.5px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;padding:8px 14px;font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.progress{display:flex;flex-direction:column;gap:6px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.pmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stepper{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.stepper button{flex:0 0 auto;display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:500;white-space:nowrap}
+.stepper button b{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:500}
+.stepper button.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.stepper button.done{background:var(--ok-soft);border-color:transparent}
+.stepper button.done b{color:var(--ok)}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:900px){.mapbox{position:static}}
+.maptools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.mapbox svg{width:100%;height:auto;display:block;border-radius:6px;touch-action:manipulation;max-height:70vh}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block;border:1.5px solid var(--part-idle)}
+.legend i.c{background:var(--part-cur);border-color:var(--part-cur)}
+.legend i.d{background:var(--part-done);border-color:var(--part-done)}
+.legend i.k{border:0;background:var(--mark);border-radius:50%}
+.legend i.n{border-style:dashed;opacity:.6}
+.map .pad{fill:var(--pad);opacity:.55;pointer-events:none}
+.map .p{fill:rgba(255,255,255,.03);stroke:var(--part-idle);stroke-width:.22;cursor:pointer}
+.map .p:hover{stroke:#fff;stroke-width:.4}
+.map .p.cur{fill:var(--part-cur);fill-opacity:.5;stroke:var(--part-cur);stroke-width:.4}
+.map .p.done{fill:var(--part-done);fill-opacity:.85;stroke:var(--part-done)}
+.map .p.sel{stroke:#fff;stroke-width:.7}
+.map .p.skip{fill:none;stroke-dasharray:.8 .6;opacity:.45}
+.map .p.other{fill:none;stroke-dasharray:.5 .5;opacity:.3}
+.map .lab{font-family:var(--font-mono);fill:var(--label);pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.map .lab.dk{fill:#0f2f24}
+.map .edge{font-family:var(--font-body);fill:var(--muted);text-anchor:middle;letter-spacing:.08em;text-transform:uppercase}
+.map .kb{stroke:var(--mark);stroke-linecap:round;pointer-events:none}
+.map .kd{fill:var(--mark);stroke:#0f2f24;pointer-events:none}
+.map .tp{fill:none;stroke:#e9f3ee;opacity:.7;pointer-events:none}
+.map .tpl{font-family:var(--font-mono);fill:#e9f3ee;opacity:.8;text-anchor:middle;pointer-events:none}
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.stephead{display:flex;flex-direction:column;gap:6px}
+.kicker{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+h2{font-family:var(--font-head);font-weight:600;font-size:1.35rem;margin:0;text-wrap:balance}
+h3{font-family:var(--font-head);font-weight:600;font-size:1rem;margin:0}
+.blurb{margin:0;color:var(--muted);max-width:64ch}
+.tips{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tips li{display:flex;gap:10px;font-size:14px}
+.tips li:before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px}
+.tips li.warn:before{background:var(--warn);border-radius:1px;transform:rotate(45deg)}
+.group{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.group:first-child{border-top:0;padding-top:0}
+.ghead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gname{font-weight:600}
+.gval{font-family:var(--font-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.gnote{margin:0;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);align-items:stretch}
+.chip button{border:0;background:transparent;font-family:var(--font-mono);font-size:12.5px;padding:5px 8px}
+.chip .tick{width:30px;padding:0;display:grid;place-items:center;border-right:1px solid var(--line)}
+.chip .tick:after{content:"";width:12px;height:12px;border:1.5px solid var(--muted);border-radius:3px}
+.chip.done{background:var(--ok-soft);border-color:transparent}
+.chip.done .tick:after{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok-soft)}
+.chip.sel{outline:2px solid var(--ink);outline-offset:1px}
+.chip.skip{opacity:.5}
+.chip.skip button:last-child{text-decoration:line-through}
+.chip .sh{font-family:var(--font-body);font-size:10px;font-weight:600;color:var(--share);padding:0 6px 0 0;align-self:center}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--share-soft);color:var(--share);white-space:nowrap}
+.badge.sim{background:transparent;border:1px dashed var(--share)}
+.badge.dnp{background:var(--accent-soft);color:var(--accent)}
+.tasks{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:14px}
+.task input{margin-top:3px;width:16px;height:16px;accent-color:var(--ok);flex:0 0 auto}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.detail{display:flex;flex-direction:column;gap:10px}
+.detail .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.detail .ref{font-family:var(--font-mono);font-size:1.4rem;font-weight:700}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13.5px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;overflow-wrap:anywhere}
+.detail a{color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.pol{display:flex;gap:14px;align-items:center;background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.pol svg{flex:0 0 auto;width:88px;height:auto}
+.pol b{display:block;font-family:var(--font-head);font-size:15px}
+.pol span{font-size:13px;color:var(--muted);display:block}
+.pol.unc{outline:1.5px dashed var(--warn);outline-offset:-1.5px}
+.polrow{display:flex;flex-direction:column;gap:6px}
+footer{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--muted)}
+/* shared parts */
+.shared{display:flex;flex-direction:column;gap:18px}
+.counts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.counts label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.counts input{width:74px;font:inherit;font-family:var(--font-mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-head);font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap;background:var(--bg)}
+td.n,th.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tot{font-weight:700;color:var(--ok)}
+tr:last-child td{border-bottom:0}
+.verdict{font-weight:600}
+.verdict.vy{color:var(--ok)}.verdict.vn{color:var(--warn)}.verdict.vm{color:var(--accent)}
+.mono{font-family:var(--font-mono);font-size:12.5px}
+.muted{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>OpenTheatreComms assembly</h1>
+      <p class="sub">Beltpack (main, top, dock contacts, pack lid) and base station, in hand-assembly order. Click a part on the board or in a step to see its value, part numbers and orientation. Progress is saved in this browser.</p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Which beltpack you are building" id="unitseg">
+        <button data-unit="bp1">Beltpack 1</button><button data-unit="bp2">Beltpack 2</button>
+      </div>
+      <button class="btn" id="reset">Reset progress</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-build" aria-controls="view-build">Assembly</button>
+    <button role="tab" id="tab-shared" aria-controls="view-shared">Shared parts</button>
+  </nav>
+
+  <section id="view-build" role="tabpanel" aria-labelledby="tab-build" style="display:flex;flex-direction:column;gap:16px">
+    <div class="progress">
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="pmeta"><span id="ptext"></span><span id="pstep"></span></div>
+    </div>
+    <nav class="stepper" id="stepper" aria-label="Assembly steps"></nav>
+    <div class="main">
+      <aside class="mapbox">
+        <div class="maptools">
+          <div class="seg small" role="group" aria-label="Board" id="boardseg"></div>
+          <div class="seg small" role="group" aria-label="Side" id="sideseg"></div>
+        </div>
+        <svg id="map" class="map" role="img" aria-label="Board map"></svg>
+        <div class="legend">
+          <span><i></i>Not yet</span><span><i class="c"></i>This step</span><span><i class="d"></i>Placed</span><span><i class="n"></i>Not fitted / other side</span><span><i class="k"></i>Pin 1, cathode band or + mark</span>
+        </div>
+      </aside>
+      <main class="panel">
+        <section class="card" id="stepcard"></section>
+        <section class="card detail" id="detail" aria-live="polite"></section>
+      </main>
+    </div>
+  </section>
+
+  <section id="view-shared" role="tabpanel" aria-labelledby="tab-shared" class="shared" hidden></section>
+
+  <footer>
+    <span>v1 boards, untested. Part positions, pads and pin names come from the KiCad board and schematic files; polarity is derived from them.</span>
+    <a href="https://github.com/DefeatedWarrior/OpenTheatreComms-Beltpack" target="_blank" rel="noopener">Source and order files</a>
+    <a href="https://github.com/DefeatedWarrior/ghostlight-node" target="_blank" rel="noopener">Ghostlight Node</a>
+  </footer>
+</div>
+
+<script>
+const DATA=/*DATA*/;
+const B=DATA.boards, STEPS=DATA.steps;
+const BN={base:'Base station',top:'Beltpack top',main:'Beltpack main',dock:'Dock contacts',lid:'Pack lid'};
+const BORDER=['base','top','main','dock','lid'];
+const SN={main:{F:'Front',B:'Back'},top:{F:'Key side',B:'Underside'},base:{F:'Top'},dock:{F:'Pads (outside)',B:'Socket (inside)'},lid:{F:'Pad side'}};
+const SIDES=bk=>Object.keys(SN[bk]);
+const PART={}; for(const bk in B) for(const p of B[bk].parts){p.board=bk; PART[bk+':'+p.ref]=p}
+const POLNAME={diode:'Band (cathode)',led:'Cathode mark',led3:'Flat side (cathode)',rgb:'Pin 1 (red cathode)',ws:'Pin 1 (VDD)',ic:'Pin 1',motor:'+ lead (red)',conn:'Pin 1 (+)'};
+const DIRWORD={N:'up',S:'down',E:'right',W:'left',NE:'the top-right corner',NW:'the top-left corner',SE:'the bottom-right corner',SW:'the bottom-left corner'};
+
+/* ---------------- state ---------------- */
+const KEY='otc-assembly-v1';
+let S={unit:'bp1',step:0,tab:'build',done:{},dnp:{},tasks:{},counts:{bp:2,base:1,gl:1,dmx:1,relay:1},vb:null,vs:null};
+try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); if(o&&typeof o==='object') S=Object.assign(S,o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let sel=null;  // 'board:ref'
+const unitOf=bk=>bk==='base'?'base':S.unit;
+const pk=p=>unitOf(p.board)+':'+p.board+':'+p.ref;
+const isPad=p=>!!p.pad;
+function isDnp(p){const o=S.dnp[pk(p)]; return o===undefined?!!p.dnp:!!o}
+const isDone=p=>!!S.done[pk(p)]&&!isDnp(p);
+const counts=p=>!isPad(p)&&!isDnp(p);
+
+/* ---------------- helpers ---------------- */
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e};
+const SVGNS='http://www.w3.org/2000/svg';
+const sv=(tag,a,txt)=>{const e=document.createElementNS(SVGNS,tag); for(const k in a)e.setAttribute(k,a[k]); if(txt!=null)e.textContent=txt; return e};
+const stepParts=i=>(STEPS[i].groups||[]).flatMap(g=>g.r.map(r=>PART[g.board+':'+r]));
+const taskKey=(i,k)=>{const u=STEPS[i].unit; return i+':'+k+':'+(u==='base'?'base':u==='bp'?S.unit:'all')};
+function stepDone(i){const ps=stepParts(i).filter(counts); const ts=STEPS[i].tasks||[];
+  if(!ps.length&&!ts.length)return false;
+  return ps.every(isDone)&&ts.every((_,k)=>S.tasks[taskKey(i,k)])}
+
+/* ---------------- polarity drawings ---------------- */
+function polSvg(kind,d){
+  const g=sv('svg',{viewBox:'0 0 96 72','aria-hidden':'true'});
+  const vx={N:0,S:0,E:1,W:-1,NE:.75,NW:-.75,SE:.75,SW:-.75}[d], vy={N:-1,S:1,E:0,W:0,NE:-.75,NW:-.75,SE:.75,SW:.75}[d];
+  const cx=48,cy=36, mk='#ffd27a', body='#3b4a43';
+  if(kind==='diode'||kind==='led'){
+    const vert=Math.abs(vy)>Math.abs(vx); const L=kind==='diode'?46:34, W=kind==='diode'?24:18;
+    const w=vert?W:L,h=vert?L:W; g.appendChild(sv('rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:3,fill:kind==='led'?'#e7ece9':body}));
+    const bw=kind==='diode'?7:6; let bx,by,bw2,bh2;
+    if(vert){bw2=w;bh2=bw;bx=cx-w/2;by=vy>0?cy+h/2-bw:cy-h/2}else{bw2=bw;bh2=h;by=cy-h/2;bx=vx>0?cx+w/2-bw:cx-w/2}
+    g.appendChild(sv('rect',{x:bx,y:by,width:bw2,height:bh2,fill:kind==='led'?'#2e9e5b':'#d7dcd9'}));
+  }else if(kind==='led3'){
+    g.appendChild(sv('circle',{cx,cy,r:20,fill:'#eef3f0',stroke:'#9aa79f','stroke-width':2}));
+    const fx=cx+vx*20, fy=cy+vy*20; // flat
+    const px=-vy, py=vx;
+    g.appendChild(sv('line',{x1:fx-px*14,y1:fy-py*14,x2:fx+px*14,y2:fy+py*14,stroke:'#2e9e5b','stroke-width':5,'stroke-linecap':'round'}));
+  }else if(kind==='motor'){
+    g.appendChild(sv('circle',{cx,cy,r:22,fill:'#b9c2bd',stroke:'#7d8a83','stroke-width':2}));
+    g.appendChild(sv('text',{x:cx+vx*14,y:cy+vy*14+1,'text-anchor':'middle','dominant-baseline':'central','font-size':16,'font-weight':700,fill:'#b91c1c'},'+'));
+  }else{
+    const sq=kind==='ic'||kind==='conn'?[40,32]:[30,30];
+    g.appendChild(sv('rect',{x:cx-sq[0]/2,y:cy-sq[1]/2,width:sq[0],height:sq[1],rx:3,fill:kind==='rgb'||kind==='ws'?'#f1f3f2':body,stroke:kind==='rgb'||kind==='ws'?'#9aa79f':'none','stroke-width':1.5}));
+    const mx=cx+vx*(sq[0]/2-6), my=cy+vy*(sq[1]/2-6);
+    if(kind==='conn')g.appendChild(sv('text',{x:mx,y:my+1,'text-anchor':'middle','dominant-baseline':'central','font-size':11,'font-weight':700,fill:'#fff'},'1'));
+    else g.appendChild(sv('circle',{cx:mx,cy:my,r:4,fill:mk,stroke:'#0f2f24','stroke-width':1}));
+  }
+  const ex=cx+vx*40, ey=cy+vy*30, sx=cx+vx*(Math.abs(vx)>0?27:0)*(Math.abs(vy)>0?.85:1), sy=cy+vy*(Math.abs(vy)>0?24:0);
+  const ang=Math.atan2(ey-sy,ex-sx), hs=7;
+  g.appendChild(sv('path',{d:`M${sx} ${sy}L${ex} ${ey}M${ex} ${ey}L${ex-hs*Math.cos(ang-.55)} ${ey-hs*Math.sin(ang-.55)}M${ex} ${ey}L${ex-hs*Math.cos(ang+.55)} ${ey-hs*Math.sin(ang+.55)}`,stroke:'var(--accent)','stroke-width':3.2,'stroke-linecap':'round',fill:'none'}));
+  return g;
+}
+function polBlock(p){
+  const q=p.pol; if(!q)return null;
+  if(q.kind==='none'){const b=el('div','pol'); const t=el('div'); t.appendChild(el('b',null,'No polarity')); t.appendChild(el('span',null,q.text)); b.appendChild(t); return b}
+  const b=el('div','pol'+(q.confirm?'':' unc')); b.appendChild(polSvg(q.kind,q.dir));
+  const t=el('div'); t.appendChild(el('b',null,POLNAME[q.kind]+' '+q.edge));
+  t.appendChild(el('span',null,'On the '+SN[p.board][p.side].toLowerCase()+' view of the map: '+DIRWORD[q.dir]+'. Pad '+q.pin+' = '+q.pinname+'. '+q.text));
+  if(!q.confirm)t.appendChild(el('span',null,'Marking not confirmed: the pad is right; check which corner or dot your part uses for this pin on its datasheet.'));
+  b.appendChild(t); return b;
+}
+
+/* ---------------- board map ---------------- */
+function viewBoard(){return S.vb&&B[S.vb]?S.vb:STEPS[S.step].board}
+function viewSide(){const bk=viewBoard(); const sd=S.vs&&SN[bk][S.vs]?S.vs:(STEPS[S.step].board===bk?STEPS[S.step].side:'F'); return SN[bk][sd]?sd:'F'}
+function buildSegs(){
+  const bs=$('boardseg'); bs.textContent='';
+  BORDER.forEach(bk=>{const b=el('button',null,{base:'Base',top:'Top board',main:'Main board',dock:'Dock',lid:'Pack lid'}[bk]); b.type='button'; b.dataset.b=bk; b.addEventListener('click',()=>{S.vb=bk; S.vs=null; save(); buildMap(); paint()}); bs.appendChild(b)});
+}
+function paintSegs(){
+  const bk=viewBoard(), sd=viewSide();
+  [...$('boardseg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===bk));
+  const ss=$('sideseg'); ss.textContent='';
+  SIDES(bk).forEach(s=>{const b=el('button',null,SN[bk][s]); b.type='button'; b.setAttribute('aria-pressed',s===sd); b.addEventListener('click',()=>{S.vb=bk; S.vs=s; save(); buildMap(); paint()}); ss.appendChild(b)});
+}
+let built={bk:null,sd:null};
+function buildMap(){
+  const bk=viewBoard(), sd=viewSide(), bd=B[bk], m=$('map'); m.textContent='';
+  const W=bd.w, H=bd.h, mirror=sd==='B', mx=x=>mirror?W-x:x;
+  const fs=Math.max(1.0,Math.min(2.2,W/62)), pad=Math.max(5,fs*3.2);
+  m.setAttribute('viewBox',`${-pad} ${-pad} ${W+2*pad} ${H+2*pad}`);
+  m.setAttribute('aria-label',BN[bk]+', '+SN[bk][sd]+' side, '+W.toFixed(1)+' by '+H.toFixed(1)+' mm'+(mirror?', drawn as seen from this side':''));
+  const tf=mirror?`matrix(-1 0 0 1 ${W} 0)`:'';
+  const og=sv('g',{transform:tf}); m.appendChild(og);
+  og.appendChild(sv('path',{d:bd.outline,fill:'var(--mask)','fill-rule':'evenodd',stroke:'var(--mask-edge)','stroke-width':Math.max(.6,fs*.4),'stroke-linejoin':'round'}));
+  bd.holes.forEach(h=>og.appendChild(sv('circle',{cx:h[0],cy:h[1],r:h[2],fill:'var(--bg)',stroke:'var(--mask-edge)','stroke-width':.3})));
+  // edge labels
+  const E=bd.edges[sd]||bd.edges.F;
+  const edge=(x,y,t,rot)=>m.appendChild(sv('text',{x,y,class:'edge','font-size':fs*.95,transform:rot?`rotate(${rot} ${x} ${y})`:''},t.replace(/^the /,'')));
+  edge(W/2,-fs*1.1,E.N); edge(W/2,H+fs*1.9,E.S); edge(-fs*1.3,H/2,E.W,-90); edge(W+fs*1.3,H/2,E.E,90);
+  // parts: other side first (faint), then this side, big to small
+  const ps=bd.parts.slice().sort((a,b)=>(b.bb[2]-b.bb[0])*(b.bb[3]-b.bb[1])-(a.bb[2]-a.bb[0])*(a.bb[3]-a.bb[1]));
+  const gO=sv('g',{}), gP=sv('g',{}), gD=sv('g',{}), gL=sv('g',{}), gK=sv('g',{});
+  m.appendChild(gO); m.appendChild(gP); m.appendChild(gD); m.appendChild(gL); m.appendChild(gK);
+  ps.forEach(p=>{
+    const here=p.side===sd;
+    const cl=(v,a)=>Math.max(-1,Math.min(a+1,v));   // courtyards like the ESP32's antenna keep-out run past the edge
+    const x0=cl(Math.min(mx(p.bb[0]),mx(p.bb[2])),W), x1=cl(Math.max(mx(p.bb[0]),mx(p.bb[2])),W), y0=cl(p.bb[1],H), y1=cl(p.bb[3],H);
+    if(here){
+      const pg=sv('g',{transform:tf});
+      p.pads.forEach(q=>{const w=q[2],h=q[3]; pg.appendChild(sv(q[5]?'ellipse':'rect',q[5]?{cx:q[0],cy:q[1],rx:w/2,ry:h/2,class:'pad',transform:`rotate(${-q[4]} ${q[0]} ${q[1]})`}:{x:q[0]-w/2,y:q[1]-h/2,width:w,height:h,class:'pad',transform:`rotate(${-q[4]} ${q[0]} ${q[1]})`}))});
+      gD.appendChild(pg);
+    }
+    const rc=sv('rect',{x:x0,y:y0,width:Math.max(x1-x0,.6),height:Math.max(y1-y0,.6),rx:.35,class:'p'+(here?'':' other'),'data-k':p.board+':'+p.ref,tabindex:here?0:-1,role:'button','aria-label':p.ref+' '+p.v});
+    rc.appendChild(sv('title',{},p.ref+'  '+p.v+(here?'':'  (other side)')));
+    rc.addEventListener('click',()=>select(p.board+':'+p.ref,true));
+    rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.board+':'+p.ref,true)}});
+    (here?gP:gO).appendChild(rc);
+    if(!here)return;
+    const w=x1-x0,h=y1-y0, n=p.ref.length, lf=fs*.78;
+    const fitsH=w>=n*lf*.62+.4&&h>=lf*1.05, fitsV=h>=n*lf*.62+.4&&w>=lf*1.05;
+    if(fitsH||fitsV){const cx=(x0+x1)/2,cy=(y0+y1)/2; gL.appendChild(sv('text',{x:cx,y:cy,class:'lab','font-size':lf,'data-lab':p.board+':'+p.ref,transform:(!fitsH&&fitsV)?`rotate(-90 ${cx} ${cy})`:''},p.ref))}
+    // polarity marks
+    const q=p.pol; if(!q||q.kind==='none')return;
+    const pads=p.pads.filter(a=>a[6]===q.pin); if(!pads.length)return;
+    const k=pads[0], kx=mx(k[0]), ky=k[1];
+    const mg=sv('g',{class:'polg','data-pol':p.board+':'+p.ref});
+    if(q.kind==='diode'||q.kind==='led'||q.kind==='led3'){
+      const other=p.pads.find(a=>a[6]!==q.pin&&!isNaN(+a[6]))||p.pads.find(a=>a[6]!==q.pin);
+      let ax=other?kx-mx(other[0]):1, ay=other?ky-other[1]:0; const L=Math.hypot(ax,ay)||1; ax/=L; ay/=L;
+      const half=Math.max(k[2],k[3])/2, bx=kx+ax*half*.9, by=ky+ay*half*.9, span=Math.max(Math.min(k[2],k[3])*.75,.7);
+      mg.appendChild(sv('line',{x1:bx-ay*span,y1:by+ax*span,x2:bx+ay*span,y2:by-ax*span,class:'kb','stroke-width':Math.max(.35,fs*.28)}));
+    }else{
+      mg.appendChild(sv('circle',{cx:kx,cy:ky,r:Math.max(.35,Math.min(.9,Math.min(k[2],k[3])*.55)),class:'kd','stroke-width':.12}));
+    }
+    gK.appendChild(mg);
+  });
+  (bd.tps||[]).filter(t=>t.side===sd).forEach(t=>{gK.appendChild(sv('circle',{cx:mx(t.x),cy:t.y,r:.75,class:'tp','stroke-width':.18})); gK.appendChild(sv('text',{x:mx(t.x),y:t.y-1.3,class:'tpl','font-size':fs*.6},t.ref+' '+t.net))});
+  built={bk,sd};
+}
+function paintMap(){
+  const cur=new Set(stepParts(S.step).map(p=>p.board+':'+p.ref));
+  document.querySelectorAll('#map .p').forEach(n=>{
+    const k=n.getAttribute('data-k'), p=PART[k];
+    if(n.classList.contains('other'))return;
+    n.classList.toggle('cur',cur.has(k)&&!isDnp(p)); n.classList.toggle('done',isDone(p)); n.classList.toggle('skip',isDnp(p)); n.classList.toggle('sel',k===sel);
+  });
+  document.querySelectorAll('#map .lab').forEach(n=>{const k=n.getAttribute('data-lab'); n.classList.toggle('dk',isDone(PART[k])||(cur.has(k)&&!isDnp(PART[k])))});
+  document.querySelectorAll('#map .polg').forEach(n=>{const k=n.getAttribute('data-pol'); n.style.display=(isDnp(PART[k])||isDone(PART[k]))&&k!==sel?'none':''});
+}
+
+/* ---------------- stepper, progress ---------------- */
+function buildStepper(){
+  const st=$('stepper'); st.textContent='';
+  STEPS.forEach((s,i)=>{const b=el('button'); b.type='button'; b.appendChild(el('b',null,String(i+1).padStart(2,'0'))); b.appendChild(document.createTextNode(s.t)); b.addEventListener('click',()=>go(i)); st.appendChild(b)});
+}
+function paintStepper(){
+  [...$('stepper').children].forEach((b,i)=>{b.classList.toggle('cur',i===S.step); b.classList.toggle('done',stepDone(i)); if(i===S.step)b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current')});
+  const c=$('stepper').children[S.step]; if(c&&c.scrollIntoView){const st=$('stepper'); const l=c.offsetLeft-st.offsetLeft; if(l<st.scrollLeft||l+c.offsetWidth>st.scrollLeft+st.clientWidth)st.scrollLeft=l-24}
+}
+function paintProgress(){
+  const all=[]; for(const bk in B) for(const p of B[bk].parts) if(counts(p))all.push(p);
+  const base=all.filter(p=>p.board==='base'), bp=all.filter(p=>p.board!=='base');
+  const nb=base.filter(isDone).length, np=bp.filter(isDone).length, tot=all.length, n=nb+np;
+  $('pbar').style.width=(tot?100*n/tot:0)+'%';
+  $('ptext').textContent='Base station '+nb+' of '+base.length+' · '+(S.unit==='bp1'?'Beltpack 1':'Beltpack 2')+' '+np+' of '+bp.length+' parts placed';
+  $('pstep').textContent=STEPS.filter((_,i)=>stepDone(i)).length+' of '+STEPS.length+' steps complete';
+  [...$('unitseg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===S.unit));
+}
+
+/* ---------------- step card ---------------- */
+function buildStep(){
+  const i=S.step, s=STEPS[i], c=$('stepcard'); c.textContent='';
+  const h=el('div','stephead');
+  const unit=s.unit==='base'?'Base station':s.unit==='bp'?(S.unit==='bp1'?'Beltpack 1':'Beltpack 2'):'All boards';
+  h.appendChild(el('div','kicker','Step '+(i+1)+' of '+STEPS.length+' · '+unit+(s.unit!=='all'?' · '+BN[s.board]:'')));
+  h.appendChild(el('h2',null,s.t)); h.appendChild(el('p','blurb',s.b)); c.appendChild(h);
+  if(s.tips.length){const ul=el('ul','tips'); s.tips.forEach(t=>ul.appendChild(el('li',typeof t==='object'?'warn':'',typeof t==='object'?t.w:t))); c.appendChild(ul)}
+  const body=el('div'); body.style.marginTop='14px';
+  s.groups.forEach(g=>{
+    const gd=el('div','group'), hd=el('div','ghead');
+    hd.appendChild(el('span','gname',g.n)); hd.appendChild(el('span','gval',g.v)); gd.appendChild(hd);
+    const p0=PART[g.board+':'+g.r[0]];
+    const bl=el('div','row');
+    if(p0.lcsc){const a=el('a','mono',p0.lcsc); a.href='https://www.lcsc.com/product-detail/'+p0.lcsc+'.html'; a.target='_blank'; a.rel='noopener'; a.style.color='var(--accent)'; bl.appendChild(a)}
+    if(p0.shared){const bd=el('span','badge'+(p0.shared.kind==='same'?'':' sim'),(p0.shared.kind==='same'?'Shared with: ':'Same job, different part: ')+p0.shared.with.join(' / ')); bd.title=p0.shared.text; bl.appendChild(bd)}
+    if(bl.children.length)gd.appendChild(bl);
+    if(g.note)gd.appendChild(el('p','gnote',g.note));
+    // polarity, one block per distinct direction
+    const pol=g.r.map(r=>PART[g.board+':'+r]).filter(p=>p.pol);
+    if(pol.length){const byd={}; pol.forEach(p=>{const k=p.pol.kind+p.pol.dir+p.side; (byd[k]=byd[k]||[]).push(p)});
+      const pr=el('div','polrow'); Object.values(byd).forEach(list=>{const b=polBlock(list[0]); if(!b)return; if(Object.keys(byd).length>1||list.length<g.r.length){b.querySelector('b').textContent=list.map(p=>p.ref).join(', ')+': '+b.querySelector('b').textContent} pr.appendChild(b)}); gd.appendChild(pr)}
+    const ch=el('div','chips');
+    g.r.forEach(r=>{const k=g.board+':'+r, p=PART[k];
+      const c1=el('span','chip'); c1.dataset.k=k;
+      const tk=el('button','tick'); tk.type='button'; tk.setAttribute('aria-label','Toggle '+r+' placed'); tk.addEventListener('click',()=>toggle(k));
+      const lb=el('button',null,r); lb.type='button'; lb.addEventListener('click',()=>select(k,false));
+      c1.appendChild(tk); c1.appendChild(lb); ch.appendChild(c1)});
+    gd.appendChild(ch); body.appendChild(gd);
+  });
+  if(s.tasks.length){const tw=el('div','tasks');
+    s.tasks.forEach((t,k)=>{const lb=el('label','task'), cb=el('input'); cb.type='checkbox'; cb.dataset.k=k; cb.addEventListener('change',()=>{S.tasks[taskKey(i,k)]=cb.checked?1:0; save(); paint()}); lb.appendChild(cb); lb.appendChild(el('span',null,t)); tw.appendChild(lb)});
+    body.appendChild(tw)}
+  c.appendChild(body);
+  const nav=el('div','nav'); nav.style.marginTop='14px';
+  const prev=el('button','btn','Back'); prev.type='button'; prev.disabled=i===0; prev.addEventListener('click',()=>go(i-1));
+  const mid=el('button','btn','Mark step done'); mid.type='button'; mid.id='markall'; mid.addEventListener('click',markStep);
+  const next=el('button','btn primary',i===STEPS.length-1?'Last step':'Next step'); next.type='button'; next.disabled=i===STEPS.length-1; next.addEventListener('click',()=>go(i+1));
+  nav.appendChild(prev); nav.appendChild(mid); nav.appendChild(next); c.appendChild(nav);
+}
+function paintStep(){
+  document.querySelectorAll('#stepcard .chip').forEach(c=>{const p=PART[c.dataset.k]; c.classList.toggle('done',isDone(p)); c.classList.toggle('sel',c.dataset.k===sel); c.classList.toggle('skip',isDnp(p))});
+  document.querySelectorAll('#stepcard .task').forEach(t=>{const cb=t.querySelector('input'); cb.checked=!!S.tasks[taskKey(S.step,+cb.dataset.k)]; t.classList.toggle('done',cb.checked)});
+  const mk=$('markall'); if(mk)mk.textContent=stepDone(S.step)?'Undo step':'Mark step done';
+}
+
+/* ---------------- detail ---------------- */
+function paintDetail(){
+  const d=$('detail'); d.textContent='';
+  if(!sel){d.appendChild(el('h3',null,'Part details')); d.appendChild(el('p','empty','Select a part on the board or in a step. Parts on the other side of the board show dashed; click one to flip the map.')); return}
+  const p=PART[sel], bd=B[p.board];
+  const top=el('div','top'); top.appendChild(el('span','ref',p.ref)); top.appendChild(el('span','gval',p.v)); d.appendChild(top);
+  const bl=el('div','row');
+  if(p.shared){const b=el('span','badge'+(p.shared.kind==='same'?'':' sim'),(p.shared.kind==='same'?'Shared with: ':'Same job, different part: ')+p.shared.with.join(' / ')); bl.appendChild(b)}
+  if(isDnp(p))bl.appendChild(el('span','badge dnp','Not fitted'));
+  if(bl.children.length)d.appendChild(bl);
+  const dl=el('dl');
+  const row=(k,v,link)=>{dl.appendChild(el('dt',null,k)); const dd=el('dd'); if(link){const a=el('a',null,v); a.href=link; a.target='_blank'; a.rel='noopener'; dd.appendChild(a)}else dd.textContent=v; dl.appendChild(dd)};
+  row('Board',BN[p.board]+', '+SN[p.board][p.side].toLowerCase()+' side');
+  if(p.desc)row('Part',p.desc);
+  if(p.mpn)row('MPN',p.mpn);
+  if(p.lcsc)row('LCSC',p.lcsc,'https://www.lcsc.com/product-detail/'+p.lcsc+'.html');
+  row('Footprint',p.fp);
+  const cx=(p.bb[0]+p.bb[2])/2, cy=(p.bb[1]+p.bb[3])/2, E=bd.edges[p.side]||bd.edges.F, mir=p.side==='B';
+  const vx=mir?bd.w-cx:cx;
+  const nearX=vx<bd.w/2?E.W:E.E, nearY=cy<bd.h/2?E.N:E.S;
+  row('Where',Math.min(vx,bd.w-vx).toFixed(1)+' mm from '+nearX+', '+Math.min(cy,bd.h-cy).toFixed(1)+' mm from '+nearY+(mir?' (as seen from this side)':''));
+  if(p.step!=null)row('Step',(p.step+1)+'. '+STEPS[p.step].t);
+  if(p.note)row('Note',p.note);
+  if(p.dnp)row('Fit?',p.dnp);
+  if(p.shared)row('Shared',p.shared.text);
+  d.appendChild(dl);
+  const pb=polBlock(p); if(pb)d.appendChild(pb);
+  const br=el('div','row');
+  if(!isPad(p)){
+    const b=el('button','btn'+(isDone(p)?'':' primary'),isDone(p)?'Mark as not placed':'Mark as placed'); b.type='button'; b.disabled=isDnp(p); b.addEventListener('click',()=>toggle(sel)); br.appendChild(b);
+    const n=el('button','btn',isDnp(p)?'Fit this part':'Mark as not fitted'); n.type='button'; n.addEventListener('click',()=>toggleDnp(sel)); br.appendChild(n);
+  }
+  d.appendChild(br);
+}
+
+/* ---------------- actions ---------------- */
+function paint(){paintSegs(); if(built.bk!==viewBoard()||built.sd!==viewSide())buildMap(); paintMap(); paintStepper(); paintProgress(); paintStep(); paintDetail()}
+function toggle(k){const p=PART[k]; if(isDnp(p)||isPad(p))return; S.done[pk(p)]=S.done[pk(p)]?0:1; save(); paint()}
+function toggleDnp(k){const p=PART[k]; S.dnp[pk(p)]=isDnp(p)?0:1; save(); paint()}
+function select(k,fromMap){
+  sel=k; const p=PART[k];
+  if(viewBoard()!==p.board||viewSide()!==p.side){S.vb=p.board; S.vs=p.side}
+  if(fromMap&&p.step!=null&&p.step!==S.step){S.step=p.step; buildStep(); history.replaceState(null,'','#step-'+(S.step+1))}
+  save(); paint();
+  if(window.matchMedia('(max-width:900px)').matches&&fromMap)$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function go(i){if(i<0||i>=STEPS.length)return; S.step=i; S.vb=null; S.vs=null; save(); buildStep(); history.replaceState(null,'','#step-'+(i+1)); paint(); window.scrollTo({top:0,behavior:'smooth'})}
+function markStep(){const i=S.step, v=stepDone(i)?0:1; stepParts(i).filter(counts).forEach(p=>S.done[pk(p)]=v); (STEPS[i].tasks||[]).forEach((_,k)=>S.tasks[taskKey(i,k)]=v); save(); paint()}
+document.querySelectorAll('#unitseg button').forEach(b=>b.addEventListener('click',()=>{S.unit=b.dataset.unit; save(); buildStep(); paint(); renderShared()}));
+let armed=false;
+$('reset').addEventListener('click',()=>{const b=$('reset');
+  if(!armed){armed=true; b.textContent='Click again to clear all progress'; setTimeout(()=>{armed=false; b.textContent='Reset progress'},4000); return}
+  armed=false; b.textContent='Reset progress'; S=Object.assign(S,{done:{},dnp:{},tasks:{},step:0,vb:null,vs:null}); sel=null; save(); buildStep(); paint()});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return; if(S.tab!=='build')return; if(e.key==='ArrowRight')go(S.step+1); else if(e.key==='ArrowLeft')go(S.step-1)});
+function fromHash(){const m=/^#step-(\d+)$/.exec(location.hash); if(m){const i=+m[1]-1; if(i>=0&&i<STEPS.length){S.step=i; S.vb=null; S.vs=null}} if(location.hash==='#shared')S.tab='shared'}
+window.addEventListener('hashchange',()=>{const o=S.step,t=S.tab; fromHash(); if(t!==S.tab)setTab(S.tab); if(o!==S.step){buildStep();paint()}});
+function setTab(t){S.tab=t; save();
+  $('tab-build').setAttribute('aria-selected',t==='build'); $('tab-shared').setAttribute('aria-selected',t==='shared');
+  $('view-build').hidden=t!=='build'; $('view-build').style.display=t==='build'?'flex':'none'; $('view-shared').hidden=t!=='shared';
+  if(t==='shared'){renderShared(); if(location.hash!=='#shared')history.replaceState(null,'','#shared')} else history.replaceState(null,'','#step-'+(S.step+1))}
+$('tab-build').addEventListener('click',()=>setTab('build')); $('tab-shared').addEventListener('click',()=>setTab('shared'));
+
+/* ---------------- shared parts ---------------- */
+const SH=/*SHARED*/;
+function otcCount(lcsc){const c={main:0,top:0,base:0,dock:0,lid:0}; for(const bk in B)for(const p of B[bk].parts)if(p.lcsc===lcsc&&!p.dnp&&!p.pad)c[bk]++; return c}
+function renderShared(){
+  const v=$('view-shared'); v.textContent='';
+  const intro=el('div','card'); intro.appendChild(el('h2',null,'Parts this build shares with your other projects'));
+  intro.appendChild(el('p','note','Checked against the Ghostlight Node BOM (bom/BOM_order.csv in ghostlight-node), the DMX tester requirements and the Ghost Relay firmware and case notes in the Building Theatre project: first by LCSC number, then by manufacturer part number, then by function. Set how many of each build you are making and the totals update.'));
+  const cs=el('div','counts'); cs.style.marginTop='12px';
+  [['bp','Beltpacks'],['base','Base stations'],['gl','Ghostlight Nodes'],['dmx','DMX testers'],['relay','Ghost Relays']].forEach(([k,t])=>{const l=el('label'); l.appendChild(document.createTextNode(t)); const i=el('input'); i.type='number'; i.min=0; i.max=99; i.value=S.counts[k]; i.addEventListener('input',()=>{S.counts[k]=Math.max(0,Math.min(99,parseInt(i.value)||0)); save(); fillTotals()}); l.appendChild(i); cs.appendChild(l)});
+  intro.appendChild(cs); v.appendChild(intro);
+  // same part number
+  const c1=el('div'); c1.appendChild(el('h3',null,'Same part number: one pile')); c1.appendChild(el('p','note','Identical LCSC part numbers. Pull these from one reel or bag. Quantities are per board.'));
+  const w1=el('div','tblwrap'), t1=el('table'); w1.appendChild(t1);
+  const hr=el('tr'); ['Part','LCSC / MPN','Per beltpack','Base station','Ghostlight Node','DMX tester','Ghost Relay','Total'].forEach((h,i)=>hr.appendChild(el('th',i>1?'n':'',h))); const th=el('thead'); th.appendChild(hr); t1.appendChild(th);
+  const tb=el('tbody'); t1.appendChild(tb);
+  SH.same.forEach(r=>{const c=otcCount(r.lcsc); r.bpq=c.main+c.top+c.dock+c.lid; r.baseq=c.base;
+    const tr=el('tr'); tr.appendChild(el('td',null,r.name));
+    const td=el('td','mono'); const a=el('a',null,r.lcsc); a.href='https://www.lcsc.com/product-detail/'+r.lcsc+'.html'; a.target='_blank'; a.rel='noopener'; a.style.color='var(--accent)'; td.appendChild(a); td.appendChild(el('div','muted',r.mpn)); tr.appendChild(td);
+    [[r.bpq,r.bpRefs()],[r.baseq,r.baseRefs()],[r.gl,r.glRefs],[r.dmx,''],[r.relay,'']].forEach(([n,refs])=>{const c2=el('td','n',n?String(n):'–'); if(refs)c2.title=refs; tr.appendChild(c2)});
+    const tt=el('td','n tot'); tt.dataset.row=r.lcsc; tr.appendChild(tt); tb.appendChild(tr)});
+  c1.appendChild(w1); v.appendChild(c1);
+  // same job, different part
+  const c2=el('div'); c2.appendChild(el('h3',null,'Same job, different part: keep apart')); c2.appendChild(el('p','note','These do the same job in more than one build but are not interchangeable. Keep their bags separate and labelled.'));
+  const w2=el('div','tblwrap'), t2=el('table'); w2.appendChild(t2);
+  const h2=el('tr'); ['Job','OpenTheatreComms','Ghostlight Node','DMX tester','Ghost Relay'].forEach(h=>h2.appendChild(el('th',null,h))); const th2=el('thead'); th2.appendChild(h2); t2.appendChild(th2);
+  const tb2=el('tbody'); SH.similar.forEach(r=>{const tr=el('tr'); tr.appendChild(el('td',null,r.job)); [r.otc,r.gl,r.dmx,r.relay].forEach(x=>tr.appendChild(el('td',null,x||'–'))); tb2.appendChild(tr)}); t2.appendChild(tb2);
+  c2.appendChild(w2); v.appendChild(c2);
+  // the user's list, checked
+  const c3=el('div'); c3.appendChild(el('h3',null,'Your overlap list, checked')); c3.appendChild(el('p','note','Each item checked against the files, not taken on trust.'));
+  const w3=el('div','tblwrap'), t3=el('table'); w3.appendChild(t3);
+  const h3=el('tr'); ['You said','What the files show','Verdict'].forEach(h=>h3.appendChild(el('th',null,h))); const th3=el('thead'); th3.appendChild(h3); t3.appendChild(th3);
+  const tb3=el('tbody'); SH.checked.forEach(r=>{const tr=el('tr'); tr.appendChild(el('td',null,r.claim)); tr.appendChild(el('td',null,r.found)); tr.appendChild(el('td','verdict v'+r.v[0],r.v[1])); tb3.appendChild(tr)}); t3.appendChild(tb3);
+  c3.appendChild(w3); v.appendChild(c3);
+  fillTotals();
+}
+function fillTotals(){const C=S.counts; SH.same.forEach(r=>{const n=r.bpq*C.bp+r.baseq*C.base+r.gl*C.gl+r.dmx*C.dmx+r.relay*C.relay; const td=document.querySelector('td.tot[data-row="'+r.lcsc+'"]'); if(td)td.textContent=String(n)})}
+SH.same.forEach(r=>{r.bpRefs=()=>['main','top','dock','lid'].map(bk=>B[bk].parts.filter(p=>p.lcsc===r.lcsc&&!p.dnp).map(p=>BN[bk].replace('Beltpack ','')+' '+p.ref).join(' ')).filter(Boolean).join(' · '); r.baseRefs=()=>B.base.parts.filter(p=>p.lcsc===r.lcsc&&!p.dnp).map(p=>p.ref).join(' ')});
+
+/* ---------------- start ---------------- */
+fromHash();
+S.step=Math.min(Math.max(+S.step||0,0),STEPS.length-1);
+buildSegs(); buildStepper(); buildStep(); buildMap(); paint(); setTab(S.tab==='shared'?'shared':'build');
+</script>
+</body>
+</html>
