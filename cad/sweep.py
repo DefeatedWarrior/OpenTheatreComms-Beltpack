@@ -3,7 +3,7 @@ straight in from the open back of the front half, then dropped onto its bosses. 
 import os, json
 import cadquery as cq
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
-LIFT = 6.0                                  # clears the bottom openings and, at the left end, the S4 boss
+LIFT = 2.5                                  # clears the USB-C, jack and lamp noses over the bottom wall
 def load(n): return cq.Shape.importBrep(os.path.join(OUT, "brep", n + ".brep"))
 info = json.load(open(os.path.join(OUT, "parts_final.json")))
 obst = [load(n) for n in ("front_shell", "xlr4", "xlr_pcb", "antenna", "antenna_b")]
