@@ -5,3 +5,5 @@ __pycache__/
 cad/out/*.zip
 cad/out/brep/
 fp-info-cache
+cad/coupons/*.zip
+pcb/pcb_xlr/out/
