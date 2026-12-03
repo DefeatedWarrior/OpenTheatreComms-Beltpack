@@ -10,8 +10,14 @@ short bridges and slopes, listed below.
 ## What changed from rev B
 
 - **The main PCB slides straight in.** The case now splits through the dial axes, so the front half ends at the widest point
-  of the round ends. Lift the board about 2.5 mm so the USB-C, jack and lamp noses clear the bottom wall, slide it in from the
-  back, then drop it onto its five bosses. Fit the XLR and stick both antennas in first; fit the dock contact board after.
+  of the round ends. Lift the board about 6 mm so the USB-C, jack and lamp noses clear the bottom wall and its left end clears
+  the S4 screw boss, slide it in from the back, then drop it onto its five bosses. Fit the XLR and stick both antennas in
+  first; fit the dock contact board after.
+- **Slim XLR.** The D-type is replaced by a Neutrik A-series **NC4MAH** (right-angle PCB mount) on a small carrier PCB
+  (kicad/xlr_carrier_pcb). It mounts from inside: its 25 mm square front sits in a pocket on the floor, the round nose comes
+  through a 22 mm hole, and one 2.9 mm self-tapping screw goes up through the bottom into its ear. No flange outside, so the
+  bottom stays flat; the TPU cap just has a round hole for the nose and two small holes for the screw head. The carrier stands
+  upright on the left-end side of the connector; five wires go from its pads to the main board's J3, 1 to 1.
 - **Encoder shafts stay full length.** The dial hub pushes onto the round part of the 6 mm shaft: a 6.3 mm bore with three
   crush ribs, 10.6 mm long, with a 2.7 mm wall (rev B's was under 1 mm). Add a drop of CA if a hub ever slips.
 - **No thin bands or knife edges at the ends.** The case is open round each dial. A printed **dial hood** covers each dial from
@@ -53,15 +59,17 @@ on import with no change to the shape.
 
 ## Hardware
 
-- 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws at the two bottom corners
-- 2 x M2 x 20 screws for those corners, and 1 x M2 x 6 into the standoff (S3)
+- 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws (S2 at the bottom right, S4 above the XLR)
+- 2 x M2 x 20 screws for those two, and 1 x M2 x 6 into the standoff (S3)
 - 1 x M2 x 18 male-female hex standoff on the main PCB's H1
 - 4 x M2 x 5 countersunk self-tapping screws for the top plate into the front and back walls, under the TPU cap band
 - 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
-- 2 x M3 screws for the XLR flange
+- 1 x 2.9 mm self-tapping pan-head screw, about 6.5 mm long, for the XLR (Neutrik's PLASTITE type for plastic housings)
+  through whichever of the two front holes lines up with your connector's ear
 
 ## Files
 
 - parts/: the 23 printed parts
+- xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD

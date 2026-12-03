@@ -3,10 +3,10 @@ straight in from the open back of the front half, then dropped onto its bosses. 
 import os, json
 import cadquery as cq
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
-LIFT = 2.5
+LIFT = 6.0                                  # clears the bottom openings and, at the left end, the S4 boss
 def load(n): return cq.Shape.importBrep(os.path.join(OUT, "brep", n + ".brep"))
 info = json.load(open(os.path.join(OUT, "parts_final.json")))
-obst = [load(n) for n in ("front_shell", "xlr4", "antenna", "antenna_b")]
+obst = [load(n) for n in ("front_shell", "xlr4", "xlr_pcb", "antenna", "antenna_b")]
 import sys
 movers = ["main_pcb", "standoff_H1"] + [p["name"] for p in info["main_parts"]]
 if len(sys.argv) > 1: LIFT = float(sys.argv[1])

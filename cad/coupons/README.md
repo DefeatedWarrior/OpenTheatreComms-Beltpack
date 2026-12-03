@@ -13,6 +13,7 @@ rotate them in the slicer to the orientation given. None of them need supports.
 | 4 Pack snap | back shell bottom section, battery pack bottom section | both standing on their cut bottom face | The pack's bottom tooth clicks under the back shell's edge and holds; you can release it with a thumbnail |
 | 5 Dock pocket | front and back shell bottom-wall sections | inside face up (flat on the bed) | Put the two halves together: the dock contact board drops into the pocket flat, and its four pads line up with the windows |
 | 6 TPU corner | front and back shell bottom corner, TPU bottom cap corner | shells bottom-down; TPU section flange-down | The TPU section pushes on over the chamfered corner and sits flush. It's only a section, so it won't grip like the full cap: check the fit and thickness, not the hold |
+| 8 XLR | front and back shell bottom-left sections | both bottom-down | Put the halves together and drop your NC4MAH in from inside: the 25 mm square front sits flat in its pocket on the floor, the nose comes through the 22 mm hole, and the screw hole lines up with an ear. Check the carrier board's foot fits the slot beside it |
 | 7 USB port | front shell bottom section round the USB-C, TPU bottom cap section | shell piece bottom-down; TPU piece flange-down | Hold the shell piece against the built main PCB's USB-C (the board's bottom edge 0.3 mm from the inside face) and plug in your usual cables: the opening should hug the plug, and the plug should click fully home with the overmold in its pocket |
 
-Total is about 20 cm³ of PETG plus a little TPU, about an hour on a Bambu.
+Total is about 22 cm³ of PETG plus a little TPU, about an hour on a Bambu.

@@ -55,9 +55,16 @@ def squircle(w, h, z0, z1, cx=0.0, cy=0.0, n=KEY_N, grow=0.0):
         t = 2 * math.pi * k / 72; c, s_ = math.cos(t), math.sin(t)
         pts.append((cx + a * math.copysign(abs(c) ** (2 / n), c), cy + b * math.copysign(abs(s_) ** (2 / n), s_)))
     return cq.Workplane("XY").spline(pts, periodic=True).close().extrude(abs(z1 - z0)).translate((0, 0, min(z0, z1)))
-XLR_X = -24.0; XLR_Z = (fz(24.0) + bz(24.0)) / 2
-XLR_FW, XLR_FD, XLR_FT = 31.0, 26.0, 2.0          # D-size flange (x by z), thickness
-XLR_HOLES = [(XLR_X - 12.0, XLR_Z + 9.5), (XLR_X + 12.0, XLR_Z - 9.5)]   # diagonal M3 pair, 24 x 19 pitch
+# rev C: Neutrik A-series NC4MAH (right-angle PCB mount), rear-mounted through the bottom wall. Data from Neutrik's NC*MAH/MAV
+# drawings and the KiCad NC4MAH footprint: 25 x 25 square front 7.5 deep behind the panel, narrower body to 19.5 deep, 2.7 mm
+# round nose through a 22 mm hole, one 2.9 mm self-tapping screw through the panel into an ear on the 19.8 x 19.8 diagonal.
+# Its axis is 12.5 mm above its carrier PCB, which stands upright on the end side of it.
+XLR_X = -27.0; XLR_Z = -16.3
+XLR_SQ, XLR_SQD, XLR_DEPTH, XLR_NOSE = 25.0, 7.5, 19.5, 2.7
+XLR_HOLE_D = 22.3                                  # 22 mm cut-out + print allowance
+XLR_EARS = [(XLR_X + 9.9, XLR_Z + 9.9), (XLR_X - 9.9, XLR_Z + 9.9)]   # screw holes at both front corners, so either ear diagonal lands in the front half (one screw holds it)
+XLR_PCB_X = XLR_X - 12.5                           # carrier PCB top face (the connector side)
+XLR_PCB = (XLR_PCB_X - 1.6, XLR_PCB_X, -H / 2 + T + 0.2, -15.6, XLR_Z - 11.8, XLR_Z + 11.8)
 USB_X, USB_Z = 9.0, MZ1 + 3.16 / 2
 USB_HOLE = (9.3, 3.7, 1.84)        # rev C: snug opening round the plug shell (8.4 x 2.6)
 USB_OVM = (12.8, 7.2, 3.0)         # pocket for the cable overmold, so the plug seats fully
@@ -69,7 +76,7 @@ PK_CLR = 0.3
 END_SCREWS = [(sx * (DX + 13.6 * math.cos(math.radians(50))), DZ + sz * 13.6 * math.sin(math.radians(50))) for sx in (-1, 1) for sz in (1, -1)]
 TOP_PCB_HOLES = [(sx * 20.0, z) for sx in (-1, 1) for z in (-6.0, -25.5)]
 MAIN_HOLES = {"H1": (-30.0, -9.0), "H2": (38.0, 12.0), "H3": (-6.0, 25.5), "H4": (38.0, -32.5), "H5": (-10.0, -32.5)}
-BACK_SCREWS = {"S2": (44.2, -33.0), "S3": (-30.0, -9.0), "S4": (-41.0, -33.0)}   # rev C: S1/S2 by the tab sat in the dials' path; one screw at the lower right instead (the top plate ties the halves at the top)
+BACK_SCREWS = {"S2": (44.2, -33.0), "S3": (-30.0, -9.0), "S4": (-41.0, -11.4)}   # rev C: S1/S2 by the tab sat in the dials' path; one screw at the lower right instead; S4 sits above the XLR carrier (the top plate ties the halves at the top)
 STATUS = [(sx * 45.8, DZ) for sx in (-1, 1)]       # top PCB D5 / D6
 RAIL_X = 10.0
 MAIN_PTS = [(-13.0, -36.0), (41.0, -36.0), (41.0, 16.0), (21.0, 16.0), (21.0, 28.5), (-21.0, 28.5),
@@ -156,8 +163,11 @@ for sx in (-1, 1):
     shell = shell.cut(Solid.makeCone(DR_BOT + 0.6, DR_TOP + 0.6, DH + 0.6, V(cx, DY0 - 0.6, DZ), V(0, 1, 0)))   # dial clearance inside
     shell = shell.cut(cylY(cx, DZ, DR_TOP + 0.6, DY1, Y_CAP + 0.01))
 # --- bottom face
-shell = shell.cut(cylY(XLR_X, XLR_Z, 12.0, -H / 2 - 1, -H / 2 + T + 1))
-for x, z in XLR_HOLES: shell = shell.cut(cylY(x, z, 1.6, -H / 2 - 1, -H / 2 + T + 0.5))
+shell = shell.cut(cylY(XLR_X, XLR_Z, XLR_HOLE_D / 2, -H / 2 - 1, -H / 2 + T + 1))
+for x, z in XLR_EARS: shell = shell.cut(cylY(x, z, 1.6, -H / 2 - 1, -H / 2 + T + 0.5))
+# pocket for the connector's 25 mm square front and the foot of its carrier board (the walls are 25.6 apart there)
+shell = shell.cut(ob_y(XLR_SQ + 0.5, XLR_SQ + 0.5, 1.2, XLR_X, XLR_Z, -H / 2 + T - 0.01, -H / 2 + T + XLR_SQD + 0.3))
+shell = shell.cut(box(XLR_PCB[0] - 0.3, XLR_PCB[1], -H / 2 + T - 0.01, -H / 2 + T + XLR_SQD + 0.3, XLR_PCB[4] - 0.3, XLR_PCB[5] + 0.3))
 shell = shell.cut(ob_y(USB_HOLE[0], USB_HOLE[1], USB_HOLE[2], USB_X, USB_Z, -H / 2 - 1, -H / 2 + T + 0.5))
 shell = shell.cut(ob_y(USB_OVM[0], USB_OVM[1], USB_OVM[2], USB_X, USB_Z, -H / 2 - 1, -37.3))       # overmold pocket: the plug face meets the receptacle mouth
 shell = shell.cut(cylY(TRRS_X, TRRS_Z, 3.2, -H / 2 - 1, -H / 2 + T + 0.5))
@@ -235,9 +245,6 @@ for nm in ("S2", "S4"):
     fs_add(teardropZ(x, y, 2.6, zs - 0.01, zf))
     front_shell = front_shell.cut(cylZ(x, y, 1.6, zs - 0.1, zs + 4.0))
     bs_add(teardropZ(x, y, 2.6, bz(x, T - 0.01), zs + 0.01))                 # back-half tube to the split face
-for x, z in XLR_HOLES:
-    (fs_add if z > zsplit(x) else bs_add)(cylY(x, z, 3.0, -H / 2 + T - 0.3, -H / 2 + T + 5.0))
-    front_shell = front_shell.cut(cylY(x, z, 2.0, -H / 2 + T - 1, -H / 2 + T + 5.5)); back_shell = back_shell.cut(cylY(x, z, 2.0, -H / 2 + T - 1, -H / 2 + T + 5.5))
 log("front shell done")
 
 # --- back shell: screw holes, belt rails, latch dimple
@@ -261,12 +268,13 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
     zone = box(-W, W, sgn * (H / 2 - CAP_H), sgn * (H / 2 + BAND + 0.01), -120, 20)
     cap = ring.intersect(zone).cut(W_(plan_solid(3.5)).intersect(box(-W, W, sgn * (H / 2 - 0.5), sgn * (H / 2 + 6), -120, 20)))
     if sgn < 0:
-        cap = cap.cut(box(XLR_X - XLR_FW / 2 - 0.6, XLR_X + XLR_FW / 2 + 0.6, -H, -H / 2 + 1, XLR_Z - XLR_FD / 2 - 0.6, XLR_Z + XLR_FD / 2 + 0.6))
+        cap = cap.cut(cylY(XLR_X, XLR_Z, XLR_HOLE_D / 2 + 0.6, -H, -H / 2 + 1))
+        for x, z in XLR_EARS: cap = cap.cut(cylY(x, z, 3.4, -H, -H / 2 + 1))      # screw-head access
         cap = cap.cut(ob_y(USB_OVM[0] + 0.2, USB_OVM[1] + 0.2, USB_OVM[2] + 0.1, USB_X, USB_Z, -H, -H / 2 + 1)).cut(cylY(TRRS_X, TRRS_Z, 3.6, -H, -H / 2 + 1))
         cap = cap.cut(ob_y(PWR_W + 1.4, PWR_D + 1.4, (PWR_D + 1.4) / 2 - 0.01, PWR_X, PWR_Z, -H, -H / 2 + 1)).cut(cylY(LAMP_X, LAMP_Z, 2.0, -H, -H / 2 + 1))
     add(name, cap, TPU, "Enclosure", "TPU top cap" if sgn > 0 else "TPU bottom cap",
         "TPU 95A in the department colour; stretches over the top/bottom 7 mm and hides the end screws." if sgn > 0 else
-        "TPU 95A bumper; cut round the XLR flange and every bottom opening.", True, (0, 72 if sgn > 0 else -50, 0))
+        "TPU 95A bumper; cut round the XLR nose, its screw heads and every bottom opening.", True, (0, 72 if sgn > 0 else -50, 0))
 
 # ================================================================= knobs (TPU tyre on a PETG hub)
 for sx, side in ((-1, "left"), (1, "right")):
@@ -451,19 +459,31 @@ for i, x in enumerate((6.0, 12.0, 18.0)):
 stand = cq.Workplane("XY").polygon(6, 3.5 / math.cos(math.pi / 6)).extrude(MZ0 - bz(-30.0, T) - 0.15).translate((-30.0, -9.0, bz(-30.0, T) + 0.15))
 add("standoff_H1", stand.cut(cylZ(-30.0, -9.0, 1.0, -40, 0)), NICKEL, "Hardware", "M2 standoff 18 mm", "M2 male-female hex standoff: holds the main PCB and takes back-shell screw S3.", False, (0, 0, -12))
 
-# ================================================================= XLR-4 (generic D-type, Neutrik D-size envelope)
+# ================================================================= XLR-4: Neutrik NC4MAH on its carrier PCB
 log("xlr")
-fy1 = -H / 2; fy0 = fy1 - XLR_FT        # rev C: flange on the bottom face (the recess was an unsupported ceiling)
-xl = W_(box(XLR_X - XLR_FW / 2, XLR_X + XLR_FW / 2, fy0, fy1, XLR_Z - XLR_FD / 2, XLR_Z + XLR_FD / 2)).edges("|Y").fillet(2.0)
-for x, z in XLR_HOLES: xl = xl.cut(cylY(x, z, 1.6, fy0 - 1, fy1 + 1))
-xl = xl.cut(cylY(XLR_X, XLR_Z, 9.6, fy0 - 1, fy1 + 1))
-body_x = W_(cylY(XLR_X, XLR_Z, 9.75, fy1, fy1 + 18.0)).cut(cylY(XLR_X, XLR_Z, 9.0, fy0 - 1, fy1 + 6.0))
-xl = xl.union(body_x).union(cylY(XLR_X, XLR_Z, 8.0, fy1 + 17.99, fy1 + 21.0))
-xl = xl.union(cylY(XLR_X, XLR_Z, 9.0, fy1 + 5.99, fy1 + 7.0))
+yp = -H / 2 + T                           # panel inner face; the connector axis runs +y from here
+def xd(d0, d1): return yp + d0, yp + d1
+def zsq(w, d0, d1, r=1.0, x0=None, x1=None):     # a block w wide (z) spanning x0..x1, between depths d0..d1
+    x0 = XLR_X - XLR_SQ / 2 if x0 is None else x0; x1 = XLR_X + XLR_SQ / 2 if x1 is None else x1
+    return ob_y(x1 - x0, w, r, (x0 + x1) / 2, XLR_Z, *xd(d0, d1))
+xl = W_(zsq(XLR_SQ, 0.0, XLR_SQD, 1.5))
+xl = xl.union(zsq(18.5, XLR_SQD - 0.01, 12.0, 1.0, XLR_X - 9.9, XLR_X + 9.9)).union(zsq(17.6, 11.99, XLR_DEPTH, 1.0, XLR_X - 9.9, XLR_X + 9.9))
+xl = xl.union(W_(cylY(XLR_X, XLR_Z, 11.0, yp - XLR_NOSE, yp + 0.01)).cut(cylY(XLR_X, XLR_Z, 9.4, yp - XLR_NOSE - 1, yp - 0.5)))
+for x, z in XLR_EARS: xl = xl.cut(cylY(x, z, 1.2, yp - 1, yp + 6.0))            # pilot hole in each ear
 for k in range(4):
     a = math.radians(45 + 90 * k)
-    xl = xl.union(cylY(XLR_X + 4.0 * math.cos(a), XLR_Z + 4.0 * math.sin(a), 0.8, fy1 + 1.5, fy1 + 6.5))
-add("xlr4", xl, SILVER, "Connectors", "XLR-4 male (D-type)", "Generic D-size panel XLR-4M, front mount: 24 mm cutout, 2 x M3 on 24 x 19, flange 31 x 26 (Neutrik NC4MD-L-1 envelope: verify your part).", False, (0, -30, 0), src="XLR")
+    xl = xl.union(cylY(XLR_X + 4.0 * math.cos(a), XLR_Z + 4.0 * math.sin(a), 0.8, yp - XLR_NOSE + 0.5, yp))
+# right-angle pins down into the carrier (footprint rows at 12.7 and 17.78 behind the panel)
+for fx, fy in ((0, 0), (13.96, 0), (3.17, 5.08), (6.98, 5.08), (10.79, 5.08)):
+    y_, z_ = yp + 17.78 - fy, XLR_Z + fx - 6.98
+    xl = xl.union(box(XLR_PCB_X - 1.6 - 1.2, XLR_X - 9.85, y_ - 0.5, y_ + 0.5, z_ - 0.5, z_ + 0.5))
+add("xlr4", xl, SILVER, "Connectors", "XLR-4 male (Neutrik NC4MAH)",
+    "Neutrik A-series NC4MAH, 4-pin male, right-angle PCB mount, rear-mounted: its 22 mm nose through the bottom wall, one 2.9 mm self-tapping screw (Neutrik's PLASTITE) through the wall into an ear. Soldered to its carrier PCB.", False, (0, -30, 0), src="XLR")
+cp = W_(box(*XLR_PCB)).edges("|X").fillet(0.8)
+for fx, fy, r in ((0, 0, 0.8), (13.96, 0, 0.8), (3.17, 5.08, 0.6), (6.98, 5.08, 0.6), (10.79, 5.08, 0.6)):
+    cp = cp.cut(Solid.makeCylinder(r, 4, V(XLR_PCB[0] - 1, yp + 17.78 - fy, XLR_Z + fx - 6.98), V(1, 0, 0)))
+add("xlr_pcb", cp, PCB, "Connectors", "XLR carrier PCB",
+    "1.6 mm FR4, 2 layers, 23.6 x 20.8 mm. Carries the NC4MAH upright on the end side of it; five wire pads (Clear-Com order: 1 mic common, 2 mic +, 3 ear -, 4 ear +, 5 shell) wired to the main board's J3.", False, (-12, -30, 0))
 
 # ================================================================= battery pack
 log("pack")

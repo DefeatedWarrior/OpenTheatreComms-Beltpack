@@ -10,6 +10,7 @@ passes DRC with 0 errors and 0 unconnected pads. The Python that generates them 
 | `top_pcb/` | Beltpack top board under the keys: OLED, four keys, six RGB lights (LP5024), both dials, IO expander | 99.8 × 26.5 mm curved pill | 1.6 mm, 2 layers |
 | `pack_lid_pcb/` | Battery pack pad board (spring-pin contacts) | 24 × 8 mm | 0.8 mm, 2 layers |
 | `dock_contact_pcb/` | Dock contact board in the case bottom | 22 × 11 mm | 0.8 mm, 2 layers |
+| `xlr_carrier_pcb/` | Carrier for the headset XLR (Neutrik NC4MAH), upright beside it in the case's lower-left corner (case rev C) | 23.6 × 20.5 mm | 1.6 mm, 2 layers |
 | `base_pcb/` | Base station carrier for the ESP32-P4-NANO | 150 × 90 mm | 1.6 mm, 2 layers |
 
 All five are ordered with leaded HASL (see `../order/ORDER_README.md`).
@@ -25,7 +26,7 @@ Each project keeps the CadQuery reference layers it started from: `Place.F` (Use
   Encoders at (±37.5, +1.7) on B.Cu, shafts pointing down into the dial hubs.
 - **Main PCB**: viewed from the front, F.Cu = front face. Origin at the case centre; +Y up. The bottom edge is at Y = −36.0.
 - **Pack pad board**: viewed from the front, same frame as the main PCB.
-- **Dock contact and base boards**: see their own READMEs.
+- **Dock contact, XLR carrier and base boards**: see their own READMEs.
 
 ## Height limits
 

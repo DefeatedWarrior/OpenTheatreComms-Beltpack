@@ -33,7 +33,7 @@ is the same page as `viewer/`.
 
 - **Size:** 105 × 77 × 30 mm shell (108 × 81 × 35 mm with the TPU caps, 39 mm deep with the belt plate). The back follows a 400 mm radius to sit on the hip.
 - **Controls:** four talk keys and a 1.3 in OLED on the flat top, a detented dial at each round end, Back / Function / Menu in a recessed panel on the front.
-- **Bottom:** XLR-4 male (D-type), power button, USB-C, 3.5 mm TRRS, flashlight.
+- **Bottom:** XLR-4 male (Neutrik A-series NC4MAH on a carrier PCB), power button, USB-C, 3.5 mm TRRS, flashlight.
 - **Power:** a 104050 Li-ion pack (2500 mAh) forms the back of the case; the belt plate slides up its rails and locks it in. Three spring pins carry battery +, NTC and battery −; a JST XH 2-pin socket (J11) on the main board is a second battery input for a wired cell or bench supply.
 - **Dock contacts:** four contact pads in the case bottom (VBUS, D+, D−, GND) on a small contact board lying in the case bottom under
   the battery pack, cabled flat to J12, a vertical socket at the main board's bottom edge. A dock charges the pack and talks USB to it (pairing, settings, firmware); a diode keeps the USB-C's 5 V off the pads.

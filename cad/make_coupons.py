@@ -15,6 +15,7 @@ C = {
  "6_tpu_corner": [("front_shell", piece("front_shell", 28, 56, -39, -29, -40, 2)), ("back_shell", piece("back_shell", 28, 56, -39, -29, -40, 2)),
                   ("tpu_bottom", piece("tpu_bottom", 28, 56, -42, -29, -40, 3))],
  "7_usb_port": [("front_shell", piece("front_shell", -1, 19, -39, -33, -14, 1)), ("tpu_bottom", piece("tpu_bottom", -1, 19, -41, -33, -14, 2))],
+ "8_xlr": [("front_shell", piece("front_shell", -45, -12, -39, -27, -40, 2)), ("back_shell", piece("back_shell", -45, -12, -39, -27, -40, 2))],
 }
 files = []
 for name, parts in C.items():

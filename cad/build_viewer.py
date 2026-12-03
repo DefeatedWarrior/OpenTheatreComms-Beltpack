@@ -40,7 +40,7 @@ rep('''<p class="note" style="margin-top:8px">Mass assumes 4 walls and 25% infil
         end. Keycaps flange-down, front buttons on their side, hubs on their big flat end, TPU dials wide end down, TPU caps open side up.</p>''')
 rep('''<p class="note">Concept geometry. Bought parts are envelopes from typical datasheet sizes, so check every footprint
         before PCB layout.''', '''<p class="note">Positions come from the v1 KiCad boards. A few bought-part sizes are typical figures to check on
-        your parts: the XLR flange and the JST SH plugs. The encoder shafts stay full length (24.5 mm); the dial hubs push onto them. Don't fit the main PCB's J11 (JST XH): it is 7 mm tall and the front shell only clears 5.6.''')
+        your parts: the Neutrik NC4MAH XLR and the JST SH plugs. The encoder shafts stay full length (24.5 mm); the dial hubs push onto them. Don't fit the main PCB's J11 (JST XH): it is 7 mm tall and the front shell only clears 5.6.''')
 rep("const GROUP_ORDER = ['Enclosure', 'Controls', 'Display', 'PCB', 'RF', 'Power', 'Hardware'];",
     "const GROUP_ORDER = ['Enclosure', 'Controls', 'Display', 'Electronics', 'Connectors', 'Radio', 'Power', 'Hardware'];")
 rep("const GROUP_TITLE = { Enclosure: 'Enclosure', Controls: 'Controls', Display: 'Keypad and display', PCB: 'Main board', RF: 'Antenna', Power: 'Power', Hardware: 'Hardware' };",
@@ -54,7 +54,7 @@ rep("const METAL = /shield|xlr4_shell|xlr4_pins|_nut|_shaft|_pins|usb_c|screw|in
 rep("const INTERNAL = new Set(['esp32_shield', 'lr2021_shield', 'nau88c22', 'cell_pouch', 'antenna_flex', 'keypad_pcb']);",
     "const INTERNAL = new Set(['esp32s3', 'lr2021', 'codec', 'cell', 'antenna', 'antenna_b', 'rf_switch', 'top_pcb', 'main_pcb', 'enc_right', 'dock_pcb']);")
 rep(re.search(r"const LABELS = \[.*?\];", t, re.S).group(0), """const LABELS = [
-  ['xlr4', 'Headset XLR-4'], ['trrs', '3.5 mm'], ['usb_c', 'USB-C'], ['power_plunger', 'Power'], ['lamp_led', 'Flashlight'],
+  ['xlr4', 'Headset XLR-4 (NC4MAH)'], ['trrs', '3.5 mm'], ['usb_c', 'USB-C'], ['power_plunger', 'Power'], ['lamp_led', 'Flashlight'],
   ['knob_left', 'Keys 1–2 level'], ['knob_right', 'Keys 3–4 level'], ['oled_glass', 'OLED'], ['keycap_1', 'Talk 1'], ['keycap_4', 'Talk 4'],
   ['front_back', 'Back'], ['front_function', 'Function'], ['front_menu', 'Menu'],
   ['antenna', '915 MHz antenna A'], ['antenna_b', '915 MHz antenna B'], ['lr2021', 'LR2021 radio'], ['rf_switch', 'RF switch'], ['esp32s3', 'ESP32-S3'], ['codec', 'Codec'],
