@@ -123,12 +123,14 @@ def _edged(i, y0, y1, r_top, r_bot, kind):
             except Exception: continue
         else: print("edge skipped", sel, i, kind)
     return b_
-def outer(s, bg, kind, top=None):
-    """Outer body grown s mm on the front, ends and bottom, bg mm on the back, s - SKIN (or to y = top) on the top."""
-    yt = H / 2 + s - SKIN if top is None else top; rt = EDGE_R + s - SKIN
-    b_ = _edged(-s, -H / 2 - s, yt, rt, EDGE_R + s, kind)
+def outer(s, bg, kind, top=None, grow=None):
+    """Outer body grown s mm on the front, ends and bottom, bg mm on the back, s - SKIN (or to y = top) on the top.
+    grow: chamfer legs = the shell's own legs + grow (a 45 deg chamfer offset evenly by t needs grow = t(2 - sqrt 2))."""
+    yt = H / 2 + s - SKIN if top is None else top
+    rt = EDGE_R + (s - SKIN if grow is None else grow); rb = EDGE_R + (s if grow is None else SKIN + grow); rbb = EDGE_R + (bg if grow is None else grow)
+    b_ = _edged(-s, -H / 2 - s, yt, rt, rb, kind)
     if s - bg > 1e-6:      # the back face stays put: swap in the body grown only bg there
-        b_ = b_.cut(axis_cyl(R_B - bg)).union(_edged(-bg, -H / 2 - bg, yt, rt, EDGE_R + bg, kind).intersect(axis_cyl(R_B - bg + 3.0)))
+        b_ = b_.cut(axis_cyl(R_B - bg)).union(_edged(-bg, -H / 2 - bg, yt, rt, rbb, kind).intersect(axis_cyl(R_B - bg + 3.0)))
     return b_
 B0 = outer(SKIN, 0.0, "chamfer")      # 45 deg chamfers print without supports; the TPU caps cover them
 CAV = plan_solid(T).intersect(box(-W, W, -H / 2 + T, Y_TOP, -120, 20))
@@ -313,11 +315,13 @@ add("top_plate", top_plate, CASE, "Enclosure", "Top plate", "Carries the keycaps
 
 # ================================================================= TPU caps
 log("tpu")
-G = outer(SKIN + BAND, BAND, "fillet"); ring = W_(G).cut(B0)
-G_top = outer(SKIN + BAND, BAND, "fillet", top=H / 2 + TOP_RIM)      # D: the top cap's rim stands 0.8 mm above the keycaps
+# rev C print fix: the caps' outer edges are 45 deg chamfers parallel to the shell's (were rounds, which left steep overhangs
+# right at the bed when the caps print open side up); 1.6 mm thick all round
+G = outer(SKIN + BAND, BAND, "chamfer", grow=BAND * (2 - math.sqrt(2))); ring = W_(G).cut(B0)
+G_top = outer(SKIN + BAND, BAND, "chamfer", top=H / 2 + TOP_RIM, grow=BAND * (2 - math.sqrt(2)))      # D: the top cap's rim stands 0.8 mm above the keycaps
 for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
     zone = box(-W, W, sgn * (H / 2 - CAP_H), sgn * (H / 2 + TOP_RIM + 0.01) if sgn > 0 else -(H / 2 + SKIN + BAND + 0.01), -120, 20)
-    cap = (W_(G_top).cut(B0) if sgn > 0 else ring).intersect(zone).cut(W_(plan_solid(3.5)).intersect(box(-W, W, sgn * (H / 2 - 0.5), sgn * (H / 2 + 6), -120, 20)))
+    cap = (W_(G_top).cut(B0) if sgn > 0 else ring).intersect(zone).cut(W_(plan_solid(3.5 if sgn > 0 else 5.0)).intersect(box(-W, W, sgn * (H / 2 - 0.5), sgn * (H / 2 + 6), -120, 20)))
     if sgn < 0:
         cap = cap.cut(cylY(XLR_X, XLR_Z, XLR_HOLE_D / 2 + 0.6, -H, -H / 2 + 1))
         for x, z in XLR_EARS: cap = cap.cut(cylY(x, z, 3.4, -H, -H / 2 + 1))      # screw-head access

@@ -65,7 +65,7 @@ short bridges and slopes, listed below.
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
 | power_plunger | On its side | Short slopes only |
 | knob_left, knob_right (TPU) | Wide end down | Nothing overhangs |
-| tpu_top, tpu_bottom (TPU) | Open side up | Short arches over the bottom openings. tpu_bottom is now a U, about 60 mm tall with the end bumpers: print it slowly (TPU at 20–25 mm/s) |
+| tpu_top, tpu_bottom (TPU) | Open side up, with a 5 mm brim | Outer edges are 45-degree chamfers, so nothing overhangs at the bed. tpu_bottom is a U about 60 mm tall with the end bumpers: print it slowly (TPU at 20–25 mm/s); the only ledge is the 1.2 mm lip at the top of each bumper. 1.6 mm walls = four 0.4 mm lines |
 
 The back shell and belt plate each have one zero-length edge in the mesh (the pole of the latch dimple); the slicer repairs it
 on import with no change to the shape.
