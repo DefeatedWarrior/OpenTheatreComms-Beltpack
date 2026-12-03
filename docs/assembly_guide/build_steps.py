@@ -54,14 +54,14 @@ step('Before you start', 'Gather the tools, settle two fit-or-leave decisions, a
 bp = take('base', fitted('base', 'F', lambda p: isP(p)))
 step('Base · paste and passives', 'Tape the base board under the top stencil, print the paste in one pass, then place every resistor, capacitor, bead and inductor.', 'base', 'F', 'base',
      tips=['Work one value at a time and keep each strip in its bag until you place it.', 'L1 is the 4 x 4 mm buck inductor: no polarity.'], grs=groups('base', bp))
-bs = take('base', ['U2','U3','U5','U6','U7','D1','D2','D3','D4'] + [f'LED{i}' for i in range(1,13)])
+bs = take('base', ['U2','U3','U5','U6','U7','D1','D2','D3','D4'] + [f'LED{i}' for i in range(1,13)] + ['U4'])
 step('Base · chips, diodes and lights', 'The polarised parts. Check every one against the map marker before it touches the paste.', 'base', 'F', 'base',
-     tips=['The twelve WS2812B-Minis all face the same way: pad 1 (VDD) as marked on the map.', 'D3 (SMAJ26A) is drawn with a two-way symbol but is a one-way part: band to the VIN pad.'], grs=groups('base', bs, order='keep'))
+     tips=['The twelve WS2812B-Minis all face the same way: pad 1 (VDD) as marked on the map.', 'D3 (SMAJ26A) is drawn with a two-way symbol but is a one-way part: band to the VIN pad.', 'LR2021 radio: goes through the reflow like the ESP32 (paste on all 24 pads; the ground pad underneath can only be soldered this way). Pin 1 (VDD) corner as on the map, checked against the Elecrow drawing. Keep it in its sealed bag until now; if it has sat open for days, bake it at about 60 °C for a few hours first.'], grs=groups('base', bs, order='keep'))
 step('Base · reflow', 'Reflow the base on the hot plate, then inspect.', 'base', 'F', 'base', tips=REFLOW_PLATE + ['The WS2812B-Minis are rated for a 240 °C peak for under 10 s: keep it short.'],
-     tasks=['Paste fully reflowed everywhere', 'No bridges on U6 (TSSOP-24) or the SOT parts', 'Lights all sit flat and square'], kind='reflow')
-bh1 = take('base', ['U4','J2','J3'])
-step('Base · radio and SMA jacks', 'Iron work: the castellated LR2021 module and the two edge SMA jacks.', 'base', 'F', 'base',
-     tips=['Tack one corner of the LR2021, check pin 1 against the map, then solder the castellations with plenty of flux.', 'The SMA jacks straddle the rear edge: solder the centre pin, then the ground legs top and bottom.'], grs=groups('base', bh1, order='keep'))
+     tasks=['Paste fully reflowed everywhere', 'No bridges on U6 (TSSOP-24) or the SOT parts', 'Lights all sit flat and square', 'LR2021 flat and square, every castellation wetted'], kind='reflow')
+bh1 = take('base', ['J2','J3'])
+step('Base · SMA jacks', 'Iron work: the two edge SMA jacks.', 'base', 'F', 'base',
+     tips=['The SMA jacks straddle the rear edge: solder the centre pin, then the ground legs top and bottom.'], grs=groups('base', bh1, order='keep'))
 bh2 = take('base', ['U1','J5','SW1','SW2','SW3','SW4','SW5','SW6','ENC1','J1'])
 step('Base · sockets, switches, encoder, DC jack', 'The through-hole parts, lowest first.', 'base', 'F', 'base',
      tips=['U1 is two 2 x 13 female sockets: push them onto the NANO, set the NANO in place, then solder so the sockets line up.', 'Solder one leg of each switch, check it sits flat, then the rest.', 'The OLED module plugs into J5 later: check its pin order is GND, VCC, SCL, SDA first.'], grs=groups('base', bh2, order='keep'))
@@ -91,13 +91,10 @@ step('Main · back: paste and passives', 'Back (B) side first, flat on the hot p
 mbs = take('main', ['U11','U8','U4','U7','U10','U2','U3','Q1','D1','D12','D2','D3','D4','D5','D6'])
 step('Main · back: chips and diodes', 'Finest first: the LIS3DH (LGA), the NAU88C22 codec (QFN), the MAX17048 gauge (TDFN), then the rest.', 'main', 'B', 'bp',
      tips=['The LGA and TDFN have no visible joints: align them on the pads by eye before reflow and don\'t nudge them after.', 'D4-D6 are bidirectional ESD diodes (either way round); D1, D2, D3 and D12 are not.'], grs=groups('main', mbs, order='keep'))
-mbc = take('main', ['U5','J4','J12','J5','J6'])
-step('Main · back: ESP32, connectors, reflow', 'The ESP32 module, the two JST SH sockets and the two U.FLs, then reflow on the hot plate.', 'main', 'B', 'bp',
-     tips=['ESP32-S3-WROOM-1-N8R8 (C2913201): not the N8 Ghostlight uses. Check the label before placing.'] + REFLOW_PLATE,
-     grs=groups('main', mbc, order='keep'), tasks=['Back side reflowed', 'LGA, QFN and TDFN inspected under magnification', 'No bridges on U10 (TSSOP-24) or the ESP32 pads'])
-mbm = take('main', ['U6'])
-step('Main · radio module', 'The castellated LR2021 by iron or hot air, after the reflow.', 'main', 'B', 'bp',
-     tips=['Pin 1 (VDD) corner as on the map: check it against the Elecrow drawing.', 'Tack one corner, check alignment on all four sides, then solder the castellations and the four ground pads.'], grs=groups('main', mbm, order='keep'))
+mbc = take('main', ['U5','U6','J4','J12','J5','J6'])
+step('Main · back: ESP32, radio, connectors, reflow', 'The ESP32 module, the LR2021 radio, the two JST SH sockets and the two U.FLs, then reflow in the oven or on the hot plate.', 'main', 'B', 'bp',
+     tips=['ESP32-S3-WROOM-1-N8R8 (C2913201): not the N8 Ghostlight uses. Check the label before placing.', 'LR2021 radio: goes through the reflow like the ESP32 (paste on all 24 pads; the ground pad underneath can only be soldered this way). Pin 1 (VDD) corner as on the map, checked against the Elecrow drawing. Keep it in its sealed bag until now; if it has sat open for days, bake it at about 60 °C for a few hours first.', 'Do this side first and the front by hot air afterwards, so the ESP32 and the radio never hang upside down through a full reflow.'] + REFLOW_PLATE,
+     grs=groups('main', mbc, order='keep'), tasks=['Back side reflowed', 'LGA, QFN and TDFN inspected under magnification', 'No bridges on U10 (TSSOP-24) or the ESP32 pads', 'LR2021 flat and square, every castellation wetted'])
 mfp = take('main', [r for r in fitted('main', 'F') if isP(P('main', r))])
 step('Main · front: paste and passives', 'Rest the board on spare boards, print the front side and place its passives.', 'main', 'F', 'bp', grs=groups('main', mfp))
 mfs = take('main', ['U1','Q2','Q3','Q4','D7','D8','D9','D11','SW1','SW2','SW3','SW4','J2','J1'])
