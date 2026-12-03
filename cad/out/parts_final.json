@@ -74,14 +74,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -52.557776386875545,
-    31.49597928766698,
-    -31.75672985966898,
-    52.55777638687567,
-    38.60507493242428,
-    -0.9779750644311527
+    -51.239226673777615,
+    33.19851932200513,
+    -30.436894019156828,
+    51.23922667377774,
+    38.57368728872732,
+    -1.2263127112726893
    ],
-   "volume": 3870.6
+   "volume": 2767.2
   },
   {
    "name": "tpu_top",
@@ -140,14 +140,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -52.33463269138053,
-    19.88564384418435,
-    -31.532382516039718,
-    -22.665367308619512,
-    30.314356155815645,
-    -1.863117133278661
+    -52.06476173353457,
+    19.887217040081545,
+    -31.262511558193758,
+    -22.935238266465614,
+    29.312782959918458,
+    -2.132988091124621
    ],
-   "volume": 2684.0
+   "volume": 2338.9
   },
   {
    "name": "hub_left",
@@ -184,14 +184,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    22.665367308619487,
-    19.88564384418435,
-    -31.532382516039725,
-    52.33463269138048,
-    30.314356155815645,
-    -1.8631171332786556
+    22.935238266465436,
+    19.88721704008154,
+    -31.262511558193758,
+    52.06476173353438,
+    29.312782959918465,
+    -2.1329880911246004
    ],
-   "volume": 2684.0
+   "volume": 2338.9
   },
   {
    "name": "hub_right",
@@ -216,10 +216,54 @@
    "volume": 1688.2
   },
   {
+   "name": "dial_hood_left",
+   "label": "Left dial hood",
+   "group": "Enclosure",
+   "desc": "PETG. Covers the dial from above and forms the end of the case between the dial and the TPU cap; screwed under the top PCB through its end notches by the top plate's two end screws. Print floor-down.",
+   "explode": [
+    -20,
+    30,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -52.515440186631686,
+    29.690964492066605,
+    -31.714393659424996,
+    -20.294684798025877,
+    36.317285303455776,
+    -1.0740144889219954
+   ],
+   "volume": 1609.3
+  },
+  {
+   "name": "dial_hood_right",
+   "label": "Right dial hood",
+   "group": "Enclosure",
+   "desc": "PETG. Covers the dial from above and forms the end of the case between the dial and the TPU cap; screwed under the top PCB through its end notches by the top plate's two end screws. Print floor-down.",
+   "explode": [
+    20,
+    30,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    20.29062627112911,
+    29.690625332425224,
+    -31.714393659424996,
+    52.515440186631686,
+    36.317285303455776,
+    -1.0740144889219532
+   ],
+   "volume": 1555.5
+  },
+  {
    "name": "dial_cup_left",
    "label": "Left dial cup",
    "group": "Enclosure",
-   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.",
+   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the dial hood. Print floor-down.",
    "explode": [
     -20,
     8,
@@ -229,19 +273,19 @@
    "price": null,
    "bbox": [
     -51.70128119021193,
-    18.255993700312903,
+    18.260103204827633,
     -30.901919122724507,
-    -20.17564162438466,
-    31.244006299687097,
+    -20.639504890755127,
+    29.539896795172368,
     -2.493418707537415
    ],
-   "volume": 1108.4
+   "volume": 1030.1
   },
   {
    "name": "dial_cup_right",
    "label": "Right dial cup",
    "group": "Enclosure",
-   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.",
+   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the dial hood. Print floor-down.",
    "explode": [
     20,
     8,
@@ -250,14 +294,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    20.16323105365639,
-    18.243583129584632,
+    20.62221326367078,
+    18.242811577743286,
     -30.901919122724514,
     51.70128119021194,
-    31.256416870415368,
+    29.557188422256715,
     -2.4934187075374092
    ],
-   "volume": 1108.4
+   "volume": 1030.1
   },
   {
    "name": "keycap_1",

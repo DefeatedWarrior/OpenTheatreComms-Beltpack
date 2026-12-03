@@ -14,8 +14,10 @@ short bridges and slopes, listed below.
   back, then drop it onto its five bosses. Fit the XLR and stick both antennas in first; fit the dock contact board after.
 - **Encoder shafts stay full length.** The dial hub pushes onto the round part of the 6 mm shaft: a 6.3 mm bore with three
   crush ribs, 10.6 mm long, with a 2.7 mm wall (rev B's was under 1 mm). Add a drop of CA if a hub ever slips.
-- **No thin bands or knife edges at the ends.** The case is open round each dial; the band above the dial is part of the top
-  plate, and a printed **dial cup** closes off the inside, so no board shows.
+- **No thin bands or knife edges at the ends.** The case is open round each dial. A printed **dial hood** covers each dial from
+  above and forms the end of the case up to the TPU cap: one solid L-section piece, screwed under the top PCB through the
+  board's end notches by the top plate's end screws. A printed **dial cup** closes off the inside below, so no board shows.
+- **OLED locator:** four L-shaped lugs under the top plate hold the glass square under its window.
 - **Bigger buttons.** Talk keys are squircles (about 11 x 17 and 12 x 15 mm, were 13 and 10 mm round). Back and Menu are 11 mm
   round (were 9), Function a 16 x 11 pill (was 20 x 8). Power is a 9 x 6.5 oval (was 5 mm round).
 - **USB-C is enclosed.** The opening hugs the plug shell, with a pocket for the cable's overmold so the plug seats fully.
@@ -24,7 +26,7 @@ short bridges and slopes, listed below.
 
 ## Materials
 
-- **PETG:** front shell, back shell, top plate, both dial cups, battery pack, belt plate, keycaps 1-4, front buttons (back,
+- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, keycaps 1-4, front buttons (back,
   function, menu), dial hubs, power plunger
 - **TPU 95A:** tpu_top, tpu_bottom (corner caps), knob_left, knob_right (dial tyres)
 
@@ -36,6 +38,7 @@ short bridges and slopes, listed below.
 | back_shell | Standing on its bottom face, with a brim | One 42 mm bridge along the top edge of the battery opening, hidden behind the pack |
 | top_plate | Face down | Shallow OLED recess and short slopes only |
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
+| dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
 | belt_plate | Standing on its bottom edge | One 6.5 mm bridge |
 | keycap_1 to keycap_4 | Flange down | Nothing overhangs |
@@ -53,11 +56,12 @@ on import with no change to the shape.
 - 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws at the two bottom corners
 - 2 x M2 x 20 screws for those corners, and 1 x M2 x 6 into the standoff (S3)
 - 1 x M2 x 18 male-female hex standoff on the main PCB's H1
-- 4 x M2 x 5 countersunk self-tapping screws for the top plate, under the TPU cap band
+- 4 x M2 x 5 countersunk self-tapping screws for the top plate into the front and back walls, under the TPU cap band
+- 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
 - 2 x M3 screws for the XLR flange
 
 ## Files
 
-- parts/: the 21 printed parts
+- parts/: the 23 printed parts
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD

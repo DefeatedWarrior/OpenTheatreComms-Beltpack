@@ -9,7 +9,7 @@ def piece(part, *bx): return P[part].intersect(box(*bx))
 C = {
  "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_1", P["keycap_1"]), ("keycap_2", P["keycap_2"])],
  "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_back", P["front_back"]), ("front_function", P["front_function"])],
- "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
+ "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
  "5_dock_pocket": [("front_shell", piece("front_shell", 12, 39, -39, -33, -25, -7)), ("back_shell", piece("back_shell", 12, 39, -39, -33, -25, -7))],
  "6_tpu_corner": [("front_shell", piece("front_shell", 28, 56, -39, -29, -40, 2)), ("back_shell", piece("back_shell", 28, 56, -39, -29, -40, 2)),

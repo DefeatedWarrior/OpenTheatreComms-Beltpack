@@ -44,6 +44,7 @@ PWR_W, PWR_D = 9.0, 6.5                                # rev C: power button, a 
 END_CUT = 30.5          # rev C: beyond |x| = 30.5 the case is open round the dial from y 18.3 up; the band above it is part of the top plate
 WIN_Y0 = 18.3           # bottom of the dial opening = top of the end wall, where the dial cup sits
 CUP_Y0, CUP_T = WIN_Y0, 1.0  # dial cup floor 18.3..19.3 (dial bottom 19.9)
+HOOD_Y0 = 29.7          # rev C: dial hood (screwed under the top PCB) from here up; dial tyre top at 29.3
 TOP_FIX = [(sx * 27.5, side) for sx in (-1, 1) for side in ("f", "b")]   # rev C: top plate screws (replace the end screws), under the TPU cap band
 # rev C talk keys: rounded rectangles (u0, u1, v0, v1) round the original PTS815 positions
 KEYCAP = [(-43.0, -32.4, 7.5, 25.0), (-30.4, -18.4, 8.6, 23.4), (18.4, 30.4, 8.6, 23.4), (32.4, 43.0, 7.5, 25.0)]   # bounding boxes
@@ -177,7 +178,7 @@ log("shell done")
 
 # ================================================================= split
 bands = W_(box(END_CUT, W, Y_CAP, Y_TOP + 0.01, -120, 20)).union(box(-W, -END_CUT, Y_CAP, Y_TOP + 0.01, -120, 20))
-top_plate = shell.intersect(box(-W, W, Y_TOP, H, -120, 20)).union(shell.intersect(bands))
+top_plate = shell.intersect(box(-W, W, Y_TOP, H, -120, 20))      # the band over each dial is now the dial hood's rim
 rest = shell.intersect(box(-W, W, -H, Y_TOP, -120, 20)).cut(bands)
 back_shell = rest.intersect(axis_cyl(R_SPLIT))
 front_shell = rest.cut(axis_cyl(R_SPLIT))
@@ -193,6 +194,15 @@ tongue = tongue.cut(box(-GW / 2 - 1.0, GW / 2 + 1.0, Y_TOP - 3, Y_TOP + 1, -40, 
 top_plate = top_plate.union(tongue)
 for x, z in TOP_PCB_HOLES:
     top_plate = top_plate.union(cylY(x, z, 2.2, TP1, Y_TOP + 0.3)).cut(cylY(x, z, 0.8, TP1 - 1, Y_TOP + 1.2))
+for x, z in END_SCREWS:      # rev C: M2 countersunk screws through the plate and the top PCB's end notches into the dial hoods (under the TPU cap)
+    top_plate = top_plate.cut(cylY(x, z, 1.15, Y_TOP - 1, H / 2 + 2)).cut(Solid.makeCone(1.15, 2.0, 0.85, V(x, 36.95, z), V(0, 1, 0)))
+    top_plate = top_plate.cut(cylY(x, z, 2.0, 37.79, H / 2 + 3))
+# rev C: four L-shaped lugs under the plate locate the OLED glass square under its window (clear of the key flanges and the tail)
+for su in (-1, 1):
+    for vv, sv in ((GL_V0, -1), (GL_V1, 1)):
+        cu, cv = su * (GW / 2 + 0.15), vv + sv * 0.15
+        lug = W_(box(cu, cu + su * 0.8, cv - sv * 3.5, cv + sv * 0.8, N(GL_Y0 + 0.4), N(Y_TOP) + 0.01)).union(box(cu + su * 0.8, cu - su * 3.5, cv, cv + sv * 0.8, N(GL_Y0 + 0.4), N(Y_TOP) + 0.01))
+        top_plate = top_plate.union(to_slope(lug))
 for x, sd in TOP_FIX:
     z = topfix_z(x, sd)
     top_plate = top_plate.cut(cylY(x, z, 1.15, Y_TOP - 1, H / 2 + 2)).cut(Solid.makeCone(1.15, 2.0, 0.85, V(x, 36.95, z), V(0, 1, 0)))
@@ -267,7 +277,7 @@ for sx, side in ((-1, "left"), (1, "right")):
         p0 = V(cx + DR_BOT * ca, DY0, DZ + DR_BOT * sa); p1 = V(cx + DR_TOP * ca, DY1, DZ + DR_TOP * sa)
         d_ = p1 - p0; tyre = tyre.cut(Solid.makeCylinder(0.75, d_.Length + 2, p0 - d_.normalized() * 1.0, d_.normalized()))
     tyre = tyre.cut(cylY(cx, DZ, 9.8, DY0 + 1.0, DY1 + 1)).cut(cylY(cx, DZ, 4.7, DY0 - 1, DY0 + 1.1))
-    tyre = tyre.cut(box(cx - 20, cx + 20, DY1 - 0.6, DY1 + 2, DZ - 20, DZ + 20))   # rev B: 1.3 mm under the top PCB, clear of its 0.9 mm LED driver parts
+    tyre = tyre.cut(box(cx - 20, cx + 20, HOOD_Y0 - 0.4, DY1 + 2, DZ - 20, DZ + 20))   # rev C: top at 29.3, 0.4 under the dial hood
     add(f"knob_{side}", tyre, DIAL, "Controls", f"{side.capitalize()} dial tyre",
         "TPU 95A truncated cone, 11.4 mm tall, 36 grip flutes. Hollow: the encoder body sits inside it. Its top clears the top PCB by 1.3 mm (the LP5024 and its parts sit over the right dial's rim).", True, (sx * 34, 0, 0))
     # rev C: the shaft stays full length (its D-flat is down by the ESP32 / battery, out of reach), so the hub grips the round
@@ -283,6 +293,33 @@ for sx, side in ((-1, "left"), (1, "right")):
     add(f"hub_{side}", hub, HUB, "Controls", f"{side.capitalize()} dial hub",
         "PETG insert bonded into the tyre. Pushes onto the full-length round shaft: 6.3 mm bore with three crush ribs (a tight push fit, add a drop of CA if it ever slips). Print on its big flat end.", True, (sx * 34, -14, 0))
 
+# ================================================================= dial hoods (rev C)
+# Replaces rev C's thin band over each dial: an L-section part (floor over the dial + rim round the end) screwed to the top PCB
+# through its end notches, clamped by the top plate's end screws. Pockets for the top PCB's underside parts; the encoder
+# body passes through. Prints floor-down with no supports.
+TOPB = [(175.5, 106.0, 5.3, 5.3), (172.4, 109.4, 3.3, 1.5), (172.6, 111.0, 3.3, 1.5), (177.4, 109.8, 3.3, 1.5)]   # top PCB underside parts by the right dial (KiCad x, y, w, h)
+for sx, side in ((-1, "left"), (1, "right")):
+    cx = sx * DX
+    endreg = box(sx * END_CUT, sx * (W + 5), HOOD_Y0, Y_TOP, -120, 20)
+    rim = W_(plan_solid(0)).cut(plan_solid(2.8)).intersect(endreg)
+    fl_end = W_(plan_solid(0)).intersect(box(sx * END_CUT, sx * (W + 5), HOOD_Y0, TP0 - 0.15, -120, 20))
+    fl_in = W_(cylY(cx, DZ, 17.2, HOOD_Y0, TP0 - 0.15)).intersect(plan_solid(T + 0.2))
+    hd = rim.union(fl_end).union(fl_in)
+    for x, z in END_SCREWS:
+        if x * sx > 0: hd = hd.union(W_(cylY(x, z, 2.2, HOOD_Y0, Y_TOP)).intersect(plan_solid(0)))
+    hd = hd.cut(W_(rrect(15.3, 16.1, HOOD_Y0 - 1, TP0 + 1, 2.0, cx, 15.9)).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, 0, 0)))   # encoder body + lugs
+    for x, z in END_SCREWS:
+        if x * sx > 0: hd = hd.cut(cylY(x, z, 0.8, HOOD_Y0 - 1, Y_TOP + 1))
+    if sx > 0:
+        for kx, ky, w, h in TOPB:
+            hd = hd.cut(box(kx - 150 - w / 2 - 0.3, kx - 150 + w / 2 + 0.3, TP0 - 1.2, TP0 + 1, ky - 120 - h / 2 - 0.3, ky - 120 + h / 2 + 0.3))
+    pcbzone = W_(plan_solid(2.6 - 0.2)).intersect(box(-W, W, TP0 - 0.15, TP1 + 0.2, -120, 20))
+    for x, z in END_SCREWS: pcbzone = pcbzone.cut(cylY(x, z, 2.9 - 0.2, TP0 - 1, TP1 + 1))         # the board's end notches: keep the boss whole there
+    hd = hd.cut(pcbzone)                                                                        # top PCB
+    hd = hd.intersect(B0).cut(front_shell).cut(back_shell)                                      # inside the chamfers under the TPU cap; clear of the wall ends
+    add(f"dial_hood_{side}", hd, CASE, "Enclosure", f"{side.capitalize()} dial hood",
+        "PETG. Covers the dial from above and forms the end of the case between the dial and the TPU cap; screwed under the top PCB through its end notches by the top plate's two end screws. Print floor-down.", True, (sx * 20, 30, 0))
+
 # ================================================================= dial cups (rev C)
 # A printed cup at each end closes the case round the dial: floor under it (sits on the end wall's top edge), a 15 deg wall
 # round its inside, trimmed to the shell's inner walls. It drops in after the main PCB and is held down by the top PCB.
@@ -290,16 +327,17 @@ for sx, side in ((-1, "left"), (1, "right")):
 CAVC = W_(plan_solid(T + 0.2)).intersect(box(-W, W, -H, Y_TOP, -120, 20))
 for sx, side in ((-1, "left"), (1, "right")):
     cx = sx * DX
-    r0, r1 = DR_BOT + 0.6, DR_TOP + 0.6 + (Y_CAP - 0.3 - DY1) * math.tan(math.radians(15.0))
-    outer = Solid.makeCone(r0 + 1.6, r1 + 1.6, Y_CAP - 0.3 - CUP_Y0, V(cx, CUP_Y0, DZ), V(0, 1, 0))
-    inner = Solid.makeCone(r0 + (CUP_T * math.tan(math.radians(15.0))), r1, Y_CAP - 0.3 - CUP_Y0 - CUP_T, V(cx, CUP_Y0 + CUP_T, DZ), V(0, 1, 0))
+    CT = HOOD_Y0 - 0.2                                                                       # cup wall top, under the hood floor
+    r0, r1 = DR_BOT + 0.6, DR_TOP + 0.6 + (CT - DY1) * math.tan(math.radians(15.0))
+    outer = Solid.makeCone(r0 + 1.6, r1 + 1.6, CT - CUP_Y0, V(cx, CUP_Y0, DZ), V(0, 1, 0))
+    inner = Solid.makeCone(r0 + (CUP_T * math.tan(math.radians(15.0))), r1, CT - CUP_Y0 - CUP_T, V(cx, CUP_Y0 + CUP_T, DZ), V(0, 1, 0))
     c = W_(outer).cut(inner).union(cylY(cx, DZ, 14.2, CUP_Y0, CUP_Y0 + CUP_T))
     c = c.cut(cylY(cx, DZ, 5.0, CUP_Y0 - 1, CUP_Y0 + 2))                                   # hub stem
     c = c.intersect(CAVC.union(W_(cylY(cx, DZ, 14.2, CUP_Y0 - 0.01, CUP_Y0 + CUP_T)).intersect(box(sx * END_CUT, sx * W, CUP_Y0 - 1, CUP_Y0 + 2, -120, 20))))
     c = c.cut(box(sx * END_CUT, sx * (W + 5), CUP_Y0 + CUP_T, H, -120, 20))                # open to the outside at the window
     c = c.cut(shell)                                                                        # trimmed to the shell's corner fillets
     add(f"dial_cup_{side}", c, CASE, "Enclosure", f"{side.capitalize()} dial cup",
-        "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.", True, (sx * 20, 8, 0))
+        "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the dial hood. Print floor-down.", True, (sx * 20, 8, 0))
 
 # ================================================================= keys, buttons, light pipes
 for i, (u, kw, kd) in enumerate(KEYS):
