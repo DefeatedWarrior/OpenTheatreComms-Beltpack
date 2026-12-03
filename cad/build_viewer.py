@@ -1,7 +1,7 @@
 """Build the final viewer page (index.html + beltpack.json) from the v3 viewer template."""
 import json, os, struct, base64, re
 here = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(here, "out"); V = os.path.join(here, "viewer")
+OUT = os.path.join(here, "out"); V = os.path.join(here, "..", "viewer")
 meta = json.load(open(os.path.join(OUT, "parts_final.json")))
 keep = ['name', 'label', 'group', 'desc', 'explode', 'printed', 'price', 'bbox', 'volume']
 trim = dict(envelope=meta['envelope'], slope=meta['slope'], oled=meta['oled'], oled_flip=True, oled_n=round(36.13 - 38.5, 3),
@@ -21,11 +21,11 @@ t = open(os.path.join(here, "..", "viewer", "template_fs.html")).read()
 def rep(a, b_, count=1):
     global t
     assert t.count(a) == count, (t.count(a), a[:70]); t = t.replace(a, b_)
-rep('<span class="eyebrow">Theatre intercom · concept v3</span>', '<span class="eyebrow">OpenTheatreComms · case rev B</span>')
+rep('<span class="eyebrow">Theatre intercom · concept v3</span>', '<span class="eyebrow">OpenTheatreComms · case rev C</span>')
 rep('<span class="chip" id="dims">136 × 96 mm · 28 mm deep at the centre, 35 at the ends · knobs +13 mm</span>',
     '<span class="chip" id="dims">108 × 81 × 35 mm with TPU caps · 39 mm deep with the belt plate</span>')
 rep(re.search(r'<p class="lede">.*?</p>', t, re.S).group(0),
-    '''<p class="lede"><strong>Rev B: fitted to the boards as ordered, easier to print.</strong> The approved shape with the real parts inside:
+    '''<p class="lede"><strong>Rev C: the main PCB slides straight in, full-length encoder shafts, bigger buttons, no supports.</strong> The case splits through the dial axes, the dials sit in printed cups, and the real parts are inside:
         a top PCB under the keys carries the OLED and both encoders (each hangs inside its hollow dial), and a vertical main PCB
         behind the ribbed front carries the ESP32-S3, LR2021 radio, codec and every bottom connector. The 104050 battery pack
         is the back of the case and the belt plate locks it in. Try <em>See-through</em> and <em>Explode</em>; click any part
@@ -35,15 +35,12 @@ rep('''<p class="note" style="margin-top:8px">Mass assumes 4 walls and 25% infil
         face down. The belt clip is spring steel, not printed.</p>''',
     '''<p class="note" style="margin-top:8px">Mass assumes 4 walls and 25% infill, roughly 55% solid. PETG or ASA for the
         shells, top plate, keys, hubs, pack and belt plate; TPU 95A for the two caps and the dial tyres.</p>
-      <p class="note" style="margin-top:8px"><strong>How to print.</strong> Front shell standing on its bottom face (tree supports
-        under the two dial-well floors and the shelves over the dials only). Top plate face-down: flat, no supports. Back shell and
-        belt plate standing on their bottom edge with a brim (they follow the hip curve). Battery pack standing on its right-hand end
-        (least support: under the hooks only). Keycaps flange-down, front buttons and hubs on their flat ends, TPU dials wide end down,
-        TPU caps flange-down.</p>''')
+      <p class="note" style="margin-top:8px"><strong>How to print. No supports anywhere.</strong> Front and back halves standing on
+        their bottom face (brim on the back half). Top plate face-down. Dial cups floor-down. Battery pack standing on its left-hand
+        end. Keycaps flange-down, front buttons on their side, hubs on their big flat end, TPU dials wide end down, TPU caps open side up.</p>''')
 rep('''<p class="note">Concept geometry. Bought parts are envelopes from typical datasheet sizes, so check every footprint
         before PCB layout.''', '''<p class="note">Positions come from the v1 KiCad boards. A few bought-part sizes are typical figures to check on
-        your parts: the EC11 body height, the XLR flange and the JST SH plugs. Cut the encoder shafts to 15 mm from the encoder
-        face if they are longer. Don't fit the main PCB's J11 (JST XH): it is 7 mm tall and the front shell only clears 5.6.''')
+        your parts: the XLR flange and the JST SH plugs. The encoder shafts stay full length (24.5 mm); the dial hubs push onto them. Don't fit the main PCB's J11 (JST XH): it is 7 mm tall and the front shell only clears 5.6.''')
 rep("const GROUP_ORDER = ['Enclosure', 'Controls', 'Display', 'PCB', 'RF', 'Power', 'Hardware'];",
     "const GROUP_ORDER = ['Enclosure', 'Controls', 'Display', 'Electronics', 'Connectors', 'Radio', 'Power', 'Hardware'];")
 rep("const GROUP_TITLE = { Enclosure: 'Enclosure', Controls: 'Controls', Display: 'Keypad and display', PCB: 'Main board', RF: 'Antenna', Power: 'Power', Hardware: 'Hardware' };",

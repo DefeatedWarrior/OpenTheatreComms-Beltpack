@@ -21,7 +21,7 @@
    "name": "front_shell",
    "label": "Front shell",
    "group": "Enclosure",
-   "desc": "PETG/ASA. Curved ribbed front, both round ends, bottom face. Holds the main PCB on 5 heat-set M2 inserts, the knob wells and the XLR.",
+   "desc": "PETG. Front half: ribbed front, the front halves of the round ends (split through the dial axes, so the main PCB slides straight in), bottom front. Holds the main PCB on 5 heat-set M2 inserts and 3 more for the back half.",
    "explode": [
     0,
     0,
@@ -30,20 +30,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -52.534031262255766,
-    -38.58228057680163,
-    -30.254059022157026,
-    52.557298920064554,
-    36.41082834643166,
-    0.1108283464317171
+    -52.55971920160543,
+    -38.58610626816836,
+    -18.40903175720035,
+    52.55971920160555,
+    36.42154725073748,
+    0.08228057680173252
    ],
-   "volume": 28305.3
+   "volume": 18221.1
   },
   {
    "name": "back_shell",
    "label": "Back shell",
    "group": "Enclosure",
-   "desc": "Hip-side skin with the battery opening and two dovetail rails for the belt plate. 4 x M2 screws.",
+   "desc": "PETG. Back half: the hip side, the back halves of the round ends and bottom, the battery opening and two dovetail rails for the belt plate. 4 x M2 screws into the front half.",
    "explode": [
     0,
     0,
@@ -52,20 +52,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -44.19123306980153,
-    -37.35573519219005,
+    -52.47075567913177,
+    -38.58610626816837,
     -32.12501963735592,
-    44.19123306980153,
-    36.40355496641524,
-    -27.644264807809957
+    52.497806508581284,
+    36.391016316203746,
+    -14.926549727642657
    ],
-   "volume": 7427.3
+   "volume": 13919.0
   },
   {
    "name": "top_plate",
    "label": "Top plate",
    "group": "Enclosure",
-   "desc": "Carries the keycaps, OLED and top PCB as one module; 4 x M2 countersunk screws at the ends, hidden under the TPU cap.",
+   "desc": "Carries the keycaps, OLED and top PCB as one module, and the band over each dial. 4 x M2 countersunk screws under the TPU cap band.",
    "explode": [
     0,
     52,
@@ -74,14 +74,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -51.239226673777615,
-    33.19851932200513,
-    -30.447621203742795,
-    51.23922667377774,
-    38.612194773315444,
-    -1.1878052266845662
+    -52.557776386875545,
+    31.49597928766698,
+    -31.75672985966898,
+    52.55777638687567,
+    38.60507493242428,
+    -0.9779750644311527
    ],
-   "volume": 3486.7
+   "volume": 3870.6
   },
   {
    "name": "tpu_top",
@@ -125,7 +125,7 @@
     -31.3895755459989,
     1.842721368476908
    ],
-   "volume": 4480.7
+   "volume": 4471.7
   },
   {
    "name": "knob_left",
@@ -140,20 +140,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -52.33564809884251,
-    18.88462843730523,
-    -31.5333979235017,
-    -22.66435190115746,
-    30.315371562694768,
-    -1.8621017258166888
+    -52.33463269138053,
+    19.88564384418435,
+    -31.532382516039718,
+    -22.665367308619512,
+    30.314356155815645,
+    -1.863117133278661
    ],
-   "volume": 2810.0
+   "volume": 2684.0
   },
   {
    "name": "hub_left",
    "label": "Left dial hub",
    "group": "Controls",
-   "desc": "PETG insert bonded into the tyre. D-bore on the bottom 2.5 mm of the 6 mm flatted shaft (cut to 15 mm from the encoder face); its stem runs in a bearing hole in the well floor.",
+   "desc": "PETG insert bonded into the tyre. Pushes onto the full-length round shaft: 6.3 mm bore with three crush ribs (a tight push fit, add a drop of CA if it ever slips). Print on its big flat end.",
    "explode": [
     -34,
     -14,
@@ -163,13 +163,13 @@
    "price": null,
    "bbox": [
     -47.30000010000001,
-    15.898756628003257,
+    16.493551180023196,
     -26.500795941051194,
     -27.69999989999999,
-    24.60304611639201,
+    26.60304611639201,
     -6.894703708267171
    ],
-   "volume": 1399.3
+   "volume": 1688.2
   },
   {
    "name": "knob_right",
@@ -184,20 +184,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    22.66435190115748,
-    18.884628437305235,
-    -31.53339792350169,
-    52.33564809884253,
-    30.31537156269476,
-    -1.8621017258166686
+    22.665367308619487,
+    19.88564384418435,
+    -31.532382516039725,
+    52.33463269138048,
+    30.314356155815645,
+    -1.8631171332786556
    ],
-   "volume": 2810.0
+   "volume": 2684.0
   },
   {
    "name": "hub_right",
    "label": "Right dial hub",
    "group": "Controls",
-   "desc": "PETG insert bonded into the tyre. D-bore on the bottom 2.5 mm of the 6 mm flatted shaft (cut to 15 mm from the encoder face); its stem runs in a bearing hole in the well floor.",
+   "desc": "PETG insert bonded into the tyre. Pushes onto the full-length round shaft: 6.3 mm bore with three crush ribs (a tight push fit, add a drop of CA if it ever slips). Print on its big flat end.",
    "explode": [
     34,
     -14,
@@ -207,19 +207,63 @@
    "price": null,
    "bbox": [
     27.69999989999999,
-    15.898756628003257,
+    16.493551180023196,
     -26.50079594105119,
     47.300000100000005,
-    24.603046116392008,
+    26.603046116392008,
     -6.89470370826718
    ],
-   "volume": 1399.3
+   "volume": 1688.2
+  },
+  {
+   "name": "dial_cup_left",
+   "label": "Left dial cup",
+   "group": "Enclosure",
+   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.",
+   "explode": [
+    -20,
+    8,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -51.70128119021193,
+    18.255993700312903,
+    -30.901919122724507,
+    -20.17564162438466,
+    31.244006299687097,
+    -2.493418707537415
+   ],
+   "volume": 1108.4
+  },
+  {
+   "name": "dial_cup_right",
+   "label": "Right dial cup",
+   "group": "Enclosure",
+   "desc": "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.",
+   "explode": [
+    20,
+    8,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    20.16323105365639,
+    18.243583129584632,
+    -30.901919122724514,
+    51.70128119021194,
+    31.256416870415368,
+    -2.4934187075374092
+   ],
+   "volume": 1108.4
   },
   {
    "name": "keycap_1",
    "label": "Talk key 1",
    "group": "Controls",
-   "desc": "Translucent PETG cap, flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
    "explode": [
     0,
     64,
@@ -228,20 +272,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -44.80226907139404,
-    35.69773092860596,
-    -23.999993755292877,
-    -30.197730928605957,
-    40.102471899568776,
-    -9.399993555292866
+    -43.80584336981435,
+    35.68675604020162,
+    -25.811310942118713,
+    -31.586756040201625,
+    40.12045941586915,
+    -6.689041546221839
    ],
-   "volume": 582.0
+   "volume": 728.4
   },
   {
    "name": "keycap_2",
    "label": "Talk key 2",
    "group": "Controls",
-   "desc": "Translucent PETG cap, flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
    "explode": [
     0,
     64,
@@ -250,20 +294,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -29.30180284439527,
-    35.69819715560473,
-    -21.466770380378843,
-    -17.69819715560473,
-    40.107215095552384,
-    -9.866770180378836
+    -31.208565538611374,
+    35.69035435552009,
+    -24.209027263553917,
+    -17.593685722147978,
+    40.11918674858631,
+    -7.790354355520093
    ],
-   "volume": 344.9
+   "volume": 698.4
   },
   {
    "name": "keycap_3",
    "label": "Talk key 3",
    "group": "Controls",
-   "desc": "Translucent PETG cap, flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
    "explode": [
     0,
     64,
@@ -272,20 +316,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    17.69819715560473,
-    35.69819715560473,
-    -21.466770380378843,
-    29.30180284439527,
-    40.11089445614514,
-    -9.866770180378836
+    17.59299828183955,
+    35.69133457019842,
+    -24.208665429801584,
+    31.20863105230997,
+    40.11918746683909,
+    -7.791334570198418
    ],
-   "volume": 344.8
+   "volume": 698.2
   },
   {
    "name": "keycap_4",
    "label": "Talk key 4",
    "group": "Controls",
-   "desc": "Translucent PETG cap, flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
    "explode": [
     0,
     64,
@@ -294,20 +338,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    30.19773092860595,
-    35.69773092860595,
-    -23.99999375529288,
-    44.80226907139405,
-    40.102471899568776,
-    -9.399993555292863
+    31.594156630186355,
+    35.68675604020153,
+    -25.8113109421191,
+    43.81324395979847,
+    40.120459045043695,
+    -6.689041546220968
    ],
-   "volume": 581.0
+   "volume": 727.5
   },
   {
    "name": "front_back",
    "label": "Back button",
    "group": "Controls",
-   "desc": "PETG cap with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
+   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
    "explode": [
     0,
     0,
@@ -316,20 +360,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -23.312208249222724,
-    12.087553084744918,
+    -24.316465603145698,
+    10.08338106477455,
     -5.700310917999187,
-    -12.687475498323627,
-    22.711684916792137,
-    -1.4753300179203237
+    -11.683339288538498,
+    22.71552945700937,
+    -1.4749590052087458
    ],
-   "volume": 269.2
+   "volume": 393.3
   },
   {
    "name": "front_function",
    "label": "Function button",
    "group": "Controls",
-   "desc": "PETG cap with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
+   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
    "explode": [
     0,
     0,
@@ -338,20 +382,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -10.936922531100253,
-    12.462998046901708,
+    -8.890955206084936,
+    10.009044793915058,
     -5.700310917999187,
-    10.936924748843497,
-    22.337001953098287,
+    8.890955206084936,
+    22.790955206084938,
     -0.4998191912177186
    ],
-   "volume": 610.3
+   "volume": 623.0
   },
   {
    "name": "front_menu",
    "label": "Menu button",
    "group": "Controls",
-   "desc": "PETG cap with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
+   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
    "explode": [
     0,
     0,
@@ -360,20 +404,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    12.687692300138062,
-    12.087482776844903,
+    11.683456443794764,
+    10.083478902604918,
     -5.700310917999187,
-    23.31252571638377,
-    22.71151819485147,
-    -0.8765362912793206
+    24.316661575891555,
+    22.715290471826755,
+    -0.8765362912793204
    ],
-   "volume": 271.9
+   "volume": 396.1
   },
   {
    "name": "power_plunger",
    "label": "Power button",
    "group": "Controls",
-   "desc": "Recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.",
+   "desc": "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.",
    "explode": [
     0,
     -42,
@@ -382,14 +426,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -6.500000100000003,
-    -38.30077714499796,
-    -9.951087962997144,
-    0.5000001000000017,
+    -8.501277108728095,
+    -38.3009759274243,
+    -10.7012771087281,
+    2.501277108728096,
     -36.08968908200082,
-    -2.9489120370028545
+    -2.198722891271908
    ],
-   "volume": 47.1
+   "volume": 106.8
   },
   {
    "name": "status_pipe_L",
@@ -769,7 +813,7 @@
    "name": "enc_left",
    "label": "EC11 encoder",
    "group": "Electronics",
-   "desc": "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 6 mm flatted metal shaft, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Cut the shaft to 15 mm from the encoder face if it is longer.",
+   "desc": "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 4.5 mm body, 6 mm metal shaft 24.5 mm long with a D-flat on the last 7 mm, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Leave the shaft full length.",
    "explode": [
     0,
     26,
@@ -779,19 +823,19 @@
    "price": null,
    "bbox": [
     -43.35000010000001,
-    16.59790201436519,
-    -22.89774992465919,
+    7.09790201436519,
+    -22.697749924659192,
     -31.64999989999999,
     31.60000010000001,
-    -10.497749724659176
+    -10.697749724659175
    ],
-   "volume": 1138.0
+   "volume": 1158.6
   },
   {
    "name": "enc_right",
    "label": "EC11 encoder",
    "group": "Electronics",
-   "desc": "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 6 mm flatted metal shaft, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Cut the shaft to 15 mm from the encoder face if it is longer.",
+   "desc": "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 4.5 mm body, 6 mm metal shaft 24.5 mm long with a D-flat on the last 7 mm, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Leave the shaft full length.",
    "explode": [
     0,
     26,
@@ -801,13 +845,13 @@
    "price": null,
    "bbox": [
     31.64999989999999,
-    16.59790201436519,
-    -22.89774992465919,
+    7.09790201436519,
+    -22.697749924659192,
     43.35000010000001,
     31.60000010000001,
-    -10.497749724659176
+    -10.697749724659175
    ],
-   "volume": 1138.0
+   "volume": 1158.6
   },
   {
    "name": "oled_glass",
@@ -1395,10 +1439,10 @@
    "price": null,
    "bbox": [
     -39.50139869042321,
-    -39.50671333403138,
+    -40.50671333403138,
     -28.696868210119145,
     -8.498601309576795,
-    -16.494405538307184,
+    -17.494405538307184,
     -2.6940708292727233
    ],
    "volume": 5484.6
@@ -1416,20 +1460,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -13.585752011887822,
-    -33.200000100000004,
-    -31.72213738505329,
-    39.50377041857729,
-    17.200000100000004,
-    -13.799999899999863
+    -13.461327110426039,
+    -35.5000001,
+    -31.085087216369185,
+    28.66132711042604,
+    20.300000100000005,
+    -13.799999899999804
    ],
-   "volume": 19394.9
+   "volume": 14287.2
   },
   {
    "name": "cell",
    "label": "104050 Li-ion cell",
    "group": "Power",
-   "desc": "1S 3.7 V 2500 mAh 104050 (10 x 40 x 50) with protection board; a 3-wire cell's 10k NTC goes to the middle pad.",
+   "desc": "1S 3.7 V 2500 mAh 104050 (10 x 40 x 50), stood on end (rev C), with protection board; a 3-wire cell's 10k NTC goes to the middle pad.",
    "explode": [
     0,
     0,
@@ -1438,12 +1482,12 @@
    "printed": false,
    "price": null,
    "bbox": [
-    -12.001901719937086,
-    -29.001901719937088,
+    -12.401901719937086,
+    -32.60190171993708,
     -25.10190171993709,
-    38.00190171993709,
-    11.001901719937088,
-    -15.098098280062914
+    27.60190171993709,
+    17.40190171993709,
+    -15.098098280062915
    ],
    "volume": 19945.7
   },
@@ -1504,12 +1548,12 @@
    "printed": false,
    "price": null,
    "bbox": [
-    49.166489840657945,
-    -30.00823023668533,
-    -21.615307758877417,
-    50.25000010000001,
+    45.83573668428703,
+    -30.008230236685325,
+    -15.947370829287907,
+    50.235287120859184,
     12.008230236685327,
-    -11.780191890440951
+    -7.106371884526092
    ],
    "volume": 42.2
   },
@@ -1526,12 +1570,12 @@
    "printed": false,
    "price": null,
    "bbox": [
-    -50.25000010000001,
-    -30.00823023668533,
-    -21.615307758877417,
-    -49.16648984065795,
-    12.008230236685328,
-    -11.78019189044095
+    -50.235287120859184,
+    -30.008230236685325,
+    -15.947370829287898,
+    -45.835736684287035,
+    12.008230236685327,
+    -7.106371884526095
    ],
    "volume": 42.2
   },
@@ -1550,18 +1594,18 @@
    "bbox": [
     10.829628497658994,
     -7.110021436252613,
-    -17.100679778162327,
-    49.77528182317571,
-    11.569547852025089,
-    -11.835399102385026
+    -13.149895078408155,
+    49.20244377707742,
+    4.496460501381044,
+    -10.592336483928458
    ],
-   "volume": 52.0
+   "volume": 42.4
   },
   {
    "name": "coax_b",
    "label": "1.13 mm coax B",
    "group": "Radio",
-   "desc": "Antenna B lead, about 65 mm used: behind the ESP32, then in the gap behind the main PCB to J6. Buy the 100 mm or longer lead.",
+   "desc": "Antenna B lead, about 70 mm used: low behind the ESP32 (under the left encoder shaft), then in the gap behind the main PCB to J6. Buy the 100 mm or longer lead.",
    "explode": [
     -14,
     0,
@@ -1570,14 +1614,14 @@
    "printed": false,
    "price": null,
    "bbox": [
-    -49.71700543940282,
-    6.928187063738256,
-    -17.147858135706937,
-    10.85039823942653,
-    11.551379500241685,
-    -11.848187063738255
+    -49.404857351657064,
+    3.448826770130918,
+    -14.45038199229582,
+    10.881227940255696,
+    8.02951920890923,
+    -10.879753566432095
    ],
-   "volume": 59.8
+   "volume": 59.3
   },
   {
    "name": "dock_pcb",
@@ -1665,7 +1709,7 @@
     31.059942767658562,
     -29.799131267575028
    ],
-   "volume": 10949.2
+   "volume": 10997.4
   }
  ],
  "top_parts": [
@@ -1815,8 +1859,8 @@
    "x": -37.5,
    "z": -16.697749824659184,
    "w": 11.7,
-   "d": 12.4,
-   "h": 6.5,
+   "d": 12.0,
+   "h": 4.5,
    "side": "bottom"
   },
   {
@@ -1825,8 +1869,8 @@
    "x": 37.5,
    "z": -16.697749824659184,
    "w": 11.7,
-   "d": 12.4,
-   "h": 6.5,
+   "d": 12.0,
+   "h": 4.5,
    "side": "bottom"
   }
  ],
@@ -2143,13 +2187,9 @@
   ]
  ],
  "back_screws": {
-  "S1": [
-   -22.0,
-   25.0
-  ],
   "S2": [
-   22.0,
-   25.0
+   44.2,
+   -33.0
   ],
   "S3": [
    -30.0,
@@ -2202,16 +2242,16 @@
   "PWR_X": -3.0,
   "LAMP_X": 32.0,
   "PACK": [
-   -13.5,
-   39.5,
-   -31.0,
-   15.0,
+   -13.4,
+   28.6,
+   -33.3,
+   18.1,
    -13.8
   ],
   "GL_V0": 4.0,
   "GL_V1": 27.0,
   "AA_V": 13.65,
-  "ENC_Y0": 25.1,
-  "SHAFT_Y0": 16.6
+  "ENC_Y0": 27.1,
+  "SHAFT_Y0": 7.100000000000001
  }
 }

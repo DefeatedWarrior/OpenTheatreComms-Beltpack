@@ -10,7 +10,7 @@ ROW_V = 15.0                                        # key/screen row centre, mm 
 KEYS = [(-37.5, 13.0, 13.0), (-23.5, 10.0, 10.0), (23.5, 10.0, 10.0), (37.5, 13.0, 13.0)]   # big 1/4 sit over the dial axes   # u, width, depth
 OLED_ACT = (0.0, ROW_V, 29.42, 14.7); GW, GH, GV0 = 34.5, 23.0, ROW_V - 11.5
 XE = W / 2 - D0 / 2                                  # centres of the semicircular ends
-DR_TOP, DH = D0 / 2, 12.0; DR_BOT = DR_TOP - DH * math.tan(math.radians(15.0))   # sides 15 deg off vertical, wide end up, flush
+DR_TOP, DH = D0 / 2, 11.0; DR_BOT = DR_TOP - DH * math.tan(math.radians(15.0))   # sides 15 deg off vertical, wide end up, flush. rev C: DH 11 (was 12) so the dial cup floor fits under the dial
 SHOULDER_R = 4.0
 DX = XE; DZ = None; DY1 = H / 2 - 7.6; DY0 = DY1 - DH
 CAP_H = 7.0

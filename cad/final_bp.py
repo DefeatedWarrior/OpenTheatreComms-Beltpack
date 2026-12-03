@@ -1,4 +1,6 @@
-"""OpenTheatreComms beltpack - case rev B: matched to the v1 PCBs as ordered, and easier to print.
+"""OpenTheatreComms beltpack - case rev C: the main PCB slides straight in, full-length encoder shafts, bigger buttons,
+no thin bands or knife edges at the dial ends, and every part prints without supports.
+(rev B: matched to the v1 PCBs as ordered.)
 
 Frame: x across the pack (ends at +-52.5), y up (top face at +38.5), z out from the hip (front face at z=0, back ~-30).
 Everything else (shell shape, dial geometry, front recess) is the approved concept v16.
@@ -20,7 +22,7 @@ def clip(s): return W_(s).intersect(B0)
 # ---------------------------------------------------------------- stack-up
 Y_TOP = H / 2 - T            # 36.3  top plate underside / shell split
 Y_CAP = H / 2 - CAP_H        # 31.5  TPU cap edge = knob pocket ceiling
-R_SPLIT = R_B + T + 0.05     # 402.25 back shell inner radius (rev B: +0.05 keeps the split clear of the chamfer edges, which broke the boolean)
+R_SPLIT = R_B + D0 / 2       # rev C: 415, through the dial axes. The front half ends at the widest point of the round ends, so the main PCB slides straight in
 TP0, TP1 = 31.6, 33.2        # top PCB (1.6)
 SW_H = 2.5                   # C&K PTS815 height
 GL_Y0 = TP1 + 1.5            # OLED glass on 1.5 mm foam spacer -> 34.7..36.1
@@ -28,27 +30,45 @@ GL_T = 1.4
 AA_V = 13.65                 # OLED active-area centre, mm back from the front
 GL_V0, GL_V1 = 4.0, 27.0     # glass 23.0 deep: 2.3 border at the front, 6.0 FPC border at the back (verify)
 OLED_ACT = (0.0, AA_V, 29.42, 14.7)
-ENC_W, ENC_D, ENC_H, ENC_L = 11.7, 12.4, 6.5, 15.0   # Alps EC11N envelope (body height assumed); shaft cut to 15 mm from the seating plane
+ENC_W, ENC_D, ENC_H, ENC_L = 11.7, 12.0, 4.5, 24.5   # Alps EC11N1520402 (datasheet drawing 6, L1 = 20 type): 4.5 body, shaft 24.5 from the mounting face, uncut
+ENC_FLAT, ENC_FLAT_L = 4.5, 7.0                      # D-flat: 4.5 across, the last 7 mm of the shaft
 ENC_Y0 = TP0 - ENC_H         # 25.1 body bottom
-SHAFT_Y0 = TP0 - ENC_L       # 16.6 shaft tip
+SHAFT_Y0 = TP0 - ENC_L       # 7.1 shaft tip (uncut)
 MZ1, MZ0 = -8.2, -9.8        # main PCB front / back faces
 REC_DEPTH, REC_COVE = 2.0, 1.8
-REC_TOP, REC_W = DY1 - DH / 2, 54.0; REC_BOT = REC_TOP - 15.0
+REC_TOP, REC_W = 24.9, 54.0; REC_BOT = REC_TOP - 15.0      # fixed: the front switches are on the PCB at y 17.4
 FB_Y = REC_TOP - 7.5
 FBTN = [("Back", -18.0, "round"), ("Function", 0.0, "pill"), ("Menu", 18.0, "round")]
+FB_D, FB_PW, FB_YC = 11.0, 16.0, FB_Y - 1.0   # rev C: round Back/Menu 11 mm (was 9), Function pill 16 x 11 (was 20 x 8); 1 mm low to clear boss H3
+PWR_W, PWR_D = 9.0, 6.5                                # rev C: power button, a 9 x 6.5 stadium (was 5 mm round)
+END_CUT = 30.5          # rev C: beyond |x| = 30.5 the case is open round the dial from y 18.3 up; the band above it is part of the top plate
+WIN_Y0 = 18.3           # bottom of the dial opening = top of the end wall, where the dial cup sits
+CUP_Y0, CUP_T = WIN_Y0, 1.0  # dial cup floor 18.3..19.3 (dial bottom 19.9)
+TOP_FIX = [(sx * 27.5, side) for sx in (-1, 1) for side in ("f", "b")]   # rev C: top plate screws (replace the end screws), under the TPU cap band
+# rev C talk keys: rounded rectangles (u0, u1, v0, v1) round the original PTS815 positions
+KEYCAP = [(-43.0, -32.4, 7.5, 25.0), (-30.4, -18.4, 8.6, 23.4), (18.4, 30.4, 8.6, 23.4), (32.4, 43.0, 7.5, 25.0)]   # bounding boxes
+KEY_N = 3.2              # rev C: squircle keys (superellipse exponent), not rectangles
+def squircle(w, h, z0, z1, cx=0.0, cy=0.0, n=KEY_N, grow=0.0):
+    a, b = w / 2 + grow, h / 2 + grow; pts = []
+    for k in range(72):
+        t = 2 * math.pi * k / 72; c, s_ = math.cos(t), math.sin(t)
+        pts.append((cx + a * math.copysign(abs(c) ** (2 / n), c), cy + b * math.copysign(abs(s_) ** (2 / n), s_)))
+    return cq.Workplane("XY").spline(pts, periodic=True).close().extrude(abs(z1 - z0)).translate((0, 0, min(z0, z1)))
 XLR_X = -24.0; XLR_Z = (fz(24.0) + bz(24.0)) / 2
 XLR_FW, XLR_FD, XLR_FT = 31.0, 26.0, 2.0          # D-size flange (x by z), thickness
 XLR_HOLES = [(XLR_X - 12.0, XLR_Z + 9.5), (XLR_X + 12.0, XLR_Z - 9.5)]   # diagonal M3 pair, 24 x 19 pitch
 USB_X, USB_Z = 9.0, MZ1 + 3.16 / 2
+USB_HOLE = (9.3, 3.7, 1.84)        # rev C: snug opening round the plug shell (8.4 x 2.6)
+USB_OVM = (12.8, 7.2, 3.0)         # pocket for the cable overmold, so the plug seats fully
 TRRS_X, TRRS_Z = 22.0, MZ1 + 2.5
 PWR_X, PWR_Z = -3.0, MZ1 + 1.75
 LAMP_X, LAMP_Z = 32.0, MZ1 + 2.0
-PACK = (-13.5, 39.5, -31.0, 15.0, -13.8)          # x0, x1, y0, y1, front face z: pads at the spring pins' 4.0 mm working height
+PACK = (-13.4, 28.6, -33.3, 18.1, -13.8)          # x0, x1, y0, y1, front face z. rev C: cell stood on end (40 wide, 50 tall), clear of the XLR and the right encoder shaft
 PK_CLR = 0.3
 END_SCREWS = [(sx * (DX + 13.6 * math.cos(math.radians(50))), DZ + sz * 13.6 * math.sin(math.radians(50))) for sx in (-1, 1) for sz in (1, -1)]
 TOP_PCB_HOLES = [(sx * 20.0, z) for sx in (-1, 1) for z in (-6.0, -25.5)]
 MAIN_HOLES = {"H1": (-30.0, -9.0), "H2": (38.0, 12.0), "H3": (-6.0, 25.5), "H4": (38.0, -32.5), "H5": (-10.0, -32.5)}
-BACK_SCREWS = {"S1": (-22.0, 25.0), "S2": (22.0, 25.0), "S3": (-30.0, -9.0), "S4": (-41.0, -33.0)}
+BACK_SCREWS = {"S2": (44.2, -33.0), "S3": (-30.0, -9.0), "S4": (-41.0, -33.0)}   # rev C: S1/S2 by the tab sat in the dials' path; one screw at the lower right instead (the top plate ties the halves at the top)
 STATUS = [(sx * 45.8, DZ) for sx in (-1, 1)]       # top PCB D5 / D6
 RAIL_X = 10.0
 MAIN_PTS = [(-13.0, -36.0), (41.0, -36.0), (41.0, 16.0), (21.0, 16.0), (21.0, 28.5), (-21.0, 28.5),
@@ -83,11 +103,9 @@ CAV = plan_solid(T).intersect(box(-W, W, -H / 2 + T, Y_TOP, -120, 20))
 for rt in (1.3, 0.9, 0.5):
     try: CAV = CAV.faces("<Y").edges().fillet(rt); break
     except Exception: continue
+# rev C: no knob well wall or floor inside the case: they overhung the main PCB's path and needed supports.
+# The encoder shaft is the dial's axle, so nothing has to carry the dial from below.
 keep = []
-for sx in (-1, 1):
-    cx = sx * DX
-    keep.append(Solid.makeCone(DR_BOT + 2.2, DR_TOP + 2.2, DH + 1.2, V(cx, DY0 - 0.6, DZ), V(0, 1, 0)))   # knob well wall
-    keep.append(cylY(cx, DZ, DR_BOT + 2.2, DY0 - 2.6, DY0 - 0.59))                                        # well floor 16.3..18.3
 rec_back = W_(rrect(REC_W + 2 * T, REC_TOP - REC_BOT + 2 * T, -14, 5, 6.0 + T, 0, (REC_TOP + REC_BOT) / 2)) \
     .intersect(arc_shell(R_F - REC_DEPTH - T, R_F))
 for k in keep: CAV = CAV.cut(k)
@@ -95,12 +113,10 @@ CAV = CAV.cut(rec_back)
 shell = W_(B0).cut(CAV)
 
 # --- top face (flat-top frame)
-for u, kw, kd in KEYS:
-    shell = shell.cut(to_slope(cylZ(u, key_v(u), kw / 2 + 0.3, -T - 1, 2)))
+for u0, u1, v0, v1 in KEYCAP:
+    shell = shell.cut(to_slope(squircle(u1 - u0, v1 - v0, -T - 1, 2, (u0 + u1) / 2, (v0 + v1) / 2, grow=0.3)))
 au, av, aw, ah = OLED_ACT
 shell = shell.cut(to_slope(rrect(aw + 1.6, ah + 1.6, -T - 1, 2, 2.0, au, av))).cut(to_slope(rrect(aw + 3.4, ah + 3.4, -0.5, 2, 3.0, au, av)))
-for u in (-29.9, -17.45, 17.45, 29.9):
-    shell = shell.cut(to_slope(rrect(1.2, 12.0, -0.6, 2.5, 0.6, u, key_v(u))))      # rev B: 0.6 mm groove (was a 1.9 mm ridge)
 for x, z in STATUS:
     shell = shell.cut(cylY(x, z, 1.3, Y_TOP - 1, H / 2 + 2))
 # --- front: ribs, name band, recess, buttons
@@ -122,25 +138,29 @@ except Exception as e: print("cove skipped", e)
 shell = shell.cut(rec)
 for nm, x, kind in FBTN:
     zc = fz(x) - REC_DEPTH
-    shell = shell.cut(rrect(20.6, 8.6, zc - 4, zc + 1, 4.3, x, FB_Y) if kind == "pill" else cylZ(x, FB_Y, 4.8, zc - 4, zc + 1))
-# --- dial pockets, shoulder, hub bearing
+    shell = shell.cut(rrect(FB_PW + 0.6, FB_D + 0.6, zc - 4, zc + 1, FB_D / 2 + 0.29, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.3, zc - 4, zc + 1))
+# --- dial ends (rev C): beyond |x| = END_CUT the case is open round the dial from y 18.3 up to the TPU cap. The front and back
+# walls stop in square ends (no knife edges where a cone grazed them), bottom corners rounded, top corners chamfered 45 deg
+# so the shells print without supports. The band above the dial (y 31.5..36.3) goes to the top plate.
+def end_opening(sx):
+    xo = sx * (W / 2 + 8); xi = sx * END_CUT; r = 3.0; c = 3.0
+    pts = [(xi, WIN_Y0 + r), (xi, Y_CAP - c), (xi + sx * c, Y_CAP), (xo, Y_CAP), (xo, WIN_Y0), (xi + sx * r, WIN_Y0)]
+    wp = cq.Workplane("XY").moveTo(*pts[0])
+    for q in pts[1:]: wp = wp.lineTo(*q)
+    wp = wp.threePointArc((xi + sx * r * (1 - math.cos(math.pi / 4)), WIN_Y0 + r * (1 - math.sin(math.pi / 4))), pts[0]).close()
+    return wp.extrude(160).translate((0, 0, -120))
 for sx in (-1, 1):
     cx = sx * DX
-    outer = box(cx, sx * (W / 2 + 5), DY0 - 0.6, DY1 + 0.6, -120, 20)
-    shell = shell.cut(W_(cylY(cx, DZ, DR_TOP + 0.6, DY0 - 0.6, DY1 + 0.6)).intersect(outer))
-    shell = shell.cut(Solid.makeCone(DR_BOT + 0.6, DR_TOP + 0.6, DH + 1.2, V(cx, DY0 - 0.6, DZ), V(0, 1, 0)))
-    yb = DY0 - 0.6; r0 = DR_TOP - SHOULDER_R
-    ring = W_(cylY(cx, DZ, DR_TOP + 0.5, yb - SHOULDER_R, yb + 0.01)).cut(cylY(cx, DZ, r0, yb - SHOULDER_R - 1, yb + 1))
-    ring = ring.cut(Solid.makeTorus(r0, SHOULDER_R, V(cx, yb - SHOULDER_R, DZ), V(0, 1, 0)))
-    shell = shell.cut(ring.intersect(box(cx, sx * (W / 2 + 5), yb - SHOULDER_R - 1, yb + 1, -120, 20)))
-    shell = shell.cut(cylY(cx, DZ, 4.4, DY0 - 4.0, DY0))
+    shell = shell.cut(end_opening(sx))
+    shell = shell.cut(Solid.makeCone(DR_BOT + 0.6, DR_TOP + 0.6, DH + 0.6, V(cx, DY0 - 0.6, DZ), V(0, 1, 0)))   # dial clearance inside
+    shell = shell.cut(cylY(cx, DZ, DR_TOP + 0.6, DY1, Y_CAP + 0.01))
 # --- bottom face
-shell = shell.cut(box(XLR_X - XLR_FW / 2 - 0.2, XLR_X + XLR_FW / 2 + 0.2, -H / 2 - 1, -H / 2 + 1.0, XLR_Z - XLR_FD / 2 - 0.2, XLR_Z + XLR_FD / 2 + 0.2))
 shell = shell.cut(cylY(XLR_X, XLR_Z, 12.0, -H / 2 - 1, -H / 2 + T + 1))
 for x, z in XLR_HOLES: shell = shell.cut(cylY(x, z, 1.6, -H / 2 - 1, -H / 2 + T + 0.5))
-shell = shell.cut(ob_y(13.0, 7.0, 3.0, USB_X, USB_Z, -H / 2 - 1, -H / 2 + T + 0.5))
+shell = shell.cut(ob_y(USB_HOLE[0], USB_HOLE[1], USB_HOLE[2], USB_X, USB_Z, -H / 2 - 1, -H / 2 + T + 0.5))
+shell = shell.cut(ob_y(USB_OVM[0], USB_OVM[1], USB_OVM[2], USB_X, USB_Z, -H / 2 - 1, -37.3))       # overmold pocket: the plug face meets the receptacle mouth
 shell = shell.cut(cylY(TRRS_X, TRRS_Z, 3.2, -H / 2 - 1, -H / 2 + T + 0.5))
-shell = shell.cut(cylY(PWR_X, PWR_Z, 2.75, -H / 2 - 1, -H / 2 + T + 0.5)).cut(cylY(PWR_X, PWR_Z, 4.0, -37.0, -H / 2 + T + 0.3))   # counterbore for the plunger flange
+shell = shell.cut(ob_y(PWR_W + 0.5, PWR_D + 0.5, (PWR_D + 0.5) / 2 - 0.01, PWR_X, PWR_Z, -H / 2 - 1, -H / 2 + T + 0.5)).cut(ob_y(PWR_W + 2.5, PWR_D + 2.5, (PWR_D + 2.5) / 2 - 0.01, PWR_X, PWR_Z, -37.0, -H / 2 + T + 0.3))   # flange counterbore
 shell = shell.cut(cylY(LAMP_X, LAMP_Z, 1.65, -H / 2 - 1, -H / 2 + T + 0.5))
 # --- dock contact board (rev B): lies in a pocket on the inside of the bottom wall, pads out through four windows.
 # Turned so its socket faces the back: facing the main board it would sit nose to nose with J12.
@@ -156,23 +176,28 @@ shell = shell.cut(pack_clear)
 log("shell done")
 
 # ================================================================= split
-top_plate = shell.intersect(box(-W, W, Y_TOP, H, -120, 20))
-rest = shell.intersect(box(-W, W, -H, Y_TOP, -120, 20))
+bands = W_(box(END_CUT, W, Y_CAP, Y_TOP + 0.01, -120, 20)).union(box(-W, -END_CUT, Y_CAP, Y_TOP + 0.01, -120, 20))
+top_plate = shell.intersect(box(-W, W, Y_TOP, H, -120, 20)).union(shell.intersect(bands))
+rest = shell.intersect(box(-W, W, -H, Y_TOP, -120, 20)).cut(bands)
 back_shell = rest.intersect(axis_cyl(R_SPLIT))
 front_shell = rest.cut(axis_cyl(R_SPLIT))
 log("split done")
 
-# --- top plate: tongue, PCB bosses, end-screw countersinks
+# --- top plate: tongue, PCB bosses, fixing screws (rev C: four M2 screws under the TPU cap band into the front and back walls)
+def zsplit(x): return Z_AX + math.sqrt(R_SPLIT ** 2 - x ** 2)
+def topfix_z(x, side): return fz(x) - T - 0.6 if side == "f" else bz(x, T) + 0.6
 tongue = W_(plan_solid(T + 0.15)).intersect(box(-W, W, Y_TOP - 1.8, Y_TOP + 0.01, -120, 20)).cut(plan_solid(T + 1.15))
-for x, z in END_SCREWS: tongue = tongue.cut(cylY(x, z, 2.6, Y_TOP - 3, Y_TOP + 1))
+tongue = tongue.cut(box(-W, -END_CUT + 0.5, Y_TOP - 3, Y_TOP + 1, -120, 20)).cut(box(END_CUT - 0.5, W, Y_TOP - 3, Y_TOP + 1, -120, 20))   # ends: the band is the plate's own
+for x, sd in TOP_FIX: tongue = tongue.cut(cylY(x, topfix_z(x, sd), 2.6, Y_TOP - 3, Y_TOP + 1))
 tongue = tongue.cut(box(-GW / 2 - 1.0, GW / 2 + 1.0, Y_TOP - 3, Y_TOP + 1, -40, -20))      # clear the OLED glass and FPC at the back
 top_plate = top_plate.union(tongue)
 for x, z in TOP_PCB_HOLES:
     top_plate = top_plate.union(cylY(x, z, 2.2, TP1, Y_TOP + 0.3)).cut(cylY(x, z, 0.8, TP1 - 1, Y_TOP + 1.2))
-for x, z in END_SCREWS:
+for x, sd in TOP_FIX:
+    z = topfix_z(x, sd)
     top_plate = top_plate.cut(cylY(x, z, 1.15, Y_TOP - 1, H / 2 + 2)).cut(Solid.makeCone(1.15, 2.0, 0.85, V(x, 36.95, z), V(0, 1, 0)))
     top_plate = top_plate.cut(cylY(x, z, 2.0, 37.79, H / 2 + 3))
-# --- front shell: end-screw bosses, PCB standoffs, back-shell bosses, XLR bosses
+# --- shell halves: bosses
 def teardropZ(x, y, r, z0, z1):
     """Horizontal boss along Z with a 45 deg keel underneath, so it prints without support."""
     k = r / math.sqrt(2)
@@ -181,38 +206,43 @@ def teardropZ(x, y, r, z0, z1):
 def fs_add(s):
     global front_shell
     front_shell = front_shell.union(W_(s).intersect(B0).cut(axis_cyl(R_SPLIT)).cut(pack_clear))
-for x, z in END_SCREWS:
-    fs_add(cylY(x, z, 2.2, Y_CAP, Y_TOP))
-    front_shell = front_shell.cut(cylY(x, z, 0.8, Y_CAP + 0.8, Y_TOP + 1))
+def bs_add(s):
+    global back_shell
+    back_shell = back_shell.union(W_(s).intersect(B0).intersect(axis_cyl(R_SPLIT)).cut(axis_cyl(R_B + 0.01)).cut(pack_clear))
+for x, sd in TOP_FIX:      # top plate screw bosses: half in the wall, flat underside only 1.4 mm proud of it, above the top PCB
+    z = topfix_z(x, sd)
+    (fs_add if sd == "f" else bs_add)(cylY(x, z, 2.0, TP1 + 0.25, Y_TOP))
+    if sd == "f": front_shell = front_shell.cut(cylY(x, z, 0.8, TP1, Y_TOP + 1))
+    else: back_shell = back_shell.cut(cylY(x, z, 0.8, TP1, Y_TOP + 1))
 for nm, (x, y) in MAIN_HOLES.items():
     z_in = fz(x, -REC_DEPTH - T) if (abs(x) < REC_W / 2 + T and REC_BOT - T < y < REC_TOP + T) else fz(x) - T
     fs_add(teardropZ(x, y, 2.5, MZ1, z_in + 0.8))
     front_shell = front_shell.cut(cylZ(x, y, 1.6, MZ1 - 0.1, MZ1 + 4.0))
-for nm in ("S1", "S2"):
-    x, y = BACK_SCREWS[nm]
-    fs_add(teardropZ(x, y, 2.6, bz(x, T + 0.01), -20.5))
-    front_shell = front_shell.cut(cylZ(x, y, 1.6, bz(x, T) - 0.1, bz(x, T) + 4.0))
-x, y = BACK_SCREWS["S4"]
-fs_add(box(x - 2.6, x + 2.6, -H / 2 + T - 0.5, y + 2.6, -30, -20.5))
-front_shell = front_shell.cut(cylZ(x, y, 1.6, -31, -26.0))
+# back-half screws S1, S2, S4 into heat-set inserts in front-half bosses that start at the split face
+for nm in ("S2", "S4"):
+    x, y = BACK_SCREWS[nm]; zs = zsplit(x)
+    zf = (fz(x, -REC_DEPTH - T) + 0.8) if (abs(x) < REC_W / 2 + T and REC_BOT - T < y < REC_TOP + T) else (-11.0 if nm == "S4" else fz(x) - T + 0.8)
+    fs_add(teardropZ(x, y, 2.6, zs - 0.01, zf))
+    front_shell = front_shell.cut(cylZ(x, y, 1.6, zs - 0.1, zs + 4.0))
+    bs_add(teardropZ(x, y, 2.6, bz(x, T - 0.01), zs + 0.01))                 # back-half tube to the split face
 for x, z in XLR_HOLES:
-    fs_add(cylY(x, z, 3.0, -H / 2 + T - 0.3, -H / 2 + T + 5.0))
-    front_shell = front_shell.cut(cylY(x, z, 2.0, -H / 2 + T - 1, -H / 2 + T + 5.5))
+    (fs_add if z > zsplit(x) else bs_add)(cylY(x, z, 3.0, -H / 2 + T - 0.3, -H / 2 + T + 5.0))
+    front_shell = front_shell.cut(cylY(x, z, 2.0, -H / 2 + T - 1, -H / 2 + T + 5.5)); back_shell = back_shell.cut(cylY(x, z, 2.0, -H / 2 + T - 1, -H / 2 + T + 5.5))
 log("front shell done")
 
 # --- back shell: screw holes, belt rails, latch dimple
 for nm, (x, y) in BACK_SCREWS.items():
-    back_shell = back_shell.cut(cylZ(x, y, 1.15, -50, 0)).cut(cylZ(x, y, 2.1, -50, bz(x) + 1.3) if nm != "S4" else cylZ(x, y, 2.1, -50, -31.29 + 0.9))
+    back_shell = back_shell.cut(cylZ(x, y, 1.15, -50, 0)).cut(cylZ(x, y, 2.1, -50, bz(x) + 1.3))
 for sx in (-1, 1):
     x = sx * RAIL_X; zb = bz(x)
-    rail = W_(box(x - 1.5, x + 1.5, 16.0, 31.0, zb - 1.0, zb + 0.4)).union(box(x - 2.5, x + 2.5, 16.0, 31.0, zb - 2.0, zb - 1.0))
+    rail = W_(box(x - 1.5, x + 1.5, 19.0, 31.0, zb - 1.0, zb + 0.4)).union(box(x - 2.5, x + 2.5, 19.0, 31.0, zb - 2.0, zb - 1.0))   # rev C: start 3 mm higher, above the taller battery opening
     back_shell = back_shell.union(rail)
 back_shell = back_shell.cut(Solid.makeSphere(0.9, V(0, 29.0, bz(0)), angleDegrees1=-90, angleDegrees2=90))
 log("back shell done")
 
-add("front_shell", front_shell, CASE, "Enclosure", "Front shell", "PETG/ASA. Curved ribbed front, both round ends, bottom face. Holds the main PCB on 5 heat-set M2 inserts, the knob wells and the XLR.", True, (0, 0, 34))
-add("back_shell", back_shell, CASE, "Enclosure", "Back shell", "Hip-side skin with the battery opening and two dovetail rails for the belt plate. 4 x M2 screws.", True, (0, 0, -30))
-add("top_plate", top_plate, CASE, "Enclosure", "Top plate", "Carries the keycaps, OLED and top PCB as one module; 4 x M2 countersunk screws at the ends, hidden under the TPU cap.", True, (0, 52, 0))
+add("front_shell", front_shell, CASE, "Enclosure", "Front shell", "PETG. Front half: ribbed front, the front halves of the round ends (split through the dial axes, so the main PCB slides straight in), bottom front. Holds the main PCB on 5 heat-set M2 inserts and 3 more for the back half.", True, (0, 0, 34))
+add("back_shell", back_shell, CASE, "Enclosure", "Back shell", "PETG. Back half: the hip side, the back halves of the round ends and bottom, the battery opening and two dovetail rails for the belt plate. 4 x M2 screws into the front half.", True, (0, 0, -30))
+add("top_plate", top_plate, CASE, "Enclosure", "Top plate", "Carries the keycaps, OLED and top PCB as one module, and the band over each dial. 4 x M2 countersunk screws under the TPU cap band.", True, (0, 52, 0))
 
 # ================================================================= TPU caps
 log("tpu")
@@ -222,8 +252,8 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
     cap = ring.intersect(zone).cut(W_(plan_solid(3.5)).intersect(box(-W, W, sgn * (H / 2 - 0.5), sgn * (H / 2 + 6), -120, 20)))
     if sgn < 0:
         cap = cap.cut(box(XLR_X - XLR_FW / 2 - 0.6, XLR_X + XLR_FW / 2 + 0.6, -H, -H / 2 + 1, XLR_Z - XLR_FD / 2 - 0.6, XLR_Z + XLR_FD / 2 + 0.6))
-        cap = cap.cut(ob_y(13.6, 7.6, 3.3, USB_X, USB_Z, -H, -H / 2 + 1)).cut(cylY(TRRS_X, TRRS_Z, 3.6, -H, -H / 2 + 1))
-        cap = cap.cut(cylY(PWR_X, PWR_Z, 3.2, -H, -H / 2 + 1)).cut(cylY(LAMP_X, LAMP_Z, 2.0, -H, -H / 2 + 1))
+        cap = cap.cut(ob_y(USB_OVM[0] + 0.2, USB_OVM[1] + 0.2, USB_OVM[2] + 0.1, USB_X, USB_Z, -H, -H / 2 + 1)).cut(cylY(TRRS_X, TRRS_Z, 3.6, -H, -H / 2 + 1))
+        cap = cap.cut(ob_y(PWR_W + 1.4, PWR_D + 1.4, (PWR_D + 1.4) / 2 - 0.01, PWR_X, PWR_Z, -H, -H / 2 + 1)).cut(cylY(LAMP_X, LAMP_Z, 2.0, -H, -H / 2 + 1))
     add(name, cap, TPU, "Enclosure", "TPU top cap" if sgn > 0 else "TPU bottom cap",
         "TPU 95A in the department colour; stretches over the top/bottom 7 mm and hides the end screws." if sgn > 0 else
         "TPU 95A bumper; cut round the XLR flange and every bottom opening.", True, (0, 72 if sgn > 0 else -50, 0))
@@ -236,37 +266,66 @@ for sx, side in ((-1, "left"), (1, "right")):
         a = 2 * math.pi * k / 36; ca, sa = math.cos(a), math.sin(a)
         p0 = V(cx + DR_BOT * ca, DY0, DZ + DR_BOT * sa); p1 = V(cx + DR_TOP * ca, DY1, DZ + DR_TOP * sa)
         d_ = p1 - p0; tyre = tyre.cut(Solid.makeCylinder(0.75, d_.Length + 2, p0 - d_.normalized() * 1.0, d_.normalized()))
-    tyre = tyre.cut(cylY(cx, DZ, 9.8, DY0 + 1.0, DY1 + 1)).cut(cylY(cx, DZ, 4.2, DY0 - 1, DY0 + 1.1))
+    tyre = tyre.cut(cylY(cx, DZ, 9.8, DY0 + 1.0, DY1 + 1)).cut(cylY(cx, DZ, 4.7, DY0 - 1, DY0 + 1.1))
     tyre = tyre.cut(box(cx - 20, cx + 20, DY1 - 0.6, DY1 + 2, DZ - 20, DZ + 20))   # rev B: 1.3 mm under the top PCB, clear of its 0.9 mm LED driver parts
     add(f"knob_{side}", tyre, DIAL, "Controls", f"{side.capitalize()} dial tyre",
         "TPU 95A truncated cone, 11.4 mm tall, 36 grip flutes. Hollow: the encoder body sits inside it. Its top clears the top PCB by 1.3 mm (the LP5024 and its parts sit over the right dial's rim).", True, (sx * 34, 0, 0))
-    hub = W_(cylY(cx, DZ, 9.8, DY0 + 1.0, ENC_Y0 - 0.5)).union(cylY(cx, DZ, 4.0, DY0 - 3.0, DY0 + 1.05))
-    bore = W_(cylY(cx, DZ, 3.05, SHAFT_Y0 - 0.0, ENC_Y0)).cut(box(cx + 1.55, cx + 4, SHAFT_Y0 - 1, SHAFT_Y0 + 2.5, DZ - 4, DZ + 4))   # D for the bottom 2.5 mm, round above
+    # rev C: the shaft stays full length (its D-flat is down by the ESP32 / battery, out of reach), so the hub grips the round
+    # part over 10.6 mm: a 6.3 mm bore with three 0.2 mm crush ribs, and a 2.7 mm-thick wall in the stem (was 0.95 round a D-bore)
+    HUB_Y0, HUB_Y1 = 16.5, ENC_Y0 - 0.5
+    hub = W_(cylY(cx, DZ, 9.8, DY0 + 1.0, HUB_Y1)).union(cylY(cx, DZ, 4.5, HUB_Y0, DY0 + 1.05))
+    bore = W_(cylY(cx, DZ, 3.15, HUB_Y0 - 1, HUB_Y1 + 1))
     hub = hub.cut(bore)
+    for k in range(3):
+        a = math.radians(90 + 120 * k)
+        hub = hub.union(W_(cylY(cx + 3.15 * math.cos(a), DZ + 3.15 * math.sin(a), 0.35, HUB_Y0, HUB_Y1)).intersect(cylY(cx, DZ, 3.6, HUB_Y0 - 1, HUB_Y1 + 1)))
+    hub = hub.cut(Solid.makeCone(3.6, 3.0, 0.6, V(cx, HUB_Y0 - 0.001, DZ), V(0, 1, 0)))      # lead-in chamfer at the bottom of the bore
     add(f"hub_{side}", hub, HUB, "Controls", f"{side.capitalize()} dial hub",
-        "PETG insert bonded into the tyre. D-bore on the bottom 2.5 mm of the 6 mm flatted shaft (cut to 15 mm from the encoder face); its stem runs in a bearing hole in the well floor.", True, (sx * 34, -14, 0))
+        "PETG insert bonded into the tyre. Pushes onto the full-length round shaft: 6.3 mm bore with three crush ribs (a tight push fit, add a drop of CA if it ever slips). Print on its big flat end.", True, (sx * 34, -14, 0))
+
+# ================================================================= dial cups (rev C)
+# A printed cup at each end closes the case round the dial: floor under it (sits on the end wall's top edge), a 15 deg wall
+# round its inside, trimmed to the shell's inner walls. It drops in after the main PCB and is held down by the top PCB.
+# Prints floor-down with no supports. Keeps the boards out of sight and fingers out.
+CAVC = W_(plan_solid(T + 0.2)).intersect(box(-W, W, -H, Y_TOP, -120, 20))
+for sx, side in ((-1, "left"), (1, "right")):
+    cx = sx * DX
+    r0, r1 = DR_BOT + 0.6, DR_TOP + 0.6 + (Y_CAP - 0.3 - DY1) * math.tan(math.radians(15.0))
+    outer = Solid.makeCone(r0 + 1.6, r1 + 1.6, Y_CAP - 0.3 - CUP_Y0, V(cx, CUP_Y0, DZ), V(0, 1, 0))
+    inner = Solid.makeCone(r0 + (CUP_T * math.tan(math.radians(15.0))), r1, Y_CAP - 0.3 - CUP_Y0 - CUP_T, V(cx, CUP_Y0 + CUP_T, DZ), V(0, 1, 0))
+    c = W_(outer).cut(inner).union(cylY(cx, DZ, 14.2, CUP_Y0, CUP_Y0 + CUP_T))
+    c = c.cut(cylY(cx, DZ, 5.0, CUP_Y0 - 1, CUP_Y0 + 2))                                   # hub stem
+    c = c.intersect(CAVC.union(W_(cylY(cx, DZ, 14.2, CUP_Y0 - 0.01, CUP_Y0 + CUP_T)).intersect(box(sx * END_CUT, sx * W, CUP_Y0 - 1, CUP_Y0 + 2, -120, 20))))
+    c = c.cut(box(sx * END_CUT, sx * (W + 5), CUP_Y0 + CUP_T, H, -120, 20))                # open to the outside at the window
+    c = c.cut(shell)                                                                        # trimmed to the shell's corner fillets
+    add(f"dial_cup_{side}", c, CASE, "Enclosure", f"{side.capitalize()} dial cup",
+        "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Sits on the end wall's top edge, held down by the top PCB. Print floor-down.", True, (sx * 20, 8, 0))
 
 # ================================================================= keys, buttons, light pipes
 for i, (u, kw, kd) in enumerate(KEYS):
-    v = key_v(u)
-    cap = W_(cylZ(u, v, kw / 2, -T, 1.6)).faces(">Z").edges().fillet(1.5)
-    cap = cap.union(cylZ(u, v, kw / 2 + 0.8, N(TP1 + SW_H), -T))
-    cap = cap.cut(text_solid(str(i + 1), 6.5 if kw > 12 else 5.0, 1.0).rotate((0, 0, 0), (0, 0, 1), 180).translate((u, v, 1.1)))
+    u0, u1, v0, v1 = KEYCAP[i]; uc, vc, ww, dd = (u0 + u1) / 2, (v0 + v1) / 2, u1 - u0, v1 - v0
+    cap = squircle(ww, dd, -T, 1.6, uc, vc)
+    try: cap = cap.faces(">Z").edges().fillet(1.5)
+    except Exception: cap = cap.faces(">Z").edges().fillet(1.0)
+    fl = squircle(ww, dd, N(TP1 + SW_H), -T, uc, vc, grow=0.8)
+    for bx, bz_ in TOP_PCB_HOLES: fl = fl.cut(cylZ(bx, -bz_, 2.6, -10, 5))         # flange notches round the top PCB bosses
+    cap = cap.union(fl)
+    cap = cap.cut(text_solid(str(i + 1), 6.5 if kw > 12 else 5.0, 1.0).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.1)))   # engraving unchanged
     add(f"keycap_{i+1}", to_slope(cap), CAP, "Controls", f"Talk key {i+1}",
-        "Translucent PETG cap, flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.", True, (0, 64, 0))
+        "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.", True, (0, 64, 0))
 for nm, x, kind in FBTN:
     zf = fz(x) - REC_DEPTH; z1 = zf + 0.9; zi = fz(x, -REC_DEPTH - T)
-    b_ = (rrect(20.0, 8.0, zi, z1, 4.0, x, FB_Y) if kind == "pill" else W_(cylZ(x, FB_Y, 4.5, zi, z1)))
-    b_ = b_.faces(">Z").edges().fillet(0.6)
-    if kind == "pill": b_ = b_.union(rrect(8.0, 1.4, z1 - 0.1, z1 + 0.6, 0.6, x, FB_Y))
-    if nm == "Menu": b_ = b_.union(cylZ(x, FB_Y, 1.2, z1 - 0.1, z1 + 0.6))
-    fl = W_(rrect(21.6, 9.6, zi - 0.9, zi + 0.2, 4.8, x, FB_Y) if kind == "pill" else cylZ(x, FB_Y, 5.3, zi - 0.9, zi + 0.2))
+    b_ = rrect(FB_PW, FB_D, zi, z1, FB_D / 2 - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, FB_D / 2, zi, z1))
+    b_ = b_.faces(">Z").edges().fillet(0.8)
+    if kind == "pill": b_ = b_.union(rrect(8.0, 1.4, z1 - 0.1, z1 + 0.6, 0.6, x, FB_YC))
+    if nm == "Menu": b_ = b_.union(cylZ(x, FB_YC, 1.2, z1 - 0.1, z1 + 0.6))
+    fl = W_(rrect(FB_PW + 1.6, FB_D + 1.6, zi - 0.9, zi + 0.2, FB_D / 2 + 0.79, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.8, zi - 0.9, zi + 0.2))
     b_ = b_.union(fl.intersect(axis_cyl(R_F - REC_DEPTH - T - 0.05)))      # flange follows the curved wall
     b_ = b_.union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi - 0.85))
-    add(f"front_{nm.lower()}", b_, CAP, "Controls", f"{nm} button", "PETG cap with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.", True, (0, 0, 46))
-pw = W_(cylY(PWR_X, PWR_Z, 2.5, -H / 2 + 0.2, -37.0)).union(cylY(PWR_X, PWR_Z, 3.5, -36.98, -36.45))
+    add(f"front_{nm.lower()}", b_, CAP, "Controls", f"{nm} button", "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.", True, (0, 0, 46))
+pw = W_(ob_y(PWR_W, PWR_D, PWR_D / 2 - 0.01, PWR_X, PWR_Z, -H / 2 + 0.2, -37.0)).union(ob_y(PWR_W + 2.0, PWR_D + 2.0, (PWR_D + 2.0) / 2 - 0.01, PWR_X, PWR_Z, -36.98, -36.45))
 pw = pw.union(cylY(PWR_X, PWR_Z, 1.0, -36.46, -36.09))     # nub: reaches the Alps SKRT plunger, which ends 0.04 mm past the board edge
-add("power_plunger", pw, CAP, "Controls", "Power button", "Recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))
+add("power_plunger", pw, CAP, "Controls", "Power button", "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))
 for i, (x, z) in enumerate(STATUS):
     add(f"status_pipe_{'LR'[i]}", cylY(x, z, 1.2, TP1 + 0.6, H / 2), PIPE, "Display", "Status light pipe", "2.4 mm clear rod over an 0603 RGB/white LED on the top PCB.", False, (0, 60, 0))
 
@@ -296,9 +355,9 @@ top_part("led_driver", "LP5024", 25.5, -14.0, 4.0, 4.0, 0.9, "bottom", BLACK, "U
 for sx, side in ((-1, "left"), (1, "right")):
     cx = sx * DX
     enc = W_(box(cx - ENC_W / 2, cx + ENC_W / 2, ENC_Y0, TP0, DZ - ENC_D / 2, DZ + ENC_D / 2))
-    shaft = W_(cylY(cx, DZ, 3.0, SHAFT_Y0, ENC_Y0 + 0.01)).cut(box(cx + 1.5, cx + 4, SHAFT_Y0 - 1, ENC_Y0 - 0.3, DZ - 4, DZ + 4))
+    shaft = W_(cylY(cx, DZ, 3.0, SHAFT_Y0, ENC_Y0 + 0.01)).cut(box(cx + ENC_FLAT - 3.0, cx + 4, SHAFT_Y0 - 1, SHAFT_Y0 + ENC_FLAT_L, DZ - 4, DZ + 4))
     add(f"enc_{side}", enc.union(shaft), SILVER, "Electronics", "EC11 encoder",
-        "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 6 mm flatted metal shaft, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Cut the shaft to 15 mm from the encoder face if it is longer.", False, (0, 26, 0), src="EC11N")
+        "Alps EC11N1520402: 11 mm, 15 pulses / 30 detents, 4.5 mm body, 6 mm metal shaft 24.5 mm long with a D-flat on the last 7 mm, no switch, on the PEC12R footprint. Mounted upside-down on the top PCB. Leave the shaft full length.", False, (0, 26, 0), src="EC11N")
     TOPP.append(dict(name=f"enc_{side}", label="EC11 encoder", x=cx, z=DZ, w=ENC_W, d=ENC_D, h=ENC_H, side="bottom"))
 # OLED
 glass = to_slope(box(-GW / 2, GW / 2, GL_V0, GL_V1, N(GL_Y0), N(GL_Y0 + GL_T)))
@@ -356,7 +415,7 @@ add("standoff_H1", stand.cut(cylZ(-30.0, -9.0, 1.0, -40, 0)), NICKEL, "Hardware"
 
 # ================================================================= XLR-4 (generic D-type, Neutrik D-size envelope)
 log("xlr")
-fy1 = -H / 2 + 1.0; fy0 = fy1 - XLR_FT
+fy1 = -H / 2; fy0 = fy1 - XLR_FT        # rev C: flange on the bottom face (the recess was an unsupported ceiling)
 xl = W_(box(XLR_X - XLR_FW / 2, XLR_X + XLR_FW / 2, fy0, fy1, XLR_Z - XLR_FD / 2, XLR_Z + XLR_FD / 2)).edges("|Y").fillet(2.0)
 for x, z in XLR_HOLES: xl = xl.cut(cylY(x, z, 1.6, fy0 - 1, fy1 + 1))
 xl = xl.cut(cylY(XLR_X, XLR_Z, 9.6, fy0 - 1, fy1 + 1))
@@ -372,14 +431,16 @@ add("xlr4", xl, SILVER, "Connectors", "XLR-4 male (D-type)", "Generic D-size pan
 log("pack")
 px0, px1, py0, py1, pz = PACK
 pk = W_(B0).intersect(box(px0, px1, py0, py1, pz, -60))
-pk = pk.cut(box(-12.2, 38.2, -29.2, 11.2, pz - 1.1, pz - 11.5)).cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))
+pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, pz - 11.5))
+pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
+pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
 for x in (2.0, 15.0):                       # top hooks under the back shell edge
     pk = pk.union(box(x - 3, x + 3, py1 - 1.0, py1 + 2.2, bz(x, T) + 0.4, bz(x, T) + 1.4))
 pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 1.0, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
 add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray: its back is the case back. Hooks at the top, snap at the bottom; the belt plate locks it in.", True, (0, 0, -50))
-for x in (16.3, 34.7):                     # rev B: two ribs that hold the dock contact board down when the pack is in
+for x in (16.3, 20.0):                     # two ribs hold the dock contact board down when the pack is in (rev C: the right one moved in with the pack)
     pk = pk.union(box(x - 0.8, x + 0.8, DOCK_Y0 + 0.85, py0 + 0.5, -18.5, -13.5))
-add("cell", W_(box(-12.0, 38.0, -29.0, 11.0, pz - 11.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "104050 Li-ion cell", "1S 3.7 V 2500 mAh 104050 (10 x 40 x 50) with protection board; a 3-wire cell's 10k NTC goes to the middle pad.", False, (0, 0, -64), src="cell")
+add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 11.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "104050 Li-ion cell", "1S 3.7 V 2500 mAh 104050 (10 x 40 x 50), stood on end (rev C), with protection board; a 3-wire cell's 10k NTC goes to the middle pad.", False, (0, 0, -64), src="cell")
 lid = W_(box(0.0, 24.0, -19.0, -11.0, pz - 0.8, pz))
 for x in (6.0, 12.0, 18.0): lid = lid.cut(cylZ(x, -15.0, 1.5, pz - 0.05, pz + 1))
 add("pack_lid_pcb", lid, PCB, "Power", "Pack pad board", "0.8 mm FR4, 3 pads (BAT+, NTC, BAT-) for the beltpack's spring pins.", False, (0, 0, -50))
@@ -390,10 +451,11 @@ add("pack_pads", pads, GOLD, "Power", "Pack pads", "BAT+, NTC, BAT- under the th
 
 # ================================================================= antennas (switched diversity) + coax
 ang = 10.0 / 12.65
+A0 = 0.06                                  # rev C: antennas on the front half of each end wall (the halves split at the dial axis)
 def flex_antenna(sx, y0, y1):
     cx = sx * DX
-    wedge = cq.Workplane("XZ").polyline([(cx, DZ), (cx + sx * 30 * math.cos(ang / 2), DZ + 30 * math.sin(ang / 2)),
-                                         (cx + sx * 30 * math.cos(ang / 2), DZ - 30 * math.sin(ang / 2))]).close().extrude(-60).translate((0, -30, 0))
+    wedge = cq.Workplane("XZ").polyline([(cx, DZ), (cx + sx * 30 * math.cos(A0), DZ + 30 * math.sin(A0)),
+                                         (cx + sx * 30 * math.cos(A0 + ang), DZ + 30 * math.sin(A0 + ang))]).close().extrude(-60).translate((0, -30, 0))
     return W_(cylY(cx, DZ, 12.75, y0, y1)).cut(cylY(cx, DZ, 12.65, y0 - 1, y1 + 1)).intersect(wedge)
 def coax_run(pts):
     c = None
@@ -406,10 +468,11 @@ add("antenna", flex_antenna(1, -33.0, 12.0), FLEX, "Radio", "915 MHz flex antenn
     "EBYTE TX915-FPC-4510, 45 x 10 mm, stuck up the inside of the right end wall (52 mm of clear wall there). Diversity antenna A on J5.", False, (24, 0, 0), src="antenna")
 add("antenna_b", flex_antenna(-1, -33.0, 12.0), FLEX, "Radio", "915 MHz flex antenna B",
     "EBYTE TX915-FPC-4510, stuck up the inside of the left end wall, clear of the XLR. Diversity antenna B on J6.", False, (-24, 0, 0), src="antenna")
-add("coax", coax_run([V(49.4, 11.0, DZ), V(45.0, 11.0, -12.6), V(42.0, -6.5, -12.4), V(12.5, -6.5, -12.4), V(10.85, -6.56, -12.4)]), (0.1, 0.1, 0.1), "Radio", "1.13 mm coax A",
+AE = (DX + 12.7 * math.cos(A0 + ang / 2), DZ + 12.7 * math.sin(A0 + ang / 2))     # antenna lead exit on the end wall
+add("coax", coax_run([V(AE[0], 4.0, AE[1]), V(45.0, 2.0, -12.6), V(42.0, -6.5, -12.4), V(12.5, -6.5, -12.4), V(10.85, -6.56, -12.4)]), (0.1, 0.1, 0.1), "Radio", "1.13 mm coax A",
     "Antenna A lead, about 60 mm used: down the right end, then in the 4 mm gap between the main PCB and the pack to J5. Buy the 100 mm or longer lead.", False, (14, 0, 0))
-add("coax_b", coax_run([V(-49.4, 11.0, DZ), V(-45.0, 11.0, -13.6), V(-15.0, 11.0, -13.6), V(-12.0, 7.48, -12.4), V(10.85, 7.48, -12.4)]), (0.1, 0.1, 0.1),
-    "Radio", "1.13 mm coax B", "Antenna B lead, about 65 mm used: behind the ESP32, then in the gap behind the main PCB to J6. Buy the 100 mm or longer lead.", False, (-14, 0, 0))
+add("coax_b", coax_run([V(-AE[0], 4.0, AE[1]), V(-47.6, 4.0, -13.9), V(-18.0, 4.0, -13.9), V(-15.5, 6.0, -12.4), V(10.85, 7.48, -12.4)]), (0.1, 0.1, 0.1),
+    "Radio", "1.13 mm coax B", "Antenna B lead, about 70 mm used: low behind the ESP32 (under the left encoder shaft), then in the gap behind the main PCB to J6. Buy the 100 mm or longer lead.", False, (-14, 0, 0))
 
 # ================================================================= dock contact board (rev B: turned, socket to the back)
 dx0, dx1, dz0, dz1 = DOCK
@@ -423,14 +486,15 @@ add("dock_pads", dp, GOLD, "Power", "Dock pads", "Left to right from x 19.5 to 3
 add("dock_socket", box(21.8, 29.2, DOCK_Y0 + 0.8, DOCK_Y0 + 3.7, -21.5, -17.25), WHITE, "Power", "JST SM04B-SRSS-TB", "Dock board J5, side entry, mouth to the back; a short SH 4-pin cable loops over it to the main board's J12.", False, (0, -30, 0), src="JST SH")
 
 # ================================================================= belt plate
-pl = W_(arc_shell(R_B - 6.6, R_B - 0.6)).intersect(box(-25, 25, -29, 31, -80, 0)).edges("|Z").fillet(4.0)
-for sx in (-1, 1): pl = pl.cut(box(sx * 15.5, sx * 20.5, -26, 13, -80, 0))
-pl = pl.cut(W_(arc_shell(R_B - 4.1, R_B)).intersect(box(-15.5, 15.5, -26, 13, -80, 0)))
+BP = 0.0
+pl = W_(arc_shell(R_B - 6.6, R_B - 0.6)).intersect(box(-25, 25, -29 + BP, 31 + BP, -80, 0)).edges("|Z").fillet(4.0)
+for sx in (-1, 1): pl = pl.cut(box(sx * 15.5, sx * 20.5, -26 + BP, 13 + BP, -80, 0))
+pl = pl.cut(W_(arc_shell(R_B - 4.1, R_B)).intersect(box(-15.5, 15.5, -26 + BP, 13 + BP, -80, 0)))
 for sx in (-1, 1):
     x = sx * RAIL_X; zb = bz(x)
-    pl = pl.cut(box(x - 1.7, x + 1.7, 15.8, 32, zb - 1.0, zb + 2)).cut(box(x - 2.7, x + 2.7, 15.8, 32, zb - 2.2, zb - 0.9))
-pl = pl.cut(box(-5.5, -4.0, 22.0, 32, -80, 0)).cut(box(4.0, 5.5, 22.0, 32, -80, 0))
-pl = pl.union(Solid.makeSphere(0.8, V(0, 29.0, bz(0) - 0.6)))
+    pl = pl.cut(box(x - 1.7, x + 1.7, 18.8, 32 + BP, zb - 1.0, zb + 2)).cut(box(x - 2.7, x + 2.7, 18.8, 32 + BP, zb - 2.2, zb - 0.9))
+pl = pl.cut(box(-5.5, -4.0, 22.0 + BP, 32 + BP, -80, 0)).cut(box(4.0, 5.5, 22.0 + BP, 32 + BP, -80, 0))
+pl = pl.union(Solid.makeSphere(0.8, V(0, 29.0 + BP, bz(0) - 0.6)))
 add("belt_plate", pl, PLATE, "Enclosure", "Belt plate", "PETG. Slides up onto the rails until the tongue clicks; doubles as the battery door. Belt slots take up to 38 mm.", True, (0, 0, -76))
 
 # ================================================================= export
