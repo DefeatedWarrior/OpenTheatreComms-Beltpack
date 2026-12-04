@@ -36,7 +36,7 @@ ENC_Y0 = TP0 - ENC_H         # 25.1 body bottom
 SHAFT_Y0 = TP0 - ENC_L       # 7.1 shaft tip (uncut)
 MZ1, MZ0 = -8.2, -9.8        # main PCB front / back faces
 REC_DEPTH, REC_COVE = 2.0, 1.8
-REC_TOP, REC_W = 24.9, 54.0; REC_BOT = REC_TOP - 15.0      # fixed: the front switches are on the PCB at y 17.4
+REC_TOP, REC_W = 24.9, 54.0; REC_BOT = REC_TOP - 16.5      # fixed: the front switches are on the PCB at y 17.4. Sealing pass: 1.5 mm lower, for the overlay's rim
 FB_Y = REC_TOP - 7.5
 FBTN = [("Back", -18.0, "round"), ("Function", 0.0, "pill"), ("Menu", 18.0, "round")]
 FB_D, FB_PW, FB_YC = 11.0, 16.0, FB_Y - 1.0   # rev C: round Back/Menu 11 mm (was 9), Function pill 16 x 11 (was 20 x 8); 1 mm low to clear boss H3
@@ -79,6 +79,10 @@ PK_CLR = 0.3
 SKIN = 0.6
 BUMP_X = 35.5            # TPU end bumpers cover |x| >= this (the round end plus 2 mm of the flats)
 TOP_RIM = 2.4            # top TPU rim height above the top face (keycap tops are 1.6 above it)
+# sealing / lock pass
+OVL_T = 0.6              # TPU button overlay: sheet thickness over the button tops
+TOPFIX_INS = (1.6, 2.9)  # top plate screws: M2 x 3 heat-set inserts (3.2 mm hole), boss radius
+BLOCK = (20.5, 25.0)     # belt plate lock: M3 x 6 thumb screw through the plate into an M3 x 4 insert in the back shell
 def end_back_seat(x):    # z of a flat screw-head seat on the back of a round end (the surface slopes there)
     d = min(abs(x) + 2.1 - XE, 14.9)
     return DZ - math.sqrt(15.0 ** 2 - d ** 2) + 0.3 if abs(x) > XE else None
@@ -225,7 +229,8 @@ def wall_band(d0, d1):
     return a.cut(W_(plan_solid(d1 - SKIN)).intersect(box(-W, W, -H / 2 - SKIN + d1, H, -120, 20)))
 tg_skip = W_(box(DOCK[0] - 2.0, DOCK[1] + 2.0, -H, -H / 2 + T + 1, -120, 20)).union(box(XLR_X - 15.0, XLR_X + 15.0, -H, -H / 2 + T + 1, -120, 20))
 tongue_j = wall_band(0.9, 1.9).intersect(W_(axis_cyl(R_SPLIT)).cut(axis_cyl(R_SPLIT - 1.5))).intersect(back_shell).cut(tg_skip)
-groove_j = wall_band(0.7, 2.1).intersect(W_(axis_cyl(R_SPLIT + 0.5)).cut(axis_cyl(R_SPLIT - 1.7))).cut(tg_skip)
+groove_j = wall_band(0.7, 2.1).intersect(W_(axis_cyl(R_SPLIT + 0.5)).cut(axis_cyl(R_SPLIT - 2.7))).cut(tg_skip)   # 2.7 deep: room for the seal cord
+seal_j = groove_j.intersect(wall_band(0.95, 1.85)).intersect(W_(axis_cyl(R_SPLIT - 1.45)).cut(axis_cyl(R_SPLIT - 2.65))).intersect(back_shell)
 back_shell = back_shell.cut(groove_j)
 front_shell = front_shell.union(tongue_j)
 log("split done")
@@ -235,7 +240,7 @@ def zsplit(x): return Z_AX + math.sqrt(R_SPLIT ** 2 - x ** 2)
 def topfix_z(x, side): return fz(x) - T - 0.6 if side == "f" else bz(x, T) + 0.6
 tongue = W_(plan_solid(T + 0.15)).intersect(box(-W, W, Y_TOP - 1.8, Y_TOP + 0.01, -120, 20)).cut(plan_solid(T + 1.15))
 tongue = tongue.cut(box(-W, -END_CUT + 0.5, Y_TOP - 3, Y_TOP + 1, -120, 20)).cut(box(END_CUT - 0.5, W, Y_TOP - 3, Y_TOP + 1, -120, 20))   # ends: the band is the plate's own
-for x, sd in TOP_FIX: tongue = tongue.cut(cylY(x, topfix_z(x, sd), 2.6, Y_TOP - 3, Y_TOP + 1))
+for x, sd in TOP_FIX: tongue = tongue.cut(cylY(x, topfix_z(x, sd), TOPFIX_INS[1] + 0.4, Y_TOP - 3, Y_TOP + 1))
 tongue = tongue.cut(box(-GW / 2 - 1.0, GW / 2 + 1.0, Y_TOP - 3, Y_TOP + 1, -40, -20))      # clear the OLED glass and FPC at the back
 top_plate = top_plate.union(tongue)
 for x, z in TOP_PCB_HOLES:
@@ -267,9 +272,12 @@ def bs_add(s):
     back_shell = back_shell.union(W_(s).intersect(B0).intersect(axis_cyl(R_SPLIT)).cut(axis_cyl(R_B + 0.01)).cut(pack_clear))
 for x, sd in TOP_FIX:      # top plate screw bosses: half in the wall, flat underside only 1.4 mm proud of it, above the top PCB
     z = topfix_z(x, sd)
-    (fs_add if sd == "f" else bs_add)(cylY(x, z, 2.0, TP1 + 0.25, Y_TOP))
-    if sd == "f": front_shell = front_shell.cut(cylY(x, z, 0.8, TP1, Y_TOP + 1))
-    else: back_shell = back_shell.cut(cylY(x, z, 0.8, TP1, Y_TOP + 1))
+    (fs_add if sd == "f" else bs_add)(cylY(x, z, TOPFIX_INS[1], TP1 + 0.25, Y_TOP))      # M2 x 3 heat-set insert from above
+    if sd == "f": front_shell = front_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
+    else: back_shell = back_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
+bx_, by_ = BLOCK; bzi = bz(bx_) + T      # belt plate lock: boss inside the back wall for an M3 x 4 insert, pressed in from outside
+bs_add(teardropZ(bx_, by_, 3.7, bzi - 0.5, bzi + 2.7))                 # short: the right dial cup is just past its end
+back_shell = back_shell.cut(cylZ(bx_, by_, 2.1, bz(bx_) - 1, bz(bx_) + 4.5))      # blind: M3 x 4 insert, M3 x 6 screw
 def finsZ(x, y, r, z_w, z_tip, L=2.5, t=1.2, frac=0.7, angs=(45, 135, 225, 315)):
     """F: gussets round a boss along Z, from the wall at z_w toward z_tip; the 45 deg planes print without support."""
     dz = z_tip - z_w; sw = -1 if dz > 0 else 1; out = None
@@ -310,6 +318,8 @@ front_shell = biggest(front_shell); back_shell = biggest(back_shell)
 for nm_, w_ in (("front_shell", front_shell), ("back_shell", back_shell)): print(nm_, "valid", W_(w_).val().isValid())
 
 add("front_shell", front_shell, CASE, "Enclosure", "Front shell", "PETG. Front half: ribbed front, the front halves of the round ends (split through the dial axes, so the main PCB slides straight in), bottom front. Holds the main PCB on 5 heat-set M2 inserts and 3 more for the back half.", True, (0, 0, 34))
+add("joint_seal", seal_j, (0.85, 0.3, 0.25), "Enclosure", "Joint seal",
+    "1 mm silicone cord pressed into the groove along the joint (bottom and both ends); the front half's tongue squeezes it. Not printed.", False, (0, 0, -30))
 add("back_shell", back_shell, CASE, "Enclosure", "Back shell", "PETG. Back half: the hip side, the back halves of the round ends and bottom, the battery opening and two dovetail rails for the belt plate. 4 x M2 screws into the front half.", True, (0, 0, -30))
 add("top_plate", top_plate, CASE, "Enclosure", "Top plate", "Carries the keycaps, OLED and top PCB as one module, and the band over each dial. 4 x M2 countersunk screws under the TPU cap band.", True, (0, 52, 0))
 
@@ -327,6 +337,12 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
         for x, z in XLR_EARS: cap = cap.cut(cylY(x, z, 3.4, -H, -H / 2 + 1))      # screw-head access
         cap = cap.cut(ob_y(USB_OVM[0] + 0.2, USB_OVM[1] + 0.2, USB_OVM[2] + 0.1, USB_X, USB_Z, -H, -H / 2 + 1)).cut(cylY(TRRS_X, TRRS_Z, 3.6, -H, -H / 2 + 1))
         cap = cap.cut(ob_y(PWR_W + 1.4, PWR_D + 1.4, (PWR_D + 1.4) / 2 - 0.01, PWR_X, PWR_Z, -H, -H / 2 + 1)).cut(cylY(LAMP_X, LAMP_Z, 2.0, -H, -H / 2 + 1))
+        # sealing pass: a TPU flap closes the USB-C opening; its plug pushes into the overmold pocket, a thin strip hinges it to the lip
+        yb = -(H / 2 + SKIN + BAND)
+        fl_ = W_(ob_y(USB_OVM[0] - 0.3, USB_OVM[1] - 0.3, USB_OVM[2] - 0.15, USB_X, USB_Z, yb, -H / 2 - SKIN - 0.05))
+        fl_ = fl_.union(ob_y(USB_OVM[0] - 0.15, USB_OVM[1] - 0.15, USB_OVM[2] - 0.08, USB_X, USB_Z, -H / 2 - SKIN - 0.1, -37.6))
+        fl_ = fl_.cut(box(USB_X - 2.0, USB_X + 2.0, yb - 0.01, yb + 0.6, USB_Z - USB_OVM[1] / 2, USB_Z - USB_OVM[1] / 2 + 1.0))   # nail notch
+        cap = cap.union(fl_).union(box(USB_X - 3.0, USB_X + 3.0, yb, yb + 0.5, USB_Z + USB_OVM[1] / 2 - 0.4, USB_Z + USB_OVM[1] / 2 + 0.6))   # hinge
         # A: bumpers up both round ends, joined to the bottom cap, each hooked over the sill of the dial opening by a lip
         for sx in (-1, 1):
             xr = (sx * BUMP_X, sx * (W + 5))
@@ -334,7 +350,7 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
             cap = cap.union(W_(B0).cut(plan_solid(1.2 - SKIN)).intersect(box(*xr, WIN_Y0, WIN_Y0 + 1.0, -120, 20)))
     add(name, cap, TPU, "Enclosure", "TPU top cap" if sgn > 0 else "TPU bottom cap",
         "TPU 95A in the department colour; stretches over the top 7 mm and hides the top screws. Its rim stands 0.8 mm above the keycaps, so a face-down drop lands on TPU." if sgn > 0 else
-        "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and every bottom opening.", True, (0, 72 if sgn > 0 else -50, 0))
+        "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and the bottom openings, with a hinged flap that plugs the USB-C opening.", True, (0, 72 if sgn > 0 else -50, 0))
 
 # ================================================================= knobs (TPU tyre on a PETG hub)
 for sx, side in ((-1, "left"), (1, "right")):
@@ -419,16 +435,23 @@ for i, (u, kw, kd) in enumerate(KEYS):
     cap = cap.cut(text_solid(str(i + 1), 6.5 if kw > 12 else 5.0, 1.0).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.1)))   # engraving unchanged
     add(f"keycap_{i+1}", to_slope(cap), CAP, "Controls", f"Talk key {i+1}",
         "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.", True, (0, 64, 0))
+# Front keypad (sealing pass): one TPU 95A part replaces the three PETG buttons. It fills the front recess and is glued in round
+# its edge, so the button holes are sealed. Each button is a solid pad with a plunger through its hole onto the PTS815; a
+# 0.6 mm web round each pad (a groove on the inside) lets it move. Outside it is flat, so it prints face-down with nothing
+# overhanging: an engraved ring round each button, a bar on Function and a dimple on Menu tell them apart by feel.
+r_fl = R_F - REC_DEPTH; kp_top = r_fl + 1.5
+kp = W_(rec).intersect(arc_shell(r_fl + 0.01, kp_top))
 for nm, x, kind in FBTN:
-    zf = fz(x) - REC_DEPTH; z1 = zf + 0.9; zi = fz(x, -REC_DEPTH - T)
-    b_ = rrect(FB_PW, FB_D, zi, z1, FB_D / 2 - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, FB_D / 2, zi, z1))
-    b_ = b_.faces(">Z").edges().fillet(0.8)
-    if kind == "pill": b_ = b_.union(rrect(8.0, 1.4, z1 - 0.1, z1 + 0.6, 0.6, x, FB_YC))
-    if nm == "Menu": b_ = b_.union(cylZ(x, FB_YC, 1.2, z1 - 0.1, z1 + 0.6))
-    fl = W_(rrect(FB_PW + 1.6, FB_D + 1.6, zi - 0.9, zi + 0.2, FB_D / 2 + 0.79, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.8, zi - 0.9, zi + 0.2))
-    b_ = b_.union(fl.intersect(axis_cyl(R_F - REC_DEPTH - T - 0.05)))      # flange follows the curved wall
-    b_ = b_.union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi - 0.85))
-    add(f"front_{nm.lower()}", b_, CAP, "Controls", f"{nm} button", "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.", True, (0, 0, 46))
+    zi = fz(x, -REC_DEPTH - T)
+    def foot(ra, z0, z1, x=x, kind=kind):
+        return W_(rrect(FB_PW + 2 * ra, FB_D + 2 * ra, z0, z1, FB_D / 2 + ra - 0.01, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + ra, z0, z1))
+    kp = kp.cut(foot(1.5, -14, 6).cut(foot(0.3, -14, 6)).intersect(arc_shell(r_fl - 1.0, r_fl + 0.9)))          # flex web
+    kp = kp.union(foot(0.0, zi, 6).intersect(axis_cyl(r_fl + 0.05))).union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi + 0.1))   # plunger
+    kp = kp.cut(foot(2.1, -14, 6).cut(foot(1.7, -14, 6)).intersect(arc_shell(kp_top - 0.3, kp_top + 1)))       # feel ring
+    if kind == "pill": kp = kp.cut(W_(rrect(8.0, 1.4, -14, 6, 0.69, x, FB_YC)).intersect(arc_shell(kp_top - 0.4, kp_top + 1)))
+    if nm == "Menu": kp = kp.cut(W_(cylZ(x, FB_YC, 1.5, -14, 6)).intersect(arc_shell(kp_top - 0.5, kp_top + 1)))
+add("front_keypad", kp, (0.16, 0.17, 0.19), "Controls", "Front keypad",
+    "TPU 95A: Back, Function and Menu in one sealed part. Fills the front recess (glue its edge to the floor with silicone or a flexible glue); each button is a pad on a thin web with a plunger onto its PTS815. Engraved ring round each, a bar on Function, a dimple on Menu. Prints face-down, flat (the STL is unrolled).", True, (0, 0, 46))
 pw = W_(ob_y(PWR_W, PWR_D, PWR_D / 2 - 0.01, PWR_X, PWR_Z, -H / 2 - SKIN + 0.2, -37.0)).union(ob_y(PWR_W + 2.0, PWR_D + 2.0, (PWR_D + 2.0) / 2 - 0.01, PWR_X, PWR_Z, -36.98, -36.45))
 pw = pw.union(cylY(PWR_X, PWR_Z, 1.0, -36.46, -36.09))     # nub: reaches the Alps SKRT plunger, which ends 0.04 mm past the board edge
 add("power_plunger", pw, CAP, "Controls", "Power button", "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))
@@ -605,7 +628,7 @@ add("dock_socket", box(21.8, 29.2, DOCK_Y0 + 0.8, DOCK_Y0 + 3.7, -21.5, -17.25),
 
 # ================================================================= belt plate
 BP = 0.0
-pl = W_(arc_shell(R_B - 6.6, R_B - 0.6)).intersect(box(-25, 25, -29 + BP, 31 + BP, -80, 0)).edges("|Z").fillet(4.0)
+pl = W_(arc_shell(R_B - 6.6, R_B - 0.6)).intersect(box(-25, 25, -31.2 + BP, 31 + BP, -80, 0)).edges("|Z").fillet(4.0)   # sealing pass: 2.2 mm longer, for the lanyard bar
 for sx in (-1, 1): pl = pl.cut(box(sx * 15.5, sx * 20.5, -26 + BP, 13 + BP, -80, 0))
 pl = pl.cut(W_(arc_shell(R_B - 4.1, R_B)).intersect(box(-15.5, 15.5, -26 + BP, 13 + BP, -80, 0)))
 for sx in (-1, 1):
@@ -613,7 +636,12 @@ for sx in (-1, 1):
     pl = pl.cut(box(x - 1.7, x + 1.7, 18.8, 32 + BP, zb - 1.0, zb + 2)).cut(box(x - 2.7, x + 2.7, 18.8, 32 + BP, zb - 2.2, zb - 0.9))
 pl = pl.cut(box(-5.5, -4.0, 22.0 + BP, 32 + BP, -80, 0)).cut(box(4.0, 5.5, 22.0 + BP, 32 + BP, -80, 0))
 pl = pl.union(Solid.makeSphere(0.8, V(0, 29.0 + BP, bz(0) - 0.6)))
-add("belt_plate", pl, PLATE, "Enclosure", "Belt plate", "PETG. Slides up onto the rails until the tongue clicks; doubles as the battery door. Belt slots take up to 38 mm.", True, (0, 0, -76))
+# lanyard: a 14 x 3.6 mm window with a bar under it; relieved behind the bar so a cord or strap goes in the window and out underneath
+pl = pl.cut(box(-7.0, 7.0, -28.6, -25.0, -80, 0)).cut(W_(arc_shell(R_B - 3.0, R_B)).intersect(box(-7.0, 7.0, -32, -28.5, -80, 0)))
+# lock: M3 thumb screw (head up to 8 mm x 3.5 mm) in a recess, through the plate into the insert in the back shell
+bx_, by_ = BLOCK
+pl = pl.cut(cylZ(bx_, by_, 1.7, -60, 0)).cut(W_(cylZ(bx_, by_, 4.3, -60, 0)).cut(axis_cyl(R_B - 3.1)))
+add("belt_plate", pl, PLATE, "Enclosure", "Belt plate", "PETG. Slides up onto the rails until the tongue clicks, then an M3 thumb screw locks it; doubles as the battery door, so the pack can't come out in a drop. Belt slots take up to 38 mm; lanyard bar at the bottom.", True, (0, 0, -76))
 
 # ================================================================= export
 log("export", len(PARTS), "parts")
@@ -626,6 +654,10 @@ with zipfile.ZipFile(os.path.join(OUT, "beltpack_final_stl.zip"), "w", zipfile.Z
     for p in PARTS:
         if p["printed"]:
             fn = os.path.join(OUT, p["name"] + ".stl"); cq.exporters.export(W_(p["shape"]), fn, tolerance=0.02, angularTolerance=0.1)
+            if p["name"] == "front_keypad":      # unroll the arc so it prints flat (the TPU bends back to the curve)
+                import trimesh, numpy as np
+                m_ = trimesh.load(fn); v_ = m_.vertices.copy(); dz_ = v_[:, 2] - Z_AX; r_ = np.hypot(v_[:, 0], dz_); r0_ = R_F - REC_DEPTH
+                m_.vertices = np.column_stack([r0_ * np.arctan2(v_[:, 0], dz_), v_[:, 1], r_ - r0_]); m_.export(fn)
             zf.write(fn, p["name"] + ".stl"); os.remove(fn)
 os.makedirs(os.path.join(OUT, "brep"), exist_ok=True)
 for p in PARTS: p["shape"].exportBrep(os.path.join(OUT, "brep", p["name"] + ".brep"))

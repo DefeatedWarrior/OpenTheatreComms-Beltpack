@@ -8,7 +8,7 @@ def box(x0, x1, y0, y1, z0, z1): return Solid.makeBox(x1 - x0, y1 - y0, z1 - z0,
 def piece(part, *bx): return P[part].intersect(box(*bx))
 C = {
  "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_1", P["keycap_1"]), ("keycap_2", P["keycap_2"])],
- "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_back", P["front_back"]), ("front_function", P["front_function"])],
+ "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_keypad", P["front_keypad"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
  "5_dock_pocket": [("front_shell", piece("front_shell", 12, 39, -40, -33, -25, -7)), ("back_shell", piece("back_shell", 12, 39, -40, -33, -25, -7))],
@@ -16,6 +16,7 @@ C = {
                   ("tpu_bottom", piece("tpu_bottom", 28, 56, -43, -29, -40, 3))],
  "7_usb_port": [("front_shell", piece("front_shell", -1, 19, -40, -33, -14, 1)), ("tpu_bottom", piece("tpu_bottom", -1, 19, -42, -33, -14, 2))],
  "8_xlr": [("front_shell", piece("front_shell", -45, -12, -40, -27, -40, 2)), ("back_shell", piece("back_shell", -45, -12, -40, -27, -40, 2))],
+ "10_belt_lock": [("back_shell", piece("back_shell", 12, 29, 17, 33, -40, -20)), ("belt_plate", piece("belt_plate", 12, 26, 17, 32, -45, -20))],
  "9_end_bumper": [("front_shell", piece("front_shell", -58, -42, 8, 20, -40, 2)), ("back_shell", piece("back_shell", -58, -42, 8, 20, -40, 2)),
                   ("tpu_bottom", piece("tpu_bottom", -58, -42, 8, 20, -40, 4))],
 }
@@ -23,6 +24,11 @@ files = []
 for name, parts in C.items():
     for pn, s in parts:
         f = os.path.join(O, f"{name}__{pn}.stl"); cq.exporters.export(cq.Workplane().add(s), f, tolerance=0.03, angularTolerance=0.1)
+        if pn == "front_keypad":       # unrolled flat, as in the full part set
+            import trimesh, numpy as np
+            from geom import Z_AX, R_F
+            m_ = trimesh.load(f); v_ = m_.vertices.copy(); dz_ = v_[:, 2] - Z_AX; r_ = np.hypot(v_[:, 0], dz_); r0_ = R_F - 2.0
+            m_.vertices = np.column_stack([r0_ * np.arctan2(v_[:, 0], dz_), v_[:, 1], r_ - r0_]); m_.export(f)
         bb = s.BoundingBox(); files.append(f)
         print(f"{name:14s} {pn:15s} {bb.xlen:5.1f} x {bb.ylen:5.1f} x {bb.zlen:5.1f} mm  {s.Volume()/1000:5.1f} cm3  valid={s.isValid()}")
 with zipfile.ZipFile(os.path.join(O, "beltpack_revC_test_coupons.zip"), "w", zipfile.ZIP_DEFLATED) as z:

@@ -2,7 +2,7 @@
  "envelope": [
   109.56,
   81.83,
-  39.76
+  39.77
  ],
  "slope": {
   "y0": 38.5,
@@ -34,10 +34,32 @@
     -39.182065202595545,
     -19.833702851492657,
     53.16595147294154,
-    36.421377077942616,
+    36.42137707794259,
     0.6820652025955692
    ],
-   "volume": 22734.2
+   "volume": 22755.0
+  },
+  {
+   "name": "joint_seal",
+   "label": "Joint seal",
+   "group": "Enclosure",
+   "desc": "1 mm silicone cord pressed into the groove along the joint (bottom and both ends); the front half's tongue squeezes it. Not printed.",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "printed": false,
+   "price": null,
+   "bbox": [
+    -51.84168421147179,
+    -38.1702236823141,
+    -20.888650333368293,
+    51.84168375269074,
+    18.301481759098852,
+    -16.44760565852706
+   ],
+   "volume": 166.6
   },
   {
    "name": "back_shell",
@@ -52,14 +74,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -53.061377119486814,
+    -53.064149583060136,
     -39.18035862950652,
     -32.130053856235534,
-    53.06137711948682,
+    53.064149583059816,
     36.391016316203746,
     -14.942818410800308
    ],
-   "volume": 15512.7
+   "volume": 15368.8
   },
   {
    "name": "top_plate",
@@ -81,7 +103,7 @@
     38.573776857465425,
     -0.6262231425345526
    ],
-   "volume": 3047.1
+   "volume": 3042.0
   },
   {
    "name": "tpu_top",
@@ -109,7 +131,7 @@
    "name": "tpu_bottom",
    "label": "TPU bottom cap",
    "group": "Enclosure",
-   "desc": "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and every bottom opening.",
+   "desc": "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and the bottom openings, with a hinged flap that plugs the USB-C opening.",
    "explode": [
     0,
     -50,
@@ -125,7 +147,7 @@
     19.39911117295463,
     2.2913242777476417
    ],
-   "volume": 13557.0
+   "volume": 13806.4
   },
   {
    "name": "knob_left",
@@ -392,10 +414,10 @@
    "volume": 727.5
   },
   {
-   "name": "front_back",
-   "label": "Back button",
+   "name": "front_keypad",
+   "label": "Front keypad",
    "group": "Controls",
-   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
+   "desc": "TPU 95A: Back, Function and Menu in one sealed part. Fills the front recess (glue its edge to the floor with silicone or a flexible glue); each button is a pad on a thin web with a plunger onto its PTS815. Engraved ring round each, a bar on Function, a dimple on Menu. Prints face-down, flat (the STL is unrolled).",
    "explode": [
     0,
     0,
@@ -404,58 +426,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -24.316465603145698,
-    10.08338106477455,
+    -26.99451115493804,
+    8.384008894726165,
     -5.700310917999187,
-    -11.683339288538498,
-    22.71552945700937,
-    -1.4749590052087458
+    26.99451115493804,
+    24.979730018571306,
+    -0.4521015116226856
    ],
-   "volume": 393.3
-  },
-  {
-   "name": "front_function",
-   "label": "Function button",
-   "group": "Controls",
-   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
-   "explode": [
-    0,
-    0,
-    46
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    -8.890955206084936,
-    10.009044793915058,
-    -5.700310917999187,
-    8.890955206084936,
-    22.790955206084938,
-    -0.4998191912177186
-   ],
-   "volume": 623.0
-  },
-  {
-   "name": "front_menu",
-   "label": "Menu button",
-   "group": "Controls",
-   "desc": "PETG cap (rev C: 11 mm round, Function a 16 x 11 pill), with a flange behind the recess wall; plunger onto a PTS815 on the main PCB.",
-   "explode": [
-    0,
-    0,
-    46
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    11.683456443794764,
-    10.083478902604918,
-    -5.700310917999187,
-    24.316661575891555,
-    22.715290471826755,
-    -0.8765362912793204
-   ],
-   "volume": 396.1
+   "volume": 1787.2
   },
   {
    "name": "power_plunger",
@@ -1759,7 +1737,7 @@
    "name": "belt_plate",
    "label": "Belt plate",
    "group": "Enclosure",
-   "desc": "PETG. Slides up onto the rails until the tongue clicks; doubles as the battery door. Belt slots take up to 38 mm.",
+   "desc": "PETG. Slides up onto the rails until the tongue clicks, then an M3 thumb screw locks it; doubles as the battery door, so the pack can't come out in a drop. Belt slots take up to 38 mm; lanyard bar at the bottom.",
    "explode": [
     0,
     0,
@@ -1768,14 +1746,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -25.059942767658562,
-    -29.059942767658562,
-    -37.441236495506885,
-    25.059942767658562,
-    31.059942767658562,
+    -25.05511560298116,
+    -31.25511560298116,
+    -37.45027610147939,
+    25.05511560298116,
+    31.055115602981164,
     -29.799131267575028
    ],
-   "volume": 10997.4
+   "volume": 11139.8
   }
  ],
  "top_parts": [

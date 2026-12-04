@@ -43,11 +43,29 @@ short bridges and slopes, listed below.
 - The battery cell stands on end (40 wide, 50 tall) to clear the XLR and the right encoder shaft. The belt plate rails start
   3 mm higher.
 
+- **Sealing pass** (splash, sweat and haze resistance; not waterproof: the jack, XLR, dock pads, lamp and power button still
+  open to the bottom):
+  - **Front keypad:** Back, Function and Menu are now one TPU part that fills the front recess and is glued in round its
+    edge, sealing the button holes. Each button is a pad on a thin web with a plunger onto its switch. You find them by feel:
+    an engraved ring round each, a bar on Function, a dimple on Menu. The recess is 1.5 mm taller at the bottom to give the
+    keypad a full rim.
+  - **USB-C flap:** a TPU flap on the bottom cap, hinged on a thin strip, plugs the USB-C opening. Lift it with a fingernail
+    in the notch.
+  - **Joint seal:** the groove along the joint is deeper and takes a 1 mm silicone cord, which the tongue squeezes. It runs
+    across the bottom and up both ends, except where the dock pocket and the XLR cross the joint.
+- **Battery lock:** the belt plate (which is also the battery door) now locks with an M3 thumb screw at its top right into a
+  heat-set insert in the back shell, so it can't slide off and drop the pack. Undo the screw to slide the plate down.
+- **Top plate inserts:** its four screws go into M2 heat-set inserts in the wall bosses instead of self-tapping into PETG, so
+  it can be opened as often as you like.
+- **Lanyard point:** the belt plate is 2.2 mm longer at the bottom, with a 14 mm window and a bar under it for a lanyard,
+  strap or small carabiner.
+
 ## Materials
 
-- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, keycaps 1-4, front buttons (back,
-  function, menu), dial hubs, power plunger
-- **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers), knob_left, knob_right (dial tyres)
+- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, keycaps 1-4, dial
+  hubs, power plunger
+- **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), front_keypad (Back, Function,
+  Menu), knob_left, knob_right (dial tyres)
 
 ## Orientation
 
@@ -59,9 +77,9 @@ short bridges and slopes, listed below.
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
-| belt_plate | Standing on its bottom edge | One 6.5 mm bridge |
+| belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycap_1 to keycap_4 | Flange down | Nothing overhangs |
-| front_back, front_function, front_menu | On their side | Short slopes only |
+| front_keypad (TPU) | Face down: the STL is already unrolled flat | Only the engraved marks on the bed side, which bridge less than 1.5 mm |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
 | power_plunger | On its side | Short slopes only |
 | knob_left, knob_right (TPU) | Wide end down | Nothing overhangs |
@@ -72,13 +90,29 @@ on import with no change to the shape.
 
 ## Hardware
 
-- 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws (S2 at the bottom right, S4 above the XLR)
+- 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws (S2 and S4 at the bottom corners)
+- 4 x M2 x 3 heat-set inserts (3.2 mm hole, 3.5 mm or smaller outside) for the top plate, pressed into the wall bosses from above:
+  2 in the front half, 2 in the back half
+- 1 x M3 x 4 heat-set insert (4.2 mm hole) for the belt plate lock, pressed into the back shell from outside
 - 2 x M2 x 12 screws for those two (S2 and S4, both at the bottom corners, under the TPU bumpers), and 1 x M2 x 6 into the standoff (S3)
 - 1 x M2 x 18 male-female hex standoff on the main PCB's H1
-- 4 x M2 x 5 countersunk self-tapping screws for the top plate into the front and back walls, under the TPU cap band
+- 4 x M2 x 5 countersunk machine screws for the top plate into those inserts, under the TPU cap band
+- 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
+  screw works too, with a screwdriver). No longer than 6 mm
+- About 160 mm of 1 mm silicone cord for the joint seal
+- Silicone sealant or a flexible glue (E6000 or similar) for the front keypad's edge
 - 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
 - 1 x 2.9 mm self-tapping pan-head screw, about 6.5 mm long, for the XLR (Neutrik's PLASTITE type for plastic housings)
   through whichever of the two front holes lines up with your connector's ear
+
+## Assembly notes for sealing
+
+- **Front keypad:** fit it last on the front half, after the main PCB: run a thin bead of silicone or flexible glue round
+  the recess floor just inside its edge, press the keypad in with its plungers through the holes, and let it cure before
+  testing. Press each pad once it's in: you should feel the switch click.
+- **Joint seal:** press the silicone cord into the back half's groove (start at one top end, run across the bottom, finish
+  at the other top end; cut it at the dock pocket and the XLR) before closing the case.
+- **USB flap:** it's printed shut; flex it open a few times before first use so the hinge loosens.
 
 ## Assembly notes for drops
 
@@ -95,7 +129,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 23 printed parts
+- parts/: the 21 printed parts
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD
