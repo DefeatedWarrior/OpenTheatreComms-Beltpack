@@ -1,0 +1,16 @@
+** Drc report for /home/claude/opentheatrecomms-beltpack/kicad/xlr_carrier_pcb/xlr_carrier_pcb.kicad_pcb **
+** Created on 2026-12-04 06:24:45 **
+
+** Found 2 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(172.3000 mm, 85.8200 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(154.8200 mm, 87.4200 mm): Footprint J1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

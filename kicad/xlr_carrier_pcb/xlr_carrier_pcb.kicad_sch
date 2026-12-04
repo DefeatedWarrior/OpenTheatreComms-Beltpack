@@ -1,0 +1,662 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "6181756a-288e-5068-a92f-a174a94ef878")
+  (paper "A4")
+  (title_block
+    (title "Beltpack XLR carrier PCB")
+    (date "2026-12-04")
+    (rev "1.0")
+    (company "OpenTheatreComms")
+    (comment 1 "Neutrik NC4MAH right-angle XLR-4 and five wire pads to the main board J3. Generated from pcb_xlr/design.py"))
+  (lib_symbols
+    (symbol "Connector_Audio:XLR4_Ground"
+      (pin_names hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "XLR4_Ground"
+        (at 0 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" " ~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "xlr connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "XLR Connector, Male or Female, 4 Pins, Discrete Ground Pin"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Jack*XLR*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "XLR4_Ground_0_1"
+        (circle
+          (center -3.556 0)
+          (radius 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center -2.54 -2.54)
+          (radius 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -5.08 -2.54)
+            (xy -4.445 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -5.08 0)
+            (xy -4.572 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -4.572 -2.54)
+            (xy -3.556 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.318 -2.54)
+            (xy 3.556 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 5.08 -2.54)
+            (xy 4.445 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 5.08 0)
+            (xy 4.572 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 5.08)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center 2.54 -2.54)
+          (radius 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 3.556 0)
+          (radius 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (text "1"
+          (at -3.556 1.778 0)
+          (effects
+            (font
+              (size 1.016 1.016) bold)))
+        (text "2"
+          (at -2.032 -0.762 0)
+          (effects
+            (font
+              (size 1.016 1.016) bold)))
+        (text "3"
+          (at 2.032 -0.762 0)
+          (effects
+            (font
+              (size 1.016 1.016) bold)))
+        (text "4"
+          (at 3.556 1.778 0)
+          (effects
+            (font
+              (size 1.016 1.016) bold))))
+      (symbol "XLR4_Ground_1_1"
+        (pin passive line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 7.62 -2.54 180)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "G"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Connector_Generic:Conn_01x05"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x05"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Conn_01x05_1_1"
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 5.207)
+          (end 0 4.953)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 6.35)
+          (end 1.27 -6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -5.08 5.08 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (text "Headset XLR-4 (Clear-Com wiring) on its carrier, wired 1:1 to the main board's J3"
+    (at 18 24 0)
+    (effects
+      (font
+        (size 2.2 2.2))
+      (justify left top))
+    (uuid "6c03e260-6657-5e6c-9d1c-b8dacaf26f48"))
+  (polyline
+    (pts
+      (xy 14 18)
+      (xy 218 18)
+      (xy 218 69.11)
+      (xy 14 69.11)
+      (xy 14 18))
+    (stroke
+      (width 0.15)
+      (type dash))
+    (fill
+      (type none))
+    (uuid "74a83a14-857e-560f-ad69-2aa26c2ae08f"))
+  (symbol
+    (lib_id "Connector_Audio:XLR4_Ground")
+    (at 39.37 39.37 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ad982c2b-65be-5470-a113-b59b4c0277c8")
+    (property "Reference" "J1"
+      (at 39.37 30.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "NC4MAH"
+      (at 39.37 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_Audio:Jack_XLR_Neutrik_NC4MAH_Horizontal"
+      (at 39.37 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 39.37 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "Neutrik NC4MAH"
+      (at 39.37 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Description" "XLR-4 male, A series, right-angle PCB mount, rear panel mount (one 2.9 mm PLASTITE screw)"
+      (at 39.37 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8aa026f2-cbd1-5a2e-861d-0624507735ef"))
+    (pin "2"
+      (uuid "6375bf19-c33d-56ad-9de9-590767d2c0cd"))
+    (pin "3"
+      (uuid "39ca06cf-439e-59af-9710-8c9b3e81adc8"))
+    (pin "4"
+      (uuid "2d8ef7c4-09b3-54f8-bee9-58d004e678cf"))
+    (pin "G"
+      (uuid "61d8214e-f6aa-5262-ac40-281170df9c21"))
+    (instances
+      (project "xlr_carrier_pcb"
+        (path "/6181756a-288e-5068-a92f-a174a94ef878"
+          (reference "J1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 31.75 39.37)
+      (xy 29.21 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a1a74ff2-30d9-5de7-902a-39f1db590e40"))
+  (label "MIC_COM"
+    (at 29.21 39.37 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "35720186-ec6a-57a5-8874-800293052740"))
+  (wire
+    (pts
+      (xy 31.75 41.91)
+      (xy 29.21 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "85bf5d09-aa47-549e-8ea0-975afd64cce3"))
+  (label "MIC"
+    (at 29.21 41.91 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "46765292-2eaa-5c34-92bf-afccab433302"))
+  (wire
+    (pts
+      (xy 46.99 39.37)
+      (xy 49.53 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a4e20bc0-fa0f-5e0b-a6dd-5d70d464882c"))
+  (label "EAR_P"
+    (at 49.53 39.37 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "8d620e77-a2d7-5cd3-a3dd-9af81b313c16"))
+  (wire
+    (pts
+      (xy 46.99 41.91)
+      (xy 49.53 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0175dcf1-5d96-534b-a7cc-6d1f2cf95f14"))
+  (label "EAR_N"
+    (at 49.53 41.91 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "c2ee8675-b492-538b-9ace-e17e863aa4f8"))
+  (wire
+    (pts
+      (xy 39.37 46.99)
+      (xy 39.37 49.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "79b81efc-86e8-59f6-9592-95e51e10af9f"))
+  (label "SHELL"
+    (at 39.37 49.53 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "1f5c8689-c3d6-5310-93e1-7af54f3daa7d"))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x05")
+    (at 83.82 44.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ad536e09-d42e-5ed1-a900-6b59779bab5d")
+    (property "Reference" "J2"
+      (at 83.82 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "To main J3"
+      (at 83.82 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
+      (at 83.82 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 83.82 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "Wire pads (no part)"
+      (at 83.82 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Description" "Five wires, pad for pad, to the main board's J3 (1 mic common, 2 mic +, 3 ear -, 4 ear +, 5 shell)"
+      (at 83.82 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6e79ba9b-9ad4-56ce-bcee-65592aee7cec"))
+    (pin "2"
+      (uuid "81721398-aaff-5053-8c32-e6498aee95e4"))
+    (pin "3"
+      (uuid "688f53e4-0375-5625-a42b-bb8a9ccca44a"))
+    (pin "4"
+      (uuid "4125c07d-6ac7-5ed5-b042-7d60c1f2e464"))
+    (pin "5"
+      (uuid "9f67fc30-c22a-5144-8c8e-e83d56c7ddf7"))
+    (instances
+      (project "xlr_carrier_pcb"
+        (path "/6181756a-288e-5068-a92f-a174a94ef878"
+          (reference "J2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 78.74 39.37)
+      (xy 76.2 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "90c93c66-03fb-51f3-89d7-36401de8ab79"))
+  (label "MIC_COM"
+    (at 76.2 39.37 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "206420bb-aa9a-50d8-9841-9438f73869d8"))
+  (wire
+    (pts
+      (xy 78.74 41.91)
+      (xy 76.2 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "57a36526-2c11-5609-92c1-de04a6ef12ed"))
+  (label "MIC"
+    (at 76.2 41.91 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "2278a894-ad94-5639-803e-f2e7f5282de4"))
+  (wire
+    (pts
+      (xy 78.74 44.45)
+      (xy 76.2 44.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4441bd34-a85c-5de2-9621-03c02363d799"))
+  (label "EAR_N"
+    (at 76.2 44.45 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "306abfc1-9c0b-50e5-9f77-4441c13bc931"))
+  (wire
+    (pts
+      (xy 78.74 46.99)
+      (xy 76.2 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "18d1a52a-922d-5431-be8a-047cd60f928b"))
+  (label "EAR_P"
+    (at 76.2 46.99 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "7f19ed02-a960-5b96-b376-c9faf52286f2"))
+  (wire
+    (pts
+      (xy 78.74 49.53)
+      (xy 76.2 49.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a89c5162-5d58-5e3b-8969-964120810760"))
+  (label "SHELL"
+    (at 76.2 49.53 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "a04dccec-3663-5035-9cb0-3a44ec9eaee6"))
+  (text "OpenTheatreComms beltpack - XLR carrier PCB"
+    (at 18 12 0)
+    (effects
+      (font
+        (size 4 4))
+      (justify left bottom))
+    (uuid "528ef096-8add-54cc-929b-95665af8d920"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

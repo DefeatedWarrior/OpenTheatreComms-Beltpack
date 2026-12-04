@@ -5,3 +5,4 @@ __pycache__/
 cad/out/*.zip
 cad/out/brep/
 fp-info-cache
+cad/out/kicad_starter/
