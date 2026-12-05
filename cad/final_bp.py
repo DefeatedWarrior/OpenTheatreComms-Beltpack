@@ -485,17 +485,48 @@ def btn_symbol(nm, x, y, z1):
             b2 = W_(rrect(5.6, 1.0, zc_, z1 + 1, 0.45, x, y + dy)); out = b2 if out is None else out.union(b2)
         return out
     return text_solid("FN", 5.6, SYM_D + 1).translate((x, y, zc_))
+# Button tree (tree pass): the three front buttons are one PETG part, joined button to button by a single squiggly link,
+# like a moulded button strip: Back ~ Function ~ Menu. Each button floats in its own hole on its flange and moves on its own;
+# the S-shaped links (0.9 mm wide, 0.5 mm thick) flex out of plane for the press (about 0.2 N extra) but hold the round
+# buttons square to the pill in plane, so they can't spin. The part is held between the recess wall (flanges in front) and the
+# switches (behind), as the separate buttons were. Its back is one flat plane just above the switches, so it prints back-down
+# with nothing overhanging: each button's back has a nub on its switch's plunger, in a shallow pocket, instead of a stem.
+ZB = MZ1 + SW_H + 0.05                    # flat back of the whole part, 0.05 above the PTS815 tops
+R_PLAT = R_F - REC_DEPTH - T - 0.05       # front of the flanges: 0.05 behind the wall's inner face
+LW, LT, LAMP = 0.9, 0.5, 1.0              # link width, thickness, squiggle amplitude
+fl_r = FB_D / 2 + 0.8                     # flange radius (round) / half-height (pill)
+def flange_plan(x, kind):
+    return (rrect(FB_PW + 1.6, FB_D + 1.6, ZB - 1, 6, fl_r - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, fl_r, ZB - 1, 6)))
+def squiggle(p0, p1, amp=LAMP, n=48):
+    """One S-shaped link from p0 to p1 (a full sine period across the gap), as a flat strip LW wide on the part's back plane."""
+    (x0, y0), (x1, y1) = p0, p1; dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+    pts = []
+    for k in range(n + 1):
+        t = k / n; o = amp * math.sin(2 * math.pi * t)
+        pts.append((x0 + dx * t + nx * o, y0 + dy * t + ny * o))
+    left, right = [], []
+    for k, (px, py) in enumerate(pts):
+        qx, qy = pts[min(k + 1, n)]; rx, ry = pts[max(k - 1, 0)]; tx, ty = qx - rx, qy - ry; tl = math.hypot(tx, ty)
+        left.append((px - ty / tl * LW / 2, py + tx / tl * LW / 2)); right.append((px + ty / tl * LW / 2, py - tx / tl * LW / 2))
+    return cq.Workplane("XY").polyline(left + right[::-1]).close().extrude(LT).translate((0, 0, ZB))
+tree = None
 for nm, x, kind in FBTN:
     zf = fz(x) - REC_DEPTH; z1 = zf + 1.5; zi = fz(x, -REC_DEPTH - T)
-    b_ = rrect(FB_PW, FB_D, zi, z1, FB_D / 2 - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, FB_D / 2, zi, z1))
-    try: b_ = b_.faces(">Z").edges().fillet(0.8)
+    cap = rrect(FB_PW, FB_D, zi - 0.5, z1, FB_D / 2 - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, FB_D / 2, zi - 0.5, z1))
+    try: cap = cap.faces(">Z").edges().fillet(0.8)
     except Exception as e: print("button fillet skipped", nm, e)
-    b_ = b_.cut(btn_symbol(nm, x, FB_YC, z1))
-    fl = W_(rrect(FB_PW + 1.6, FB_D + 1.6, zi - 0.9, zi + 0.2, FB_D / 2 + 0.79, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.8, zi - 0.9, zi + 0.2))
-    b_ = b_.union(fl.intersect(axis_cyl(R_F - REC_DEPTH - T - 0.05)))      # flange follows the curved wall
-    b_ = b_.union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi - 0.85))
-    add(f"front_{nm.lower()}", b_, CAP, "Controls", f"{nm} button",
-        f"PETG, {'16 x 11 mm pill' if kind == 'pill' else '11 mm round'}, engraved {'arrow' if nm == 'Back' else ('FN' if nm == 'Function' else 'three bars')}; floats in its hole with a flange behind the recess wall and a plunger onto its PTS815. Print top face down.", True, (0, 0, 46))
+    cap = cap.cut(btn_symbol(nm, x, FB_YC, z1))
+    fl = W_(flange_plan(x, kind)).intersect(box(-W, W, -H, H, ZB, 20)).intersect(axis_cyl(R_PLAT))
+    fl = fl.cut(W_(box(x - 2.4, x + 2.4, FB_Y - 1.9, FB_Y + 1.9, ZB - 1, ZB + 0.4)).cut(cylZ(x, FB_Y, 0.7, ZB - 2, ZB + 1)))   # pocket over the switch, nub on its plunger
+    b_ = cap.union(fl); tree = b_ if tree is None else tree.union(b_)
+# links: from each round button's flange to the pill's flange end, 3.9 mm above centre, 0.4 mm into each
+ly = FB_YC + 3.9                          # where the gap between flanges is about 5 mm; keeps 0.5 mm clear of both flanges
+for sx in (-1, 1):
+    xr = sx * 18.0 - sx * math.sqrt(fl_r ** 2 - (ly - FB_YC) ** 2)     # round flange edge facing the pill
+    xp = sx * (FB_PW / 2 - FB_D / 2) + sx * math.sqrt(fl_r ** 2 - (ly - FB_YC) ** 2)    # pill flange edge at that height
+    tree = tree.union(squiggle((xr + sx * 0.4, ly), (xp - sx * 0.4, ly)))
+add("front_buttons", tree, CAP, "Controls", "Front buttons",
+    "PETG, one part: Back (arrow), Function (FN) and Menu (three bars), joined button to button by one squiggly link each side, so each moves on its own and the round ones can't spin. Held between the recess wall and the switches. Print it back down.", True, (0, 0, 46))
 pw = W_(ob_y(PWR_W, PWR_D, PWR_D / 2 - 0.01, PWR_X, PWR_Z, -H / 2 - SKIN + 0.2, -37.0)).union(ob_y(PWR_W + 2.0, PWR_D + 2.0, (PWR_D + 2.0) / 2 - 0.01, PWR_X, PWR_Z, -36.98, -36.45))
 pw = pw.union(cylY(PWR_X, PWR_Z, 1.0, -36.46, -36.09))     # nub: reaches the Alps SKRT plunger, which ends 0.04 mm past the board edge
 add("power_plunger", pw, CAP, "Controls", "Power button", "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))

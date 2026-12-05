@@ -8,7 +8,7 @@ def box(x0, x1, y0, y1, z0, z1): return Solid.makeBox(x1 - x0, y1 - y0, z1 - z0,
 def piece(part, *bx): return P[part].intersect(box(*bx))
 C = {
  "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_4", P["keycap_4"]), ("keycap_4_numeral", P["keycap_4_numeral"]), ("keycap_3", P["keycap_3"]), ("keycap_3_numeral", P["keycap_3_numeral"])],
- "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_back", P["front_back"]), ("front_function", P["front_function"])],
+ "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_buttons", P["front_buttons"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
  "5_dock_pocket": [("front_shell", piece("front_shell", 12, 39, -40, -33, -25, -7)), ("back_shell", piece("back_shell", 12, 39, -40, -33, -25, -7))],

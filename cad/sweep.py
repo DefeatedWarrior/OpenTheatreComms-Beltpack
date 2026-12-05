@@ -6,7 +6,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 LIFT = 2.5                                  # clears the USB-C, jack and lamp noses over the bottom wall
 def load(n): return cq.Shape.importBrep(os.path.join(OUT, "brep", n + ".brep"))
 info = json.load(open(os.path.join(OUT, "parts_final.json")))
-obst = [load(n) for n in ("front_shell", "xlr4", "xlr_pcb", "antenna", "antenna_b")]
+obst = [load(n) for n in ("front_shell", "front_buttons", "xlr4", "xlr_pcb", "antenna", "antenna_b")]
 import sys
 movers = ["main_pcb", "standoff_H1"] + [p["name"] for p in info["main_parts"]]
 if len(sys.argv) > 1: LIFT = float(sys.argv[1])

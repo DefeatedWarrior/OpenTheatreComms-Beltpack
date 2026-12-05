@@ -502,10 +502,10 @@
    "volume": 14.0
   },
   {
-   "name": "front_back",
-   "label": "Back button",
+   "name": "front_buttons",
+   "label": "Front buttons",
    "group": "Controls",
-   "desc": "PETG, 11 mm round, engraved arrow; floats in its hole with a flange behind the recess wall and a plunger onto its PTS815. Print top face down.",
+   "desc": "PETG, one part: Back (arrow), Function (FN) and Menu (three bars), joined button to button by one squiggly link each side, so each moves on its own and the round ones can't spin. Held between the recess wall and the switches. Print it back down.",
    "explode": [
     0,
     0,
@@ -514,58 +514,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -24.316465602614063,
-    10.083381064258734,
-    -5.700310917999187,
-    -11.683339288540898,
-    22.71552945789784,
-    -0.8749590052087456
-   ],
-   "volume": 443.3
-  },
-  {
-   "name": "front_function",
-   "label": "Function button",
-   "group": "Controls",
-   "desc": "PETG, 16 x 11 mm pill, engraved FN; floats in its hole with a flange behind the recess wall and a plunger onto its PTS815. Print top face down.",
-   "explode": [
-    0,
-    0,
-    46
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    -8.890955206084936,
-    10.009044793915058,
-    -5.700310917999187,
-    8.890955206084936,
-    22.790955206084938,
+    -24.301947673928932,
+    10.09810546959912,
+    -5.652884670057082,
+    24.301967460525205,
+    22.70288467005708,
     -0.49810564114675626
    ],
-   "volume": 695.8
-  },
-  {
-   "name": "front_menu",
-   "label": "Menu button",
-   "group": "Controls",
-   "desc": "PETG, 11 mm round, engraved three bars; floats in its hole with a flange behind the recess wall and a plunger onto its PTS815. Print top face down.",
-   "explode": [
-    0,
-    0,
-    46
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    11.6834564442061,
-    10.083478901655292,
-    -5.700310917999187,
-    24.316661575891555,
-    22.715290472806842,
-    -0.8749590052087456
-   ],
-   "volume": 440.6
+   "volume": 1733.8
   },
   {
    "name": "power_plunger",
