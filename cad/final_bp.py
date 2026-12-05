@@ -81,7 +81,7 @@ BUMP_X = 35.5            # TPU end bumpers cover |x| >= this (the round end plus
 TOP_RIM = 2.4            # top TPU rim height above the top face (keycap tops are 1.6 above it)
 # sealing / lock pass
 OVL_T = 0.6              # TPU button overlay: sheet thickness over the button tops
-TOPFIX_INS = (1.6, 2.9)  # top plate screws: M2 x 3 heat-set inserts (3.2 mm hole), boss radius
+TOPFIX_INS = (1.6, 2.6)  # top plate screws: M2 x 3 heat-set inserts (3.2 mm hole), boss radius (centred on the inner wall face)
 BLOCK = (20.5, 25.0)     # belt plate lock: M3 x 6 thumb screw through the plate into an M3 x 4 insert in the back shell
 def end_back_seat(x):    # z of a flat screw-head seat on the back of a round end (the surface slopes there)
     d = min(abs(x) + 2.1 - XE, 14.9)
@@ -146,6 +146,8 @@ for rt in (1.3, 0.9, 0.5):
 keep = []
 rec_back = W_(rrect(REC_W + 2 * T, REC_TOP - REC_BOT + 2 * T, -14, 5, 6.0 + T, 0, (REC_TOP + REC_BOT) / 2)) \
     .intersect(arc_shell(R_F - REC_DEPTH - T, R_F))
+try: rec_back = rec_back.faces("<Z").edges().chamfer(REC_DEPTH - 0.05)     # print pass: its edges slope 45 deg (the bottom one was a flat ledge)
+except Exception as e: print("rec_back chamfer skipped", e)
 for k in keep: CAV = CAV.cut(k)
 CAV = CAV.cut(rec_back)
 shell = W_(B0).cut(CAV)
@@ -173,10 +175,21 @@ shell = shell.cut(W_(mark.val().translate(V(0, dy, -5.0))).intersect(arc_shell(R
 rec = W_(rrect(REC_W, REC_TOP - REC_BOT, -12, 5, 6.0, 0, (REC_TOP + REC_BOT) / 2)).intersect(arc_shell(R_F - REC_DEPTH, R_F + 10))
 try: rec = rec.faces("<Z").edges().fillet(REC_COVE)
 except Exception as e: print("cove skipped", e)
+# print pass: the recess's top wall slopes out at 45 deg, in 0.2 mm steps, so the shell prints it with no ceiling. Across the
+# straight top and round the corners to where they're 45 deg themselves; the keypad follows it.
+x45 = REC_W / 2 - 6.0 + 6.0 * math.sqrt(0.5); y45 = REC_TOP - 6.0 + 6.0 * math.sqrt(0.5)
+for j in range(1, 16):
+    k = 0.2 * j
+    rec = rec.union(W_(box(-x45, x45, y45, REC_TOP + k, -40, 20)).intersect(arc_shell(R_F - REC_DEPTH + k, R_F - REC_DEPTH + k + 0.2 if j < 15 else R_F + 10)))
 shell = shell.cut(rec)
 for nm, x, kind in FBTN:
     zc = fz(x) - REC_DEPTH
     shell = shell.cut(rrect(FB_PW + 0.6, FB_D + 0.6, zc - 4, zc + 1, FB_D / 2 + 0.29, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.3, zc - 4, zc + 1))
+    # print pass: a 45 deg roof over each hole (the keypad seals the extra gap), cut off 0.5 under the recess top
+    rr_ = FB_D / 2 + 0.3; hw_ = (FB_PW - FB_D) / 2 if kind == "pill" else 0.0; c45 = rr_ * math.sqrt(0.5)
+    roof = (cq.Workplane("XY").polyline([(x - hw_ - c45, FB_YC + c45), (x + hw_ + c45, FB_YC + c45), (x, FB_YC + c45 + hw_ + c45)]).close()
+            .extrude(5).translate((0, 0, zc - 4)))
+    shell = shell.cut(W_(roof).intersect(box(-W, W, -H, REC_TOP - 0.5, -40, 20)))
 # --- dial ends (rev C): beyond |x| = END_CUT the case is open round the dial from y 18.3 up to the TPU cap. The front and back
 # walls stop in square ends (no knife edges where a cone grazed them), bottom corners rounded, top corners chamfered 45 deg
 # so the shells print without supports. The band above the dial (y 31.5..36.3) goes to the top plate.
@@ -237,7 +250,7 @@ log("split done")
 
 # --- top plate: tongue, PCB bosses, fixing screws (rev C: four M2 screws under the TPU cap band into the front and back walls)
 def zsplit(x): return Z_AX + math.sqrt(R_SPLIT ** 2 - x ** 2)
-def topfix_z(x, side): return fz(x) - T - 0.6 if side == "f" else bz(x, T) + 0.6
+def topfix_z(x, side): return fz(x) - T if side == "f" else bz(x, T)      # print pass: centred on the inner face, so the boss sticks out less
 tongue = W_(plan_solid(T + 0.15)).intersect(box(-W, W, Y_TOP - 1.8, Y_TOP + 0.01, -120, 20)).cut(plan_solid(T + 1.15))
 tongue = tongue.cut(box(-W, -END_CUT + 0.5, Y_TOP - 3, Y_TOP + 1, -120, 20)).cut(box(END_CUT - 0.5, W, Y_TOP - 3, Y_TOP + 1, -120, 20))   # ends: the band is the plate's own
 for x, sd in TOP_FIX: tongue = tongue.cut(cylY(x, topfix_z(x, sd), TOPFIX_INS[1] + 0.4, Y_TOP - 3, Y_TOP + 1))
@@ -272,7 +285,11 @@ def bs_add(s):
     back_shell = back_shell.union(W_(s).intersect(B0).intersect(axis_cyl(R_SPLIT)).cut(axis_cyl(R_B + 0.01)).cut(pack_clear))
 for x, sd in TOP_FIX:      # top plate screw bosses: half in the wall, flat underside only 1.4 mm proud of it, above the top PCB
     z = topfix_z(x, sd)
-    (fs_add if sd == "f" else bs_add)(cylY(x, z, TOPFIX_INS[1], TP1 + 0.25, Y_TOP))      # M2 x 3 heat-set insert from above
+    # print pass: the top PCB is 0.25 mm under these bosses, so nothing can rise to them from below. Instead they sit half in
+    # the wall (2.6 mm proud of it, was 3.5) with a 45 deg chamfer underneath, leaving a 2.1 mm ledge that prints cleanly.
+    yb_ = TP1 + 0.25
+    bo_ = W_(cylY(x, z, TOPFIX_INS[1], yb_ + 0.5, Y_TOP)).union(Solid.makeCone(TOPFIX_INS[1] - 0.5, TOPFIX_INS[1], 0.5, V(x, yb_, z), V(0, 1, 0)))
+    (fs_add if sd == "f" else bs_add)(bo_)      # M2 x 3 heat-set insert from above
     if sd == "f": front_shell = front_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
     else: back_shell = back_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
 bx_, by_ = BLOCK; bzi = bz(bx_) + T      # belt plate lock: boss inside the back wall for an M3 x 4 insert, pressed in from outside
@@ -432,9 +449,14 @@ for i, (u, kw, kd) in enumerate(KEYS):
     fl = squircle(ww, dd, N(TP1 + SW_H), -T, uc, vc, grow=0.8)
     for bx, bz_ in TOP_PCB_HOLES: fl = fl.cut(cylZ(bx, -bz_, 2.6, -10, 5))         # flange notches round the top PCB bosses
     cap = cap.union(fl)
-    cap = cap.cut(text_solid(str(i + 1), 6.5 if kw > 12 else 5.0, 1.0).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.1)))   # engraving unchanged
+    # translucency pass: no engraving. The numeral is a separate 0.5 mm raised part, about 9 mm tall, printed in an opaque
+    # filament on top of the translucent cap (a filament change at its first layer, or a second AMS slot), so it stays
+    # readable as a dark figure on the lit key and on the unlit one.
     add(f"keycap_{i+1}", to_slope(cap), CAP, "Controls", f"Talk key {i+1}",
-        "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.", True, (0, 64, 0))
+        "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.", True, (0, 64, 0))
+    num = text_solid(str(i + 1), 12.0 if kw > 12 else 13.0, 0.5).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.6))
+    add(f"keycap_{i+1}_numeral", to_slope(num), (0.08, 0.08, 0.09), "Controls", f"Talk key {i+1} numeral",
+        "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_" + str(i + 1) + " as one object and give it the second filament, or pause at its first layer and swap.", True, (0, 66, 0))
 # Front keypad (sealing pass): one TPU 95A part replaces the three PETG buttons. It fills the front recess and is glued in round
 # its edge, so the button holes are sealed. Each button is a solid pad with a plunger through its hole onto the PTS815; a
 # 0.6 mm web round each pad (a groove on the inside) lets it move. Outside it is flat, so it prints face-down with nothing

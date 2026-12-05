@@ -60,9 +60,21 @@ short bridges and slopes, listed below.
 - **Lanyard point:** the belt plate is 2.2 mm longer at the bottom, with a 14 mm window and a bar under it for a lanyard,
   strap or small carabiner.
 
+- **Print pass:**
+  - **Top-plate screw bosses:** the top PCB sits 0.25 mm under them, so nothing can build up to them from below. They now sit
+    half in the wall, 2.6 mm proud of it (were 3.5), with a 45-degree chamfer underneath: what's left is a 2.1 mm ledge.
+  - **Front recess:** its top wall slopes out at 45 degrees instead of a 2.6 mm ceiling, the thickened wall behind it has a
+    45-degree bottom edge instead of a 2 mm ledge, and the button holes have 45-degree roofs (the keypad seals the extra gap).
+  - **Still there, all short:** the tongue (1.5 mm) and groove (2.7 mm) along the bottom joint are horizontal ledges inside
+    the wall; the 42 mm bridge over the battery opening is hidden behind the pack; holes up to 4.2 mm print as arches.
+- **Keycaps:** translucent caps with big (about 9 mm) raised numerals as separate parts in an opaque filament, so a key reads
+  as a dark figure on a glowing cap when lit, and still reads unlit. No more engraving.
+
 ## Materials
 
-- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, keycaps 1-4, dial
+- **Translucent PETG** (natural or clear): keycaps 1-4
+- **Opaque PETG** (black reads best, lit or unlit): keycap_1_numeral to keycap_4_numeral
+- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, dial
   hubs, power plunger
 - **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), front_keypad (Back, Function,
   Menu), knob_left, knob_right (dial tyres)
@@ -78,7 +90,7 @@ short bridges and slopes, listed below.
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
-| keycap_1 to keycap_4 | Flange down | Nothing overhangs |
+| keycap_1 to keycap_4, with keycap_N_numeral | Flange down; load each cap and its numeral as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
 | front_keypad (TPU) | Face down: the STL is already unrolled flat | Only the engraved marks on the bed side, which bridge less than 1.5 mm |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
 | power_plunger | On its side | Short slopes only |
@@ -91,6 +103,7 @@ on import with no change to the shape.
 ## Hardware
 
 - 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws (S2 and S4 at the bottom corners)
+- 4 x M2 x 5 pan-head screws holding the main PCB down (H2 to H5; the board's holes are 2.2 mm, M2 only). H1 takes the standoff
 - 4 x M2 x 3 heat-set inserts (3.2 mm hole, 3.5 mm or smaller outside) for the top plate, pressed into the wall bosses from above:
   2 in the front half, 2 in the back half
 - 1 x M3 x 4 heat-set insert (4.2 mm hole) for the belt plate lock, pressed into the back shell from outside
@@ -129,7 +142,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 21 printed parts
+- parts/: the 25 printed parts (21, plus the four keycap numerals)
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD

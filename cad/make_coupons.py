@@ -7,7 +7,7 @@ P = {n[:-5]: cq.Shape.importBrep(os.path.join(B, n)) for n in os.listdir(B) if n
 def box(x0, x1, y0, y1, z0, z1): return Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
 def piece(part, *bx): return P[part].intersect(box(*bx))
 C = {
- "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_1", P["keycap_1"]), ("keycap_2", P["keycap_2"])],
+ "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_1", P["keycap_1"]), ("keycap_1_numeral", P["keycap_1_numeral"]), ("keycap_2", P["keycap_2"]), ("keycap_2_numeral", P["keycap_2_numeral"])],
  "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_keypad", P["front_keypad"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],

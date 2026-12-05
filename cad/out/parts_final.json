@@ -34,10 +34,10 @@
     -39.182065202595545,
     -19.833702851492657,
     53.16595147294154,
-    36.42137707794259,
-    0.6820652025955692
+    36.40802171112609,
+    0.7023940588101693
    ],
-   "volume": 22755.0
+   "volume": 22632.0
   },
   {
    "name": "joint_seal",
@@ -81,7 +81,7 @@
     36.391016316203746,
     -14.942818410800308
    ],
-   "volume": 15368.8
+   "volume": 15331.5
   },
   {
    "name": "top_plate",
@@ -100,10 +100,10 @@
     33.19851932200513,
     -31.03341236783318,
     51.81861903653701,
-    38.573776857465425,
-    -0.6262231425345526
+    38.57382045110047,
+    -0.6261795488995113
    ],
-   "volume": 3042.0
+   "volume": 3056.8
   },
   {
    "name": "tpu_top",
@@ -277,9 +277,9 @@
     -32.06065483296173,
     53.11791656703675,
     36.318008029732674,
-    -0.4663454844695068
+    -0.47166993882706143
    ],
-   "volume": 1769.8
+   "volume": 1767.7
   },
   {
    "name": "dial_cup_left",
@@ -295,13 +295,13 @@
    "price": null,
    "bbox": [
     -51.70128119021193,
-    18.260103204827633,
+    18.27505443358965,
     -30.901919122724507,
-    -20.639504890755127,
-    29.539896795172368,
+    -20.654456119517143,
+    29.534816138262013,
     -2.493418707537415
    ],
-   "volume": 1030.1
+   "volume": 1031.1
   },
   {
    "name": "dial_cup_right",
@@ -316,20 +316,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    20.62221326367078,
-    18.242811577743286,
+    20.625155328481192,
+    18.245753642553698,
     -30.901919122724514,
     51.70128119021194,
-    29.557188422256715,
+    29.554246357446303,
     -2.4934187075374092
    ],
-   "volume": 1030.1
+   "volume": 1031.1
   },
   {
    "name": "keycap_1",
    "label": "Talk key 1",
    "group": "Controls",
-   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.",
    "explode": [
     0,
     64,
@@ -345,13 +345,35 @@
     40.12045941586915,
     -6.689041546221839
    ],
-   "volume": 728.4
+   "volume": 732.0
+  },
+  {
+   "name": "keycap_1_numeral",
+   "label": "Talk key 1 numeral",
+   "group": "Controls",
+   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_1 as one object and give it the second filament, or pause at its first layer and swap.",
+   "explode": [
+    0,
+    66,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -41.04863291250001,
+    40.09999989999999,
+    -20.40429697500001,
+    -34.878710837499995,
+    40.60000010000001,
+    -11.656249899999994
+   ],
+   "volume": 14.0
   },
   {
    "name": "keycap_2",
    "label": "Talk key 2",
    "group": "Controls",
-   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.",
    "explode": [
     0,
     64,
@@ -367,13 +389,35 @@
     40.11918674858631,
     -7.790354355520093
    ],
-   "volume": 698.4
+   "volume": 701.4
+  },
+  {
+   "name": "keycap_2_numeral",
+   "label": "Talk key 2 numeral",
+   "group": "Controls",
+   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_2 as one object and give it the second filament, or pause at its first layer and swap.",
+   "explode": [
+    0,
+    66,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -27.792822365625007,
+    40.094418713357825,
+    -20.50048838125001,
+    -20.90561513437499,
+    40.60558128664218,
+    -10.848776886286009
+   ],
+   "volume": 19.3
   },
   {
    "name": "keycap_3",
    "label": "Talk key 3",
    "group": "Controls",
-   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.",
    "explode": [
     0,
     64,
@@ -389,13 +433,35 @@
     40.11918746683909,
     -7.791334570198418
    ],
-   "volume": 698.2
+   "volume": 701.1
+  },
+  {
+   "name": "keycap_3_numeral",
+   "label": "Talk key 3 numeral",
+   "group": "Controls",
+   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_3 as one object and give it the second filament, or pause at its first layer and swap.",
+   "explode": [
+    0,
+    66,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    20.907720411640067,
+    40.09385179693857,
+    -20.687739084428507,
+    28.055858291274394,
+    40.60614820306143,
+    -10.84699293032867
+   ],
+   "volume": 19.8
   },
   {
    "name": "keycap_4",
    "label": "Talk key 4",
    "group": "Controls",
-   "desc": "Translucent PETG cap (rev C: squircle, about 11 x 17 / 12 x 15 mm), flange retained under the top plate, sits straight on a PTS815; key LED lights it from below.",
+   "desc": "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.",
    "explode": [
     0,
     64,
@@ -411,7 +477,29 @@
     40.120459045043695,
     -6.689041546220968
    ],
-   "volume": 727.5
+   "volume": 732.0
+  },
+  {
+   "name": "keycap_4_numeral",
+   "label": "Talk key 4 numeral",
+   "group": "Controls",
+   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_4 as one object and give it the second filament, or pause at its first layer and swap.",
+   "explode": [
+    0,
+    66,
+    0
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    34.075976462499995,
+    40.09999989999999,
+    -20.40429697500001,
+    41.33574228750001,
+    40.60000010000001,
+    -11.656249899999994
+   ],
+   "volume": 17.4
   },
   {
    "name": "front_keypad",
@@ -426,14 +514,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -26.99451115493804,
-    8.384008894726165,
+    -27.00857122336795,
+    8.369948826296255,
     -5.700310917999187,
-    26.99451115493804,
-    24.979730018571306,
-    -0.4521015116226856
+    27.00857122336795,
+    26.382532034129007,
+    -0.4455876842283656
    ],
-   "volume": 1787.2
+   "volume": 1865.3
   },
   {
    "name": "power_plunger",
