@@ -104,7 +104,7 @@ short bridges and slopes, listed below.
 | battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycap_1 to keycap_4, with keycap_N_numeral | Flange down; load each cap and its numeral as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
-| front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back |
+| front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
 | power_plunger | On its side | Short slopes only |
 | knob_left, knob_right (TPU) | Wide end down | Nothing overhangs |

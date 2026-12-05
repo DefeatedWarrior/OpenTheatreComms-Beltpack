@@ -474,8 +474,10 @@ for i, (u, kw, kd) in enumerate(KEYS):
 # front surface, with an engraved symbol, sized for a 0.4 mm nozzle (strokes 1.0 mm, 0.6 mm deep): Back an arrow, Function
 # "FN", Menu three bars. Printed top face down, the engraving needs no support.
 SYM_D = 0.6
+SYM_FLOOR_H = 4.2       # all three engraving floors on one layer, 4.2 mm above the part's flat back (21 layers of 0.2), so one
+                        # colour change there colours every symbol on an AMS. Round buttons 0.57 mm deep, FN 0.95
 def btn_symbol(nm, x, y, z1):
-    zc_ = z1 - SYM_D
+    zc_ = ZB + SYM_FLOOR_H
     if nm == "Back":       # left-pointing arrow (left as you face the front)
         tri = cq.Workplane("XY").polyline([(x - 3.6, y), (x - 0.7, y + 2.6), (x - 0.7, y - 2.6)]).close().extrude(SYM_D + 1).translate((0, 0, zc_))
         return W_(tri).union(box(x - 1.0, x + 3.2, y - 0.55, y + 0.55, zc_, z1 + 1))
