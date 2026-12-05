@@ -191,11 +191,12 @@ for nm, x, kind in FBTN:
 # so the shells print without supports. The band above the dial (y 31.5..36.3) goes to the top plate.
 def end_opening(sx):
     xo = sx * (W / 2 + 8); xi = sx * END_CUT; r = 3.0; c = 3.0
-    pts = [(xi, WIN_Y0 + r), (xi, Y_CAP - c), (xi + sx * c, Y_CAP), (xo, Y_CAP), (xo, WIN_Y0), (xi + sx * r, WIN_Y0)]
-    wp = cq.Workplane("XY").moveTo(*pts[0])
-    for q in pts[1:]: wp = wp.lineTo(*q)
-    wp = wp.threePointArc((xi + sx * r * (1 - math.cos(math.pi / 4)), WIN_Y0 + r * (1 - math.sin(math.pi / 4))), pts[0]).close()
-    return wp.extrude(160).translate((0, 0, -120))
+    # battery pass: the inner bottom corner is a 45 deg gusset (was an r3 round), so the back wall over the battery opening
+    # joins the side through 6 mm of wall, not 1.6. It stops at BUMP_X, where the TPU bumper's lip sits on the sill, and
+    # clears the dial by 0.7 mm or more.
+    g0, g1 = 7.0, BUMP_X - END_CUT
+    pts = [(xi, WIN_Y0 + g0), (xi, Y_CAP - c), (xi + sx * c, Y_CAP), (xo, Y_CAP), (xo, WIN_Y0), (sx * BUMP_X, WIN_Y0), (sx * BUMP_X, WIN_Y0 + g0 - g1)]
+    return cq.Workplane("XY").polyline(pts).close().extrude(160).translate((0, 0, -120))
 for sx in (-1, 1):
     cx = sx * DX
     shell = shell.cut(end_opening(sx))
@@ -273,6 +274,15 @@ def teardropZ(x, y, r, z0, z1):
     k = r / math.sqrt(2)
     keel = cq.Workplane("XY").polyline([(x - k, y - k), (x + k, y - k), (x, y - r * math.sqrt(2))]).close().extrude(abs(z1 - z0)).translate((0, 0, min(z0, z1)))
     return W_(cylZ(x, y, r, z0, z1)).union(keel)
+def keelZ(x, y, r, z_wall, z_free, w=1.6):
+    """Print pass 2: a 45 deg gusset under a horizontal boss's keel, from low on the wall up to the boss's free end, so the
+    printer works out from the wall instead of starting the keel tip in mid-air."""
+    yt = y - r * math.sqrt(2) + 0.5; L = abs(z_free - z_wall) + 0.5
+    g = cq.Workplane("YZ").polyline([(yt, z_wall), (yt, z_free), (yt - L, z_wall)]).close().extrude(w / 2, both=True)
+    return g.translate((x, 0, 0))
+def web_to_floor(x, y, r, z0, z1, w=1.6):
+    """A vertical web from a boss's keel down to the floor (for bosses that run along just above it)."""
+    return box(x - w / 2, x + w / 2, -H / 2 + T - 0.5, y - r * math.sqrt(2) + 0.5, min(z0, z1), max(z0, z1))
 def fs_add(s):
     global front_shell
     front_shell = front_shell.union(W_(s).intersect(B0).cut(axis_cyl(R_SPLIT)).cut(pack_clear))
@@ -290,6 +300,7 @@ for x, sd in TOP_FIX:      # top plate screw bosses: half in the wall, flat unde
     else: back_shell = back_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
 bx_, by_ = BLOCK; bzi = bz(bx_) + T      # belt plate lock: boss inside the back wall for an M3 x 4 insert, pressed in from outside
 bs_add(teardropZ(bx_, by_, 3.7, bzi - 0.5, bzi + 2.7))                 # short: the right dial cup is just past its end
+bs_add(keelZ(bx_, by_, 3.7, bzi - 0.3, bzi + 2.7))
 back_shell = back_shell.cut(cylZ(bx_, by_, 2.1, bz(bx_) - 1, bz(bx_) + 4.5))      # blind: M3 x 4 insert, M3 x 6 screw
 def finsZ(x, y, r, z_w, z_tip, L=2.5, t=1.2, frac=0.7, angs=(45, 135, 225, 315)):
     """F: gussets round a boss along Z, from the wall at z_w toward z_tip; the 45 deg planes print without support."""
@@ -303,14 +314,16 @@ for nm, (x, y) in MAIN_HOLES.items():
     z_in = fz(x, -REC_DEPTH - T) if (abs(x) < REC_W / 2 + T and REC_BOT - T < y < REC_TOP + T) else fz(x) - T
     fs_add(teardropZ(x, y, 2.5, MZ1, z_in + 0.8))
     fs_add(finsZ(x, y, 2.5, z_in, MZ1, angs=(45, 135) if nm == "H3" else (45, 135, 225, 315)))     # H3: the Function button is just below
+    fs_add(keelZ(x, y, 2.5, z_in, MZ1))
     front_shell = front_shell.cut(cylZ(x, y, 1.6, MZ1 - 0.1, MZ1 + 4.0))
 # back-half screws S1, S2, S4 into heat-set inserts in front-half bosses that start at the split face
 for nm in ("S2", "S4"):
     x, y = BACK_SCREWS[nm]; zs = zsplit(x)
     zf = (fz(x, -REC_DEPTH - T) + 0.8) if (abs(x) < REC_W / 2 + T and REC_BOT - T < y < REC_TOP + T) else fz(x) - T + 0.8
-    fs_add(teardropZ(x, y, 2.6, zs - 0.01, zf))
+    fs_add(teardropZ(x, y, 2.6, zs - 0.01, zf)); fs_add(web_to_floor(x, y, 2.6, zs, zf))         # web: the boss runs just above the floor
     front_shell = front_shell.cut(cylZ(x, y, 1.6, zs - 0.1, zs + 4.0))
     bs_add(teardropZ(x, y, 2.6, bz(x, T - 0.01), zs + 0.01))                 # back-half tube to the split face
+    bs_add(web_to_floor(x, y, 2.6, bz(x, T + 2.0), zs))
 log("front shell done")
 
 # --- back shell: screw holes, belt rails, latch dimple
@@ -592,16 +605,17 @@ add("xlr_pcb", cp, PCB, "Connectors", "XLR carrier PCB",
 log("pack")
 px0, px1, py0, py1, pz = PACK
 pk = W_(B0).intersect(box(px0, px1, py0, py1, pz, -60))
-pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, pz - 11.5))
+PK_DEEP = bz(0.0) + 1.6 - pz      # battery pass: cavity down to 1.6 mm from the case back (was 4.7): 13.5 mm deep, was 10.4
+pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, pz + PK_DEEP))
 pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
 pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
 for x in (2.0, 15.0):                       # top hooks under the back shell edge
-    pk = pk.union(box(x - 3, x + 3, py1 - 1.0, py1 + 2.2, bz(x, T) + 0.4, bz(x, T) + 1.4))
-pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 1.0, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
-add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray: its back is the case back. Hooks at the top, snap at the bottom; the belt plate locks it in.", True, (0, 0, -50))
+    pk = pk.union(box(x - 3, x + 3, py1 - 0.6, py1 + 2.2, bz(x, T) + 0.4, bz(x, T) + 1.4))      # battery pass: start at the cavity's edge
+pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 0.6, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
 for x in (16.3, 20.0):                     # two ribs hold the dock contact board down when the pack is in (rev C: the right one moved in with the pack)
     pk = pk.union(box(x - 0.8, x + 0.8, DOCK_Y0 + 0.85, py0 + 0.5, -18.5, -13.5))
-add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 11.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "104050 Li-ion cell", "1S 3.7 V 2500 mAh 104050 (10 x 40 x 50), stood on end (rev C), with protection board; a 3-wire cell's 10k NTC goes to the middle pad.", False, (0, 0, -64), src="cell")
+add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray: its back is the case back. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in.", True, (0, 0, -50))
+add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 13.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "124050 Li-ion cell", "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, plus a 1 mm foam pad behind it; a 3-wire cell's 10k NTC goes to the pack's NTC pad. The cavity also takes a 13 x 40 x 50 cell without the foam.", False, (0, 0, -50))
 lid = W_(box(0.0, 24.0, -19.0, -11.0, pz - 0.8, pz))
 for x in (6.0, 12.0, 18.0): lid = lid.cut(cylZ(x, -15.0, 1.5, pz - 0.05, pz + 1))
 add("pack_lid_pcb", lid, PCB, "Power", "Pack pad board", "0.8 mm FR4, 3 pads (BAT+, NTC, BAT-) for the beltpack's spring pins.", False, (0, 0, -50))

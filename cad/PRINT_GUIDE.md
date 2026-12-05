@@ -67,6 +67,16 @@ short bridges and slopes, listed below.
     45-degree bottom edge instead of a 2 mm ledge. The button holes stay plain round and pill shapes; they print as short arches.
   - **Still there, all short:** the tongue (1.5 mm) and groove (2.7 mm) along the bottom joint are horizontal ledges inside
     the wall; the 42 mm bridge over the battery opening is hidden behind the pack; holes up to 4.2 mm print as arches.
+- **Print pass 2:**
+  - **Insert posts:** every post that sticks out sideways from a wall now has a 45-degree gusset under it, running from low on
+    the wall up to the post's tip, so the printer works out from the wall instead of starting in mid-air (main PCB posts, the
+    belt-lock post). The corner screw posts S2 and S4 run just above the floor, so they get a solid web down to it. The four
+    top-plate posts can't have one (the top PCB is right under them) and keep their chamfered 2.1 mm ledge.
+  - **Back shell corner:** the inner bottom corners of the dial openings are now 45-degree gussets, so the strip of back wall
+    over the battery opening joins the side through about 6 mm of wall (it was 1.6 mm).
+- **Bigger battery:** the pack's cell space is now 40.4 x 50.2 x 13.5 mm (was 10.4 deep): the tray's back wall is 1.6 mm at
+  its thinnest instead of 4.7. That takes a 12 x 40 x 50 cell (124050, about 3000 mAh) with the 1 mm foam pad, or a 13 mm cell
+  without it. Nothing else moved. Wider or taller would mean moving the encoders, dial cups, XLR or belt rails.
 - **Keycaps:** translucent caps with big (about 9 mm) raised numerals as separate parts in an opaque filament, so a key reads
   as a dark figure on a glowing cap when lit, and still reads unlit. No more engraving.
 
@@ -132,7 +142,7 @@ on import with no change to the shape.
 - **U.FL plugs:** after clicking both antenna leads onto J5 and J6, put a dab of hot-melt glue or a strip of Kapton over each
   plug, so a knock can't pop them off.
 - **Cell:** stick a 1 mm foam pad (or double-sided foam tape) on the back of the cell before it goes in the pack, so it
-  can't rattle or slam into the tray.
+  can't rattle or slam into the tray. With a 13 mm cell, leave the foam out.
 - **XLR wires:** twist the five wires together and tie them to the carrier's top edge with a small zip tie or a dab of
   hot-melt, so a yanked cable or a drop doesn't load the solder joints on J3.
 - **Fitting the bottom TPU:** stretch the bottom band over the bottom first, then roll each end bumper up the end until its
