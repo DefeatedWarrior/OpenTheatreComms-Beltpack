@@ -185,11 +185,6 @@ shell = shell.cut(rec)
 for nm, x, kind in FBTN:
     zc = fz(x) - REC_DEPTH
     shell = shell.cut(rrect(FB_PW + 0.6, FB_D + 0.6, zc - 4, zc + 1, FB_D / 2 + 0.29, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.3, zc - 4, zc + 1))
-    # print pass: a 45 deg roof over each hole (the keypad seals the extra gap), cut off 0.5 under the recess top
-    rr_ = FB_D / 2 + 0.3; hw_ = (FB_PW - FB_D) / 2 if kind == "pill" else 0.0; c45 = rr_ * math.sqrt(0.5)
-    roof = (cq.Workplane("XY").polyline([(x - hw_ - c45, FB_YC + c45), (x + hw_ + c45, FB_YC + c45), (x, FB_YC + c45 + hw_ + c45)]).close()
-            .extrude(5).translate((0, 0, zc - 4)))
-    shell = shell.cut(W_(roof).intersect(box(-W, W, -H, REC_TOP - 0.5, -40, 20)))
 # --- dial ends (rev C): beyond |x| = END_CUT the case is open round the dial from y 18.3 up to the TPU cap. The front and back
 # walls stop in square ends (no knife edges where a cone grazed them), bottom corners rounded, top corners chamfered 45 deg
 # so the shells print without supports. The band above the dial (y 31.5..36.3) goes to the top plate.

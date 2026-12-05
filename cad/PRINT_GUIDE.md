@@ -64,7 +64,7 @@ short bridges and slopes, listed below.
   - **Top-plate screw bosses:** the top PCB sits 0.25 mm under them, so nothing can build up to them from below. They now sit
     half in the wall, 2.6 mm proud of it (were 3.5), with a 45-degree chamfer underneath: what's left is a 2.1 mm ledge.
   - **Front recess:** its top wall slopes out at 45 degrees instead of a 2.6 mm ceiling, the thickened wall behind it has a
-    45-degree bottom edge instead of a 2 mm ledge, and the button holes have 45-degree roofs (the keypad seals the extra gap).
+    45-degree bottom edge instead of a 2 mm ledge. The button holes stay plain round and pill shapes; they print as short arches.
   - **Still there, all short:** the tongue (1.5 mm) and groove (2.7 mm) along the bottom joint are horizontal ledges inside
     the wall; the 42 mm bridge over the battery opening is hidden behind the pack; holes up to 4.2 mm print as arches.
 - **Keycaps:** translucent caps with big (about 9 mm) raised numerals as separate parts in an opaque filament, so a key reads
