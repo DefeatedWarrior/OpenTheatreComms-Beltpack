@@ -178,10 +178,11 @@ except Exception as e: print("cove skipped", e)
 # print pass: the recess's top wall slopes out at 45 deg, in 0.2 mm steps, so the shell prints it with no ceiling. Across the
 # straight top and round the corners to where they're 45 deg themselves; the keypad follows it.
 x45 = REC_W / 2 - 6.0 + 6.0 * math.sqrt(0.5); y45 = REC_TOP - 6.0 + 6.0 * math.sqrt(0.5)
-for j in range(1, 16):
-    k = 0.2 * j
-    rec = rec.union(W_(box(-x45, x45, y45, REC_TOP + k, -40, 20)).intersect(arc_shell(R_F - REC_DEPTH + k, R_F - REC_DEPTH + k + 0.2 if j < 15 else R_F + 10)))
-shell = shell.cut(rec)
+# A true 45 deg slope swept round the case axis (stacked 0.2 mm slabs broke the boolean and lost half the front engraving).
+r_fl_ = R_F - REC_DEPTH; r_out_ = R_F + 3.0
+prof = cq.Workplane("XY").polyline([(r_fl_, y45), (r_out_, y45), (r_out_, REC_TOP + (r_out_ - r_fl_)), (r_fl_, REC_TOP)]).close()
+stairs = prof.revolve(8.0, (0, 0, 0), (0, 1, 0)).rotate((0, 0, 0), (0, 1, 0), -94.0).translate((0, 0, Z_AX)).intersect(box(-x45, x45, y45 - 1, REC_TOP + 5, -40, 20))
+shell = shell.cut(rec).cut(stairs)      # stairs: the 45 deg top wall
 for nm, x, kind in FBTN:
     zc = fz(x) - REC_DEPTH
     shell = shell.cut(rrect(FB_PW + 0.6, FB_D + 0.6, zc - 4, zc + 1, FB_D / 2 + 0.29, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.3, zc - 4, zc + 1))
@@ -327,6 +328,8 @@ def biggest(w):
     if len(sol) > 1: print("dropped slivers:", [round(x.Volume(), 2) for x in sorted(sol, key=lambda x: x.Volume())[:-1]])
     return W_(max(sol, key=lambda x: x.Volume()))
 front_shell = biggest(front_shell); back_shell = biggest(back_shell)
+_eng = W_(front_shell).val().intersect(Solid.makeBox(25, 6, 3, V(5, -26, -1.5))).Volume()
+print("front engraving check (should be well under 252):", round(_eng, 1)); assert _eng < 240, "front engraving lost"
 for nm_, w_ in (("front_shell", front_shell), ("back_shell", back_shell)): print(nm_, "valid", W_(w_).val().isValid())
 
 add("front_shell", front_shell, CASE, "Enclosure", "Front shell", "PETG. Front half: ribbed front, the front halves of the round ends (split through the dial axes, so the main PCB slides straight in), bottom front. Holds the main PCB on 5 heat-set M2 inserts and 3 more for the back half.", True, (0, 0, 34))
@@ -457,7 +460,7 @@ for i, (u, kw, kd) in enumerate(KEYS):
 # 0.6 mm web round each pad (a groove on the inside) lets it move. Outside it is flat, so it prints face-down with nothing
 # overhanging: an engraved ring round each button, a bar on Function and a dimple on Menu tell them apart by feel.
 r_fl = R_F - REC_DEPTH; kp_top = r_fl + 1.5
-kp = W_(rec).intersect(arc_shell(r_fl + 0.01, kp_top))
+kp = W_(rec).union(stairs).intersect(arc_shell(r_fl + 0.01, kp_top))
 for nm, x, kind in FBTN:
     zi = fz(x, -REC_DEPTH - T)
     def foot(ra, z0, z1, x=x, kind=kind):
