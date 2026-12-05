@@ -43,12 +43,8 @@ short bridges and slopes, listed below.
 - The battery cell stands on end (40 wide, 50 tall) to clear the XLR and the right encoder shaft. The belt plate rails start
   3 mm higher.
 
-- **Sealing pass** (splash, sweat and haze resistance; not waterproof: the jack, XLR, dock pads, lamp and power button still
-  open to the bottom):
-  - **Front keypad:** Back, Function and Menu are now one TPU part that fills the front recess and is glued in round its
-    edge, sealing the button holes. Each button is a pad on a thin web with a plunger onto its switch. You find them by feel:
-    an engraved ring round each, a bar on Function, a dimple on Menu. The recess is 1.5 mm taller at the bottom to give the
-    keypad a full rim.
+- **Sealing pass** (splash, sweat and haze resistance; not waterproof: the jack, XLR, dock pads, lamp, power button and the
+  three front buttons still have small gaps):
   - **USB-C flap:** a TPU flap on the bottom cap, hinged on a thin strip, plugs the USB-C opening. Lift it with a fingernail
     in the notch.
   - **Joint seal:** the groove along the joint is deeper and takes a 1 mm silicone cord, which the tongue squeezes. It runs
@@ -77,6 +73,13 @@ short bridges and slopes, listed below.
 - **Bigger battery:** the pack's cell space is now 40.4 x 50.2 x 13.5 mm (was 10.4 deep): the tray's back wall is 1.6 mm at
   its thinnest instead of 4.7. That takes a 12 x 40 x 50 cell (124050, about 3000 mAh) with the 1 mm foam pad, or a 13 mm cell
   without it. Nothing else moved. Wider or taller would mean moving the encoders, dial cups, XLR or belt rails.
+- **Buttons pass:**
+  - **Talk keys read 1 2 3 4 from left to right as you look down at the pack on your belt** (they read 4 3 2 1 before). The
+    firmware's Talk 1 is the switch at the end on your left as worn (the top PCB's switch at x = +37.5 in the model).
+  - **Back, Function and Menu are separate PETG buttons again**, each floating in its own hole with a flange behind the wall,
+    so each one clicks its own switch on the main PCB (the one-piece TPU keypad was too stiff). Each has an engraved symbol
+    sized for a 0.4 mm nozzle (1 mm strokes, 0.6 mm deep): an arrow on Back, FN on Function, three bars on Menu. The tops sit
+    1.1 mm below the front.
 - **Keycaps:** translucent caps with big (about 9 mm) raised numerals as separate parts in an opaque filament, so a key reads
   as a dark figure on a glowing cap when lit, and still reads unlit. No more engraving.
 
@@ -85,9 +88,8 @@ short bridges and slopes, listed below.
 - **Translucent PETG** (natural or clear): keycaps 1-4
 - **Opaque PETG** (black reads best, lit or unlit): keycap_1_numeral to keycap_4_numeral
 - **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, dial
-  hubs, power plunger
-- **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), front_keypad (Back, Function,
-  Menu), knob_left, knob_right (dial tyres)
+  hubs, power plunger, front buttons (front_back, front_function, front_menu)
+- **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), knob_left, knob_right (dial tyres)
 
 ## Orientation
 
@@ -101,7 +103,7 @@ short bridges and slopes, listed below.
 | battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycap_1 to keycap_4, with keycap_N_numeral | Flange down; load each cap and its numeral as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
-| front_keypad (TPU) | Face down: the STL is already unrolled flat | Only the engraved marks on the bed side, which bridge less than 1.5 mm |
+| front_back, front_function, front_menu | Top face down (symbol on the bed) | The flange is a 0.8 mm ledge; the engraved symbols bridge less than 3 mm |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
 | power_plunger | On its side | Short slopes only |
 | knob_left, knob_right (TPU) | Wide end down | Nothing overhangs |
@@ -123,16 +125,14 @@ on import with no change to the shape.
 - 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
   screw works too, with a screwdriver). No longer than 6 mm
 - About 160 mm of 1 mm silicone cord for the joint seal
-- Silicone sealant or a flexible glue (E6000 or similar) for the front keypad's edge
 - 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
 - 1 x 2.9 mm self-tapping pan-head screw, about 6.5 mm long, for the XLR (Neutrik's PLASTITE type for plastic housings)
   through whichever of the two front holes lines up with your connector's ear
 
 ## Assembly notes for sealing
 
-- **Front keypad:** fit it last on the front half, after the main PCB: run a thin bead of silicone or flexible glue round
-  the recess floor just inside its edge, press the keypad in with its plungers through the holes, and let it cure before
-  testing. Press each pad once it's in: you should feel the switch click.
+- **Front buttons:** drop them into their holes from inside the front half before the main PCB goes in; the flanges stop
+  them falling out the front.
 - **Joint seal:** press the silicone cord into the back half's groove (start at one top end, run across the bottom, finish
   at the other top end; cut it at the dock pocket and the XLR) before closing the case.
 - **USB flap:** it's printed shut; flex it open a few times before first use so the hinge loosens.
@@ -152,7 +152,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 25 printed parts (21, plus the four keycap numerals)
+- parts/: the 27 printed parts (23, plus the four keycap numerals)
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD

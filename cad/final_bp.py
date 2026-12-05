@@ -314,7 +314,7 @@ for nm, (x, y) in MAIN_HOLES.items():
     z_in = fz(x, -REC_DEPTH - T) if (abs(x) < REC_W / 2 + T and REC_BOT - T < y < REC_TOP + T) else fz(x) - T
     fs_add(teardropZ(x, y, 2.5, MZ1, z_in + 0.8))
     fs_add(finsZ(x, y, 2.5, z_in, MZ1, angs=(45, 135) if nm == "H3" else (45, 135, 225, 315)))     # H3: the Function button is just below
-    fs_add(keelZ(x, y, 2.5, z_in, MZ1))
+    if nm != "H3": fs_add(keelZ(x, y, 2.5, z_in, MZ1))      # H3: the Function button's flange is 0.3 mm under its keel, so no room
     front_shell = front_shell.cut(cylZ(x, y, 1.6, MZ1 - 0.1, MZ1 + 4.0))
 # back-half screws S1, S2, S4 into heat-set inserts in front-half bosses that start at the split face
 for nm in ("S2", "S4"):
@@ -463,28 +463,39 @@ for i, (u, kw, kd) in enumerate(KEYS):
     # translucency pass: no engraving. The numeral is a separate 0.5 mm raised part, about 9 mm tall, printed in an opaque
     # filament on top of the translucent cap (a filament change at its first layer, or a second AMS slot), so it stays
     # readable as a dark figure on the lit key and on the unlit one.
-    add(f"keycap_{i+1}", to_slope(cap), CAP, "Controls", f"Talk key {i+1}",
+    lab = len(KEYS) - i          # buttons pass: 1-2-3-4 left to right as worn (from behind, +x is on the left); was 4-3-2-1
+    add(f"keycap_{lab}", to_slope(cap), CAP, "Controls", f"Talk key {lab}",
         "Translucent (natural/clear) PETG cap, squircle about 11 x 17 / 12 x 15 mm, flange retained under the top plate, sits straight on a PTS815; the key LED lights it from below. Print at 100% infill for an even glow.", True, (0, 64, 0))
-    num = text_solid(str(i + 1), 12.0 if kw > 12 else 13.0, 0.5).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.6))
-    add(f"keycap_{i+1}_numeral", to_slope(num), (0.08, 0.08, 0.09), "Controls", f"Talk key {i+1} numeral",
-        "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_" + str(i + 1) + " as one object and give it the second filament, or pause at its first layer and swap.", True, (0, 66, 0))
-# Front keypad (sealing pass): one TPU 95A part replaces the three PETG buttons. It fills the front recess and is glued in round
-# its edge, so the button holes are sealed. Each button is a solid pad with a plunger through its hole onto the PTS815; a
-# 0.6 mm web round each pad (a groove on the inside) lets it move. Outside it is flat, so it prints face-down with nothing
-# overhanging: an engraved ring round each button, a bar on Function and a dimple on Menu tell them apart by feel.
-r_fl = R_F - REC_DEPTH; kp_top = r_fl + 1.5
-kp = W_(rec).union(stairs).intersect(arc_shell(r_fl + 0.01, kp_top))
+    num = text_solid(str(lab), 12.0 if kw > 12 else 13.0, 0.5).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.6))
+    add(f"keycap_{lab}_numeral", to_slope(num), (0.08, 0.08, 0.09), "Controls", f"Talk key {lab} numeral",
+        "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_" + str(lab) + " as one object and give it the second filament, or pause at its first layer and swap.", True, (0, 66, 0))
+# Front buttons (buttons pass): three separate PETG buttons again, each floating in its own hole with a flange behind the
+# wall, so each moves on its own and clicks its PTS815 directly (the one-piece TPU keypad was too stiff). Tops 1.1 mm below the
+# front surface, with an engraved symbol, sized for a 0.4 mm nozzle (strokes 1.0 mm, 0.6 mm deep): Back an arrow, Function
+# "FN", Menu three bars. Printed top face down, the engraving needs no support.
+SYM_D = 0.6
+def btn_symbol(nm, x, y, z1):
+    zc_ = z1 - SYM_D
+    if nm == "Back":       # left-pointing arrow (left as you face the front)
+        tri = cq.Workplane("XY").polyline([(x - 3.6, y), (x - 0.7, y + 2.6), (x - 0.7, y - 2.6)]).close().extrude(SYM_D + 1).translate((0, 0, zc_))
+        return W_(tri).union(box(x - 1.0, x + 3.2, y - 0.55, y + 0.55, zc_, z1 + 1))
+    if nm == "Menu":       # three bars
+        out = None
+        for dy in (-2.0, 0.0, 2.0):
+            b2 = W_(rrect(5.6, 1.0, zc_, z1 + 1, 0.45, x, y + dy)); out = b2 if out is None else out.union(b2)
+        return out
+    return text_solid("FN", 5.6, SYM_D + 1).translate((x, y, zc_))
 for nm, x, kind in FBTN:
-    zi = fz(x, -REC_DEPTH - T)
-    def foot(ra, z0, z1, x=x, kind=kind):
-        return W_(rrect(FB_PW + 2 * ra, FB_D + 2 * ra, z0, z1, FB_D / 2 + ra - 0.01, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + ra, z0, z1))
-    kp = kp.cut(foot(1.5, -14, 6).cut(foot(0.3, -14, 6)).intersect(arc_shell(r_fl - 1.0, r_fl + 0.9)))          # flex web
-    kp = kp.union(foot(0.0, zi, 6).intersect(axis_cyl(r_fl + 0.05))).union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi + 0.1))   # plunger
-    kp = kp.cut(foot(2.1, -14, 6).cut(foot(1.7, -14, 6)).intersect(arc_shell(kp_top - 0.3, kp_top + 1)))       # feel ring
-    if kind == "pill": kp = kp.cut(W_(rrect(8.0, 1.4, -14, 6, 0.69, x, FB_YC)).intersect(arc_shell(kp_top - 0.4, kp_top + 1)))
-    if nm == "Menu": kp = kp.cut(W_(cylZ(x, FB_YC, 1.5, -14, 6)).intersect(arc_shell(kp_top - 0.5, kp_top + 1)))
-add("front_keypad", kp, (0.16, 0.17, 0.19), "Controls", "Front keypad",
-    "TPU 95A: Back, Function and Menu in one sealed part. Fills the front recess (glue its edge to the floor with silicone or a flexible glue); each button is a pad on a thin web with a plunger onto its PTS815. Engraved ring round each, a bar on Function, a dimple on Menu. Prints face-down, flat (the STL is unrolled).", True, (0, 0, 46))
+    zf = fz(x) - REC_DEPTH; z1 = zf + 1.5; zi = fz(x, -REC_DEPTH - T)
+    b_ = rrect(FB_PW, FB_D, zi, z1, FB_D / 2 - 0.01, x, FB_YC) if kind == "pill" else W_(cylZ(x, FB_YC, FB_D / 2, zi, z1))
+    try: b_ = b_.faces(">Z").edges().fillet(0.8)
+    except Exception as e: print("button fillet skipped", nm, e)
+    b_ = b_.cut(btn_symbol(nm, x, FB_YC, z1))
+    fl = W_(rrect(FB_PW + 1.6, FB_D + 1.6, zi - 0.9, zi + 0.2, FB_D / 2 + 0.79, x, FB_YC) if kind == "pill" else cylZ(x, FB_YC, FB_D / 2 + 0.8, zi - 0.9, zi + 0.2))
+    b_ = b_.union(fl.intersect(axis_cyl(R_F - REC_DEPTH - T - 0.05)))      # flange follows the curved wall
+    b_ = b_.union(cylZ(x, FB_Y, 1.0, MZ1 + SW_H, zi - 0.85))
+    add(f"front_{nm.lower()}", b_, CAP, "Controls", f"{nm} button",
+        f"PETG, {'16 x 11 mm pill' if kind == 'pill' else '11 mm round'}, engraved {'arrow' if nm == 'Back' else ('FN' if nm == 'Function' else 'three bars')}; floats in its hole with a flange behind the recess wall and a plunger onto its PTS815. Print top face down.", True, (0, 0, 46))
 pw = W_(ob_y(PWR_W, PWR_D, PWR_D / 2 - 0.01, PWR_X, PWR_Z, -H / 2 - SKIN + 0.2, -37.0)).union(ob_y(PWR_W + 2.0, PWR_D + 2.0, (PWR_D + 2.0) / 2 - 0.01, PWR_X, PWR_Z, -36.98, -36.45))
 pw = pw.union(cylY(PWR_X, PWR_Z, 1.0, -36.46, -36.09))     # nub: reaches the Alps SKRT plunger, which ends 0.04 mm past the board edge
 add("power_plunger", pw, CAP, "Controls", "Power button", "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))
