@@ -11,7 +11,7 @@ C = {
  "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 28.5, -10, 1)), ("front_buttons", P["front_buttons"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
- "5_dock_pocket": [("front_shell", piece("front_shell", 12, 39, -40, -33, -25, -7)), ("back_shell", piece("back_shell", 12, 39, -40, -33, -25, -7))],
+ "5_dock_pocket": [("back_shell", piece("back_shell", 3, 31, -40, -34, -32, -13)), ("front_shell", piece("front_shell", 3, 31, -40, -34, -32, -13))],
  "6_tpu_corner": [("front_shell", piece("front_shell", 28, 56, -40, -29, -40, 2)), ("back_shell", piece("back_shell", 28, 56, -40, -29, -40, 2)),
                   ("tpu_bottom", piece("tpu_bottom", 28, 56, -43, -29, -40, 3))],
  "7_usb_port": [("front_shell", piece("front_shell", -1, 19, -40, -33, -14, 1)), ("tpu_bottom", piece("tpu_bottom", -1, 19, -42, -33, -14, 2))],

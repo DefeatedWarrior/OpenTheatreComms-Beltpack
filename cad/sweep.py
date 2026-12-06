@@ -8,7 +8,7 @@ def load(n): return cq.Shape.importBrep(os.path.join(OUT, "brep", n + ".brep"))
 info = json.load(open(os.path.join(OUT, "parts_final.json")))
 obst = [load(n) for n in ("front_shell", "front_buttons", "xlr4", "xlr_pcb", "antenna", "antenna_b")]
 import sys
-movers = ["main_pcb", "standoff_H1"] + [p["name"] for p in info["main_parts"]]
+movers = ["main_pcb"] + [p["name"] for p in info["main_parts"]]
 if len(sys.argv) > 1: LIFT = float(sys.argv[1])
 def sweep_z(s, dy):
     s = s.translate(cq.Vector(0, dy, 0)); bb = s.BoundingBox(); out = None

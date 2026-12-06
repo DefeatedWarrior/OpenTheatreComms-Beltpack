@@ -1,7 +1,7 @@
 {
  "envelope": [
   109.56,
-  94.83,
+  94.91,
   39.77
  ],
  "slope": {
@@ -34,10 +34,10 @@
     -39.1820652025956,
     -19.769112142173245,
     53.16593897912931,
-    49.40802171112609,
+    49.42137707794259,
     0.6820652025956231
    ],
-   "volume": 24576.2
+   "volume": 25130.3
   },
   {
    "name": "joint_seal",
@@ -75,13 +75,13 @@
    "price": null,
    "bbox": [
     -53.061286441209745,
-    -39.18035862950652,
-    -32.1516748277903,
+    -39.173763384206076,
+    -32.18763890743879,
     53.06128644120976,
     49.38799303967643,
-    -13.564742275570088
+    -10.04892345747212
    ],
-   "volume": 17450.9
+   "volume": 18752.4
   },
   {
    "name": "top_plate",
@@ -98,12 +98,12 @@
    "bbox": [
     -51.81861903653701,
     46.19783326830305,
-    -31.03341236783318,
+    -31.033412367833183,
     51.81861903653701,
-    51.573820451100474,
-    -0.6261795488995087
+    51.57375555712205,
+    -0.6262444428779358
    ],
-   "volume": 3121.4
+   "volume": 3136.5
   },
   {
    "name": "tpu_top",
@@ -122,10 +122,10 @@
     44.34206074299547,
     -33.81081274521226,
     54.77406369581551,
-    54.020916044422954,
+    54.09682603007684,
     2.3209160444228862
    ],
-   "volume": 5080.6
+   "volume": 4970.0
   },
   {
    "name": "tpu_bottom",
@@ -147,7 +147,7 @@
     21.199111172954627,
     2.2913242777476417
    ],
-   "volume": 14150.2
+   "volume": 14145.2
   },
   {
    "name": "knob_left",
@@ -338,14 +338,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -24.302895273260738,
+    -24.30289528122696,
     10.097115329935018,
-    -5.652916209808216,
-    24.3026105512945,
-    22.702204966976154,
-    -0.49810564114675626
+    -5.652916218542257,
+    24.302610545679663,
+    22.702204972519286,
+    -0.4967863506998721
    ],
-   "volume": 1727.2
+   "volume": 1718.8
   },
   {
    "name": "keycaps_3_4",
@@ -395,7 +395,7 @@
    "name": "power_plunger",
    "label": "Power button",
    "group": "Controls",
-   "desc": "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.",
+   "desc": "9 x 6.5 mm stadium; fit pass: flush with the TPU bumper's face (1.9 mm further out than before) and 0.15 mm more clearance all round so it can't jam. Long-press to turn on/off.",
    "explode": [
     0,
     -42,
@@ -405,13 +405,13 @@
    "price": null,
    "bbox": [
     -8.501277108728095,
-    -38.9009759274243,
+    -40.7009759274243,
     -10.7012771087281,
     2.501277108728096,
     -36.08968908200082,
     -2.198722891271908
    ],
-   "volume": 136.5
+   "volume": 225.6
   },
   {
    "name": "status_pipe_L",
@@ -1382,28 +1382,6 @@
    "volume": 7.9
   },
   {
-   "name": "standoff_H1",
-   "label": "M2 standoff 18 mm",
-   "group": "Hardware",
-   "desc": "M2 male-female hex standoff: holds the main PCB and takes back-shell screw S3.",
-   "explode": [
-    0,
-    0,
-    -12
-   ],
-   "printed": false,
-   "price": null,
-   "bbox": [
-    -32.0207260421637,
-    -10.750000100000005,
-    -28.77110629678434,
-    -27.979273957836305,
-    -7.249999899999994,
-    -9.799300604788396
-   ],
-   "volume": 141.7
-  },
-  {
    "name": "xlr4",
    "label": "XLR-4 male (Neutrik NC4MAH)",
    "group": "Connectors",
@@ -1465,9 +1443,9 @@
     -30.4811386740962,
     28.658915833937783,
     20.300000100000005,
-    -13.499999899999994
+    -13.799999899999973
    ],
-   "volume": 4232.0
+   "volume": 4226.5
   },
   {
    "name": "battery_lid",
@@ -1658,20 +1636,20 @@
    "printed": false,
    "price": null,
    "bbox": [
-    14.49999989999999,
+    5.999999899999995,
     -37.30076932473276,
-    -21.500000100000012,
-    36.60000010000001,
+    -27.500000100000005,
+    28.000000100000005,
     -36.499230675267235,
-    -10.39999989999999
+    -16.499999899999995
    ],
-   "volume": 190.2
+   "volume": 187.5
   },
   {
    "name": "dock_pads",
    "label": "Dock pads",
    "group": "Power",
-   "desc": "Left to right from x 19.5 to 31.5 mm: VBUS, D-, D+, GND, 12.85 mm behind the front face.",
+   "desc": "Left to right (seen from the front) from x 11 to 23 mm: VBUS, D-, D+, GND, 25.1 mm behind the front face, in the back half.",
    "explode": [
     0,
     -30,
@@ -1680,12 +1658,12 @@
    "printed": false,
    "price": null,
    "bbox": [
-    18.249125780985494,
-    -37.35087421901451,
-    -14.100874219014509,
-    32.75087421901451,
-    -37.299125780985484,
-    -11.59912578098549
+    9.749125780985494,
+    -37.3508742190145,
+    -26.350874219014507,
+    24.250874219014506,
+    -37.29912578098549,
+    -23.849125780985496
    ],
    "volume": 1.0
   },
@@ -1693,7 +1671,7 @@
    "name": "dock_socket",
    "label": "JST SM04B-SRSS-TB",
    "group": "Power",
-   "desc": "Dock board J5, side entry, mouth to the back; a short SH 4-pin cable loops over it to the main board's J12.",
+   "desc": "Dock board J5, side entry, mouth toward the main board (beside J12, not facing it); a 40-60 mm SH 4-pin cable makes a flat U-turn from J12 into it.",
    "explode": [
     0,
     -30,
@@ -1702,14 +1680,36 @@
    "printed": false,
    "price": null,
    "bbox": [
-    21.7999999,
+    13.2999999,
     -36.5000001,
-    -21.5000001,
-    29.2000001,
+    -20.7500001,
+    20.7000001,
     -33.59999989999999,
-    -17.2499999
+    -16.4999999
    ],
    "volume": 91.2
+  },
+  {
+   "name": "h1_post",
+   "label": "H1 post",
+   "group": "Hardware",
+   "desc": "PETG tube 6.6 mm OD, printed standing on end: pushes onto the stub on the back wall and presses the main PCB down round H1's screw head when the case closes (replaces the M2 x 18 standoff and screw S3).",
+   "explode": [
+    0,
+    0,
+    -12
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -33.30102579939731,
+    -12.300000100000007,
+    -28.421432700970044,
+    -26.698974200602688,
+    -5.699999899999995,
+    -9.898974200602686
+   ],
+   "volume": 339.1
   },
   {
    "name": "belt_plate",
@@ -2212,10 +2212,6 @@
   "S2": [
    44.2,
    -33.0
-  ],
-  "S3": [
-   -30.0,
-   -9.0
   ],
   "S4": [
    -46.0,

@@ -8,7 +8,7 @@ def col(n):
     if n.startswith("keycap"): return "#f1ead2"
     if n in ("main_pcb", "top_pcb", "xlr_pcb", "dock_pcb", "pack_lid_pcb"): return "#2f8f5f"
     if n in ("cell",): return "#3a62b0"
-    if n in ("xlr4", "standoff_H1"): return "#a7acb4"
+    if n in ("xlr4",): return "#a7acb4"
     if n in ("front_shell", "back_shell", "top_plate"): return "#d5d8de"
     if n in ("battery_pack", "belt_plate"): return "#5b6068"
     if n.startswith("antenna"): return "#c9a227"
@@ -28,7 +28,7 @@ ALL = [n[:-4] for n in os.listdir(A) if n.endswith(".stl")]
 shot("exploded.png", ALL, [(330, 230, 380), (0, 10, -15), (0, 1, 0)], zoom=1.15, explode=1.0, size=(1500, 1300))
 front = ["front_shell", "front_buttons", "xlr4", "xlr_pcb", "antenna", "antenna_b", "power_plunger", "dock_pcb"]
 shot("front_inside.png", front, [(-40, 40, -220), (0, -5, -10), (0, 1, 0)], zoom=1.35)
-shot("main_board_in.png", front + ["main_pcb", "standoff_H1", "esp32s3", "lr2021", "usb_c", "trrs", "codec", "charger"], [(-40, 40, -220), (0, -5, -10), (0, 1, 0)], zoom=1.35)
+shot("main_board_in.png", front + ["main_pcb", "esp32s3", "lr2021", "usb_c", "trrs", "codec", "charger"], [(-40, 40, -220), (0, -5, -10), (0, 1, 0)], zoom=1.35)
 top = ["top_plate", "top_pcb", "dial_hood_left", "dial_hood_right", "hub_left", "hub_right", "knob_left", "knob_right", "enc_left", "enc_right", "oled_glass",
        "keycaps_1_2", "keycaps_3_4", "keycap_1_numeral", "keycap_2_numeral", "keycap_3_numeral", "keycap_4_numeral", "status_pipe_L", "status_pipe_R"]
 shot("top_module.png", top, [(110, 163, -210), (0, 41, -16), (0, 1, 0)], zoom=1.35)

@@ -7,7 +7,24 @@ your printer before you print the full parts.
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
 
-## Tall pass (latest): what changed from the first rev C print
+## Fit pass (latest): what changed from the sealed-pack zip
+
+- **Top-plate screws fully enclosed:** the four screws into the front and back walls moved 0.8 mm inward, so their inserts
+  sit wholly in PETG, and they're M2 x 4 pan heads in counterbores now (no countersink wedging the walls apart); the TPU cap has a pocket over each head. The two end
+  screws into the dial hoods are pan heads in counterbores too, sunk 0.8 mm from the bottom of the plate.
+- **Two clamp screws up high** tie the halves together beside the dial cups (x +/-15.5, 8 mm under the top PCB): an M2
+  insert in a short front boss just behind the main PCB, and a back-shell tube with the head sunk deep in it, so it takes
+  an M2 x 6 (you need a slim screwdriver about 20 mm long to reach it).
+- **No standoff:** S3 and the M2 x 18 standoff are gone. H1 takes an M2 x 6 self-tapper like H2 to H5, and a printed post
+  (h1_post, a tube printed on end) sits on a stub on the back wall and presses the main PCB down round the screw head.
+- **Power button** is flush with the TPU bumper's face (1.9 mm further out) with 0.15 mm more clearance all round.
+- **H3 shelf:** 1.2 mm clear of the face-button strip now (the flange notch is bigger), so nothing should need cutting.
+- **Dock contact board** turned the way its design has it (socket toward the main board, beside J12 rather than facing
+  it) and moved back and left so it sits wholly in the back half, pads and all. The SH cable makes a flat U-turn from J12.
+- **Light baffles:** a tube under the top plate round each status light pipe, down to the top PCB, so the status colours
+  don't bleed into the talk keys.
+
+## Tall pass: what changed from the first rev C print
 
 - **13 mm taller.** Everything above the main PCB moved up 13 mm (top PCB, keys, OLED, dial hoods, top cap); the main PCB,
   the bottom and the battery stay put. The top board now clears the main board's J4 plug with room for the cable (it hit
@@ -124,7 +141,7 @@ short bridges and slopes, listed below.
 
 - **Translucent PETG** (natural or clear): keycaps_1_2 and keycaps_3_4
 - **Opaque PETG** (black reads best, lit or unlit): the keycap numerals, by a filament change at 4.4 mm
-- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, dial
+- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, H1 post, dial
   hubs, power plunger, front_buttons (the Back/Function/Menu strip)
 - **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), knob_left, knob_right (dial tyres)
 
@@ -139,6 +156,7 @@ short bridges and slopes, listed below.
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Front face down (open back up) | The pad-board recess and wire holes are on the bed side; the hooks are 2 mm ledges |
 | battery_lid | Flange (outer) face down | Nothing overhangs |
+| h1_post | Standing on end | A plain tube: nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycaps_1_2, keycaps_3_4 | Flange down (the link is the first 0.5 mm on the bed); the numerals are part of the file | Nothing overhangs. Translucent PETG at 100% infill (infill shows through otherwise). Add a filament change at 4.4 mm (the top of the caps; layer 23 at 0.2 mm) to opaque PETG, or paint everything above 4.4 mm in the AMS colour tool, so the numerals print dark |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
@@ -152,18 +170,18 @@ on import with no change to the shape.
 
 ## Hardware
 
-- 2 x M2 heat-set inserts in the front half for the back-half screws (S2 and S4 at the bottom corners)
-- 4 x M2 x 6 pan-head self-tapping screws holding the main PCB down (H2 to H5, straight into the plastic posts; the board's holes are 2.2 mm, M2 only). H1 takes the standoff, whose male end cuts its own thread
+- 2 x M2 heat-set inserts in the front half for the back-half screws (S2 and S4 at the bottom corners), plus 2 for the clamp screws
+- 5 x M2 x 6 pan-head self-tapping screws holding the main PCB down (H1 to H5, straight into the plastic posts; the board's holes are 2.2 mm, M2 only). H1 takes the same screw
 - 4 x M2 x 3 heat-set inserts (3.2 mm hole, 3.5 mm or smaller outside) for the top plate, pressed into the wall bosses from above:
   2 in the front half, 2 in the back half
 - 1 x M3 x 4 heat-set insert (4.2 mm hole) for the belt plate lock, pressed into the back shell from outside
-- 2 x M2 x 12 screws for those two (S2 and S4, both at the bottom corners, under the TPU bumpers), and 1 x M2 x 6 into the standoff (S3)
-- 1 x M2 x 18 male-female hex standoff on the main PCB's H1
-- 4 x M2 x 5 countersunk machine screws for the top plate into those inserts, under the TPU cap band
+- 2 x M2 x 12 screws for those two (S2 and S4, both at the bottom corners, under the TPU bumpers)
+- 2 x M2 heat-set inserts and 2 x M2 x 6 pan-head screws for the high clamp screws (inserts in the front bosses, screws from the back)
+- 4 x M2 x 4 pan-head machine screws (head 1.3 mm or less) for the top plate into those inserts, under the TPU cap band
 - 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
   screw works too, with a screwdriver). No longer than 6 mm
 - About 120 mm of 1 mm silicone cord for the joint seal (two lengths, one up each end)
-- 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
+- 4 x M2 x 6 pan-head self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
 - 4 x M2 x 5 self-tapping pan-head screws holding the top PCB onto the top plate's four posts
 - 2 x 4.7 mm lengths of 2.4 mm clear acrylic rod (status light pipes); 1.5 mm double-sided foam tape under the OLED glass
 - 1 x 2.9 mm self-tapping pan-head screw, about 6.5 mm long, for the XLR (Neutrik's PLASTITE type for plastic housings)
@@ -193,7 +211,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 20 printed parts
+- parts/: the 21 printed parts
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD
