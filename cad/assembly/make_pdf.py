@@ -1,0 +1,129 @@
+from reportlab.lib.pagesizes import A4
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, Table, TableStyle, PageBreak, KeepTogether
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.units import mm
+from PIL import Image as PI
+
+OUT = "/home/claude/work/asmdoc/OpenTheatreComms_beltpack_assembly.pdf"
+ss = getSampleStyleSheet()
+H1 = ParagraphStyle("h1", parent=ss["Heading1"], fontName="Helvetica-Bold", fontSize=20, spaceAfter=4, textColor=colors.HexColor("#1d2330"))
+H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontName="Helvetica-Bold", fontSize=13.5, spaceBefore=10, spaceAfter=4, textColor=colors.HexColor("#b03a2e"))
+B = ParagraphStyle("b", parent=ss["BodyText"], fontName="Helvetica", fontSize=9.6, leading=13.2, spaceAfter=3)
+SM = ParagraphStyle("sm", parent=B, fontSize=8.4, leading=11, textColor=colors.HexColor("#555b66"))
+BUL = ParagraphStyle("bul", parent=B, leftIndent=12, bulletIndent=2)
+NOTE = ParagraphStyle("note", parent=B, backColor=colors.HexColor("#fdf3e7"), borderColor=colors.HexColor("#e6b37a"), borderWidth=0.6, borderPadding=5, spaceBefore=4, spaceAfter=6)
+
+def img(fn, w):
+    iw, ih = PI.open(fn).size; return Image(fn, width=w, height=w * ih / iw)
+def bullets(items): return [Paragraph(t, BUL, bulletText="•") for t in items]
+def step(n, title, items, image=None, iw=78 * mm, note=None):
+    body = [Paragraph(f"{n}. {title}", H2)] + bullets(items)
+    if note: body.append(Paragraph(note, NOTE))
+    if image:
+        t = Table([[body, img(image, iw)]], colWidths=[180 * mm - iw - 4 * mm, iw + 4 * mm])
+        t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
+        return [t]
+    return body
+
+story = []
+story += [Paragraph("OpenTheatreComms beltpack: case assembly", H1),
+          Paragraph("Case rev C. Assumes the main PCB, top PCB and XLR carrier are built and tested, and every part is printed as the print guide says "
+                    "(test coupons first). Do the steps in order: some parts can't go in once the next one is fitted.", B), Spacer(1, 3 * mm),
+          img("exploded.png", 120 * mm), Spacer(1, 2 * mm)]
+
+story.append(Paragraph("What you need", H2))
+hw = [["Qty", "Part", "Where"],
+      ["7", "M2 heat-set insert, 3 or 4 mm long (3.2 mm hole)", "Front shell: 5 main-PCB posts, 2 corner posts (S2, S4)"],
+      ["4", "M2 x 3 heat-set insert", "Top-plate posts: 2 in the front shell, 2 in the back"],
+      ["1", "M3 x 4 heat-set insert (4.2 mm hole)", "Back shell, belt-plate lock, from outside"],
+      ["4", "M2 x 5 pan-head machine screw", "Main PCB at H2 to H5"],
+      ["1", "M2 x 18 male-female hex standoff", "Main PCB at H1"],
+      ["1", "M2 x 6 screw", "S3: back shell into the standoff"],
+      ["2", "M2 x 12 screw", "S2, S4: back shell into the corner posts"],
+      ["4", "M2 x 5 self-tapping pan-head screw", "Top PCB onto the top plate's posts"],
+      ["4", "M2 x 8 countersunk self-tapping screw", "Top plate and top PCB into the dial hoods"],
+      ["4", "M2 x 5 countersunk machine screw", "Top plate into its inserts"],
+      ["1", "2.9 x 6.5 mm self-tapping pan-head screw (PLASTITE type)", "XLR ear, through the bottom"],
+      ["1", "M3 x 6 thumb screw (head up to 8 mm x 3.5 mm)", "Belt-plate lock. No longer than 6 mm"],
+      ["~160 mm", "1 mm silicone cord", "Joint seal"],
+      ["2 x 4.7 mm", "2.4 mm clear acrylic rod", "Status light pipes"],
+      ["", "1.5 mm double-sided foam tape; 1 mm foam pad", "Under the OLED glass; behind the cell"],
+      ["~5 x 60 mm", "Thin stranded wire, about 28 AWG", "XLR carrier to main J3"],
+      ["", "CA glue, hot-melt glue, Kapton tape, a small zip tie", ""]]
+TC = ParagraphStyle("tc", parent=B, fontSize=8.4, leading=10.4, spaceAfter=0)
+TH = ParagraphStyle("th", parent=TC, fontName="Helvetica-Bold", textColor=colors.white)
+hw = [[Paragraph(c, TH if r == 0 else TC) for c in row] for r, row in enumerate(hw)]
+t = Table(hw, colWidths=[18 * mm, 80 * mm, 82 * mm], repeatRows=1)
+t.setStyle(TableStyle([("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8.6), ("FONT", (0, 1), (-1, -1), "Helvetica", 8.4),
+                       ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1d2330")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                       ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f3f5")]), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                       ("TOPPADDING", (0, 0), (-1, -1), 2.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2)]))
+story += [t, Spacer(1, 2 * mm), Paragraph("Tools: soldering iron (with an insert tip if you have one), 1.5 mm hex or small Phillips drivers, flush cutters, tweezers.", SM)]
+story.append(PageBreak())
+
+story += [Paragraph("Front half", H1)]
+story += step(1, "Heat-set inserts", [
+    "Set the iron to about 220-230 °C for PETG. Press each insert in square, flush with the surface, then hold it flat for a few seconds.",
+    "<b>Front shell:</b> an M2 insert in each of the five main-PCB posts (from the inside), and one in each corner post S2 and S4 (at the joint face, bottom corners).",
+    "<b>Top-plate posts:</b> an M2 x 3 insert in each from above, 2 in the front shell and 2 in the back. <b>Stop flush with the top of the wall</b>: the top PCB sits just under them.",
+    "<b>Back shell:</b> the M3 x 4 insert into the belt-lock post from outside (top right of the back, above the battery opening)."])
+story += step(2, "Front buttons and power plunger", [
+    "From inside the front shell, push the button strip (Back, FN, Menu) into its holes. The flanges stop it falling out the front; the links just sit behind the wall.",
+    "Drop the power plunger into its slot in the bottom wall from inside.",
+    "Both must go in now: the main PCB covers them."], "front_inside.png", note="Check each button slides freely and the round ones don't turn.")
+story += step(3, "XLR", [
+    "Solder the NC4MAH to its carrier board, then five wires about 60 mm long to the carrier's pads 1 to 5. Twist them and tie them to the carrier's top edge.",
+    "From inside, set the connector's square front into its pocket on the floor (bottom left, seen from the front) with the nose through the 22 mm hole.",
+    "Screw the 2.9 mm self-tapping screw up from outside through whichever of the two front holes lines up with the connector's ear."])
+story += step(4, "Antennas", [
+    "Peel and stick antenna A up the inside of the right end wall and antenna B up the inside of the left end wall, starting 9 mm above the floor. Leads towards the middle."])
+story.append(PageBreak())
+story += step(5, "Main PCB", [
+    "Click the antenna leads onto J5 (A, right) and J6 (B, left), then cover each plug with a dab of hot-melt or a strip of Kapton.",
+    "Lift the board about 2.5 mm so the USB-C, jack and lamp clear the bottom wall, slide it in from the back, then drop it onto the five posts. The switches end up just behind the button strip.",
+    "Screw M2 x 5 screws into H2 to H5, and the standoff's male end through H1.",
+    "Solder the XLR wires to J3, pad for pad (1 mic common, 2 mic +, 3 ear -, 4 ear +, 5 shell)."], "main_board_in.png")
+story += step(6, "Dock contact board", [
+    "Lay it in its pocket in the bottom wall, pads out to the four windows, and tack it with CA. Plug its JST SH lead into the main PCB."])
+
+story += [Paragraph("Top module", H1)]
+story += step(7, "Keys, display and top PCB", [
+    "Drop the four keycaps into the top plate from underneath. Seen from behind (as worn), they read 1 2 3 4 from left to right.",
+    "Push a 4.7 mm length of 2.4 mm rod into each status-light hole.",
+    "Set the OLED glass into its four corner lugs, with the foam tape between the glass and the top PCB.",
+    "Screw the top PCB onto the plate's four posts with the M2 x 5 self-tapping screws, OLED tail plugged in."], "top_module.png")
+story += step(8, "Dials", [
+    "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 8 countersunk screws down through the top plate and the PCB's end notches.",
+    "Glue each hub into its TPU tyre (CA), then push the hub onto the encoder shaft, full length, under the hood. It's a tight push fit: a drop of CA if it ever slips."])
+story.append(PageBreak())
+story += [Paragraph("Closing the case", H1)]
+story += step(9, "Back half", [
+    "Press the silicone cord into the back half's groove: from one top end, across the bottom, up to the other. Cut it where the dock pocket and the XLR cross the joint.",
+    "Close the back half onto the front: the tongue goes into the groove. It should close fully by hand, with no gap.",
+    "Screw S2 and S4 (M2 x 12) from the back into the corner posts, and S3 (M2 x 6) into the standoff."])
+story += step(10, "Top module on", [
+    "Sit a dial cup in each end of the case, on the end wall's top edge.",
+    "Plug the top-to-main JST SH cable in, then lower the top module: the dials go into the cups, the plate's tongue into the walls.",
+    "Screw the top plate down with the four M2 x 5 countersunk screws into the inserts."])
+story += step(11, "TPU caps", [
+    "Stretch the top cap over the top 7 mm; it hides the screws.",
+    "Bottom cap: stretch the band over the bottom first, then roll each end bumper up the end until its lip clicks over the bottom of the dial opening.",
+    "Flex the USB flap open and shut a few times; it's printed shut."], "closed_front.png")
+story += step(12, "Battery, belt plate and lanyard", [
+    "Solder the cell to the pack lid PCB (BAT+, NTC on a 3-wire cell, BAT-), stick the foam pad on the cell's back (leave it out for a 13 mm cell) and fit it in the tray.",
+    "Hook the pack in at the top, then press the bottom until it snaps.",
+    "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, unclip the pack.",
+    "Lanyard: thread it in through the window at the bottom of the belt plate and out under the bar."], "battery.png")
+story += [Paragraph("Final checks", H2)] + bullets([
+    "Each front button and talk key clicks on its own; the dials turn freely and don't rub.",
+    "USB-C plugs fully home; the headset XLR latches; the power button needs a deliberate press.",
+    "Nothing rattles when you shake it."])
+story += [Spacer(1, 3 * mm), Paragraph("Full parts, print settings and orientations: PRINT_GUIDE.md in the case zip.", SM)]
+
+def foot(c, d):
+    c.saveState(); c.setFont("Helvetica", 7.5); c.setFillColor(colors.HexColor("#7a808a"))
+    c.drawString(15 * mm, 9 * mm, "OpenTheatreComms beltpack, case rev C assembly"); c.drawRightString(195 * mm, 9 * mm, str(d.page)); c.restoreState()
+doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm, bottomMargin=16 * mm, title="Beltpack case assembly")
+doc.build(story, onFirstPage=foot, onLaterPages=foot)
+print("ok")

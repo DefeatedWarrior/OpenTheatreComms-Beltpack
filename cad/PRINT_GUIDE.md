@@ -127,6 +127,8 @@ on import with no change to the shape.
   screw works too, with a screwdriver). No longer than 6 mm
 - About 160 mm of 1 mm silicone cord for the joint seal
 - 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
+- 4 x M2 x 5 self-tapping pan-head screws holding the top PCB onto the top plate's four posts
+- 2 x 4.7 mm lengths of 2.4 mm clear acrylic rod (status light pipes); 1.5 mm double-sided foam tape under the OLED glass
 - 1 x 2.9 mm self-tapping pan-head screw, about 6.5 mm long, for the XLR (Neutrik's PLASTITE type for plastic housings)
   through whichever of the two front holes lines up with your connector's ear
 
@@ -157,3 +159,4 @@ on import with no change to the shape.
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD
+- OpenTheatreComms_beltpack_assembly.pdf: step-by-step assembly
