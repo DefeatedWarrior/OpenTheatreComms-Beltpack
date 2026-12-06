@@ -7,7 +7,14 @@ your printer before you print the full parts.
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
 
-## Fit pass (latest): what changed from the sealed-pack zip
+## Dial bearing (latest)
+
+- **Knocks on a dial go into the case, not the encoder.** The PETG hub's stem now runs 1.4 mm below the dial into a collar
+  in the dial cup's floor, 0.25 mm clear all round. A sideways hit moves the dial 0.25 mm and then the cup (captured in the
+  end wall's groove) takes the load, instead of the encoder shaft levering on the top PCB's solder joints. Reprint
+  hub_left/right and dial_cup_left/right only.
+
+## Fit pass: what changed from the sealed-pack zip
 
 - **Top-plate screws fully enclosed:** the four screws into the front and back walls moved 0.8 mm inward, so their inserts
   sit wholly in PETG, and they're M2 x 4 pan heads in counterbores now (no countersink wedging the walls apart); the TPU cap has a pocket over each head. The two end

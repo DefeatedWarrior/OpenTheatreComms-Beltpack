@@ -45,6 +45,7 @@ PWR_W, PWR_D = 9.0, 6.5                                # rev C: power button, a 
 END_CUT = 30.5          # rev C: beyond |x| = 30.5 the case is open round the dial from y 18.3 up; the band above it is part of the top plate
 WIN_Y0 = 20.1           # bottom of the dial opening = top of the end wall (cup pass: 1.8 mm higher, a lip over the cup's floor)
 CUP_Y0, CUP_T = 18.3, 1.0    # dial cup floor 18.3..19.3 (dial bottom 19.9), its edge in a groove round the end wall
+DIAL_STEM, STEM_R, STEM_CLR = 1.4, 4.5, 0.25   # bearing pass: hub stem below the dial, its radius, and its clearance in the cup's collar
 CUP_SLOT_R = 14.4            # the groove: r 14.4 round the dial axis, 18.15..19.45, 45 deg ceiling (the floor is r 14.2)
 HOOD_Y0 = DY1 + 0.4     # dial hood (screwed under the top PCB) from here up, 0.4 over the dial; the encoder body sits in its floor
 TOP_FIX = [(sx * 27.5, side) for sx in (-1, 1) for side in ("f", "b")]   # rev C: top plate screws (replace the end screws), under the TPU cap band
@@ -469,8 +470,10 @@ for sx, side in ((-1, "left"), (1, "right")):
     # tall pass: the EC11N's shaft is 6 mm with a D-flat (4.5 mm across) on its last 7 mm, below a 7 mm M7 bushing 10 mm long.
     # With the case 13 mm taller the shaft tip is at y 20.1, 0.2 mm inside the dial's bottom face, so the hub sits on the D-flat:
     # a D-bore 6.9 mm long (the whole flat), open at the bottom so the shaft can go right through.
-    HUB_Y0, HUB_Y1 = DY0, SHAFT_Y0 + ENC_FLAT_L - 0.1
-    hub = W_(cylY(cx, DZ, 9.8, DY0 + 1.0, HUB_Y1)).union(cylY(cx, DZ, 4.5, HUB_Y0, DY0 + 1.05))
+    # bearing pass: the hub's stem goes on 1.4 mm below the dial, into a collar in the cup floor (0.25 mm clear), so a knock on
+    # the dial goes into the cup and the case instead of the encoder shaft and the top PCB's solder joints
+    HUB_Y0, HUB_Y1 = DY0 - DIAL_STEM, SHAFT_Y0 + ENC_FLAT_L - 0.1
+    hub = W_(cylY(cx, DZ, 9.8, DY0 + 1.0, HUB_Y1)).union(cylY(cx, DZ, STEM_R, HUB_Y0, DY0 + 1.05))
     bore = W_(cylY(cx, DZ, 3.1, HUB_Y0 - 1, HUB_Y1 + 1)).cut(box(cx + (ENC_FLAT - 3.0) + 0.08, cx + 4, HUB_Y0 - 2, HUB_Y1 + 2, DZ - 4, DZ + 4))
     hub = hub.cut(bore)
     hub = hub.cut(Solid.makeCone(3.1, 3.6, 0.5, V(cx, HUB_Y1 - 0.5 + 0.001, DZ), V(0, 1, 0)))      # lead-in at the top, where the shaft enters
@@ -478,7 +481,7 @@ for sx, side in ((-1, "left"), (1, "right")):
         a = math.radians(30 + 60 * k)
         hub = hub.cut(cylY(cx + 6.8 * math.cos(a), DZ + 6.8 * math.sin(a), 1.4, DY0 + 2.2, HUB_Y1 + 1))
     add(f"hub_{side}", hub, HUB, "Controls", f"{side.capitalize()} dial hub",
-        "PETG insert bonded into the tyre. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.", True, (sx * 34, -14, 0))
+        "PETG insert bonded into the tyre. Its stem runs 1.4 mm below the dial in a collar in the dial cup (0.25 mm clear), so knocks go into the case, not the encoder. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.", True, (sx * 34, -14, 0))
 
 # ================================================================= dial hoods (rev C)
 # Replaces rev C's thin band over each dial: an L-section part (floor over the dial + rim round the end) screwed to the top PCB
@@ -519,10 +522,11 @@ for sx, side in ((-1, "left"), (1, "right")):
     outer = Solid.makeCone(r0 + 1.6, r1 + 1.6, CT - CUP_Y0, V(cx, CUP_Y0, DZ), V(0, 1, 0))
     inner = Solid.makeCone(r0 - (DY0 - CUP_Y0 - CUP_T) * math.tan(math.radians(DIAL_TAPER)), r1, CT - CUP_Y0 - CUP_T, V(cx, CUP_Y0 + CUP_T, DZ), V(0, 1, 0))
     c = W_(outer).cut(inner).union(cylY(cx, DZ, 14.2, CUP_Y0, CUP_Y0 + CUP_T))
-    # tall pass: no hub stem below the dial any more, so the cup floor is closed
+    # bearing pass: a collar round the hub's stem (0.25 mm clear), up to 0.15 mm under the dial, through the floor
     c = c.intersect(CAVC.union(W_(cylY(cx, DZ, 14.2, CUP_Y0 - 0.01, CUP_Y0 + CUP_T)).intersect(box(sx * END_CUT, sx * W, CUP_Y0 - 1, CUP_Y0 + 2, -120, 20))))
     c = c.cut(box(sx * END_CUT, sx * (W + 5), CUP_Y0 + CUP_T, H, -120, 20))                # open to the outside at the window
     c = c.cut(W_(shell).cut(CUP_SLOT))                                                     # trimmed to the shell, except its edge in the end wall's groove
+    c = c.union(W_(cylY(cx, DZ, STEM_R + STEM_CLR + 1.6, CUP_Y0 + 0.5, DY0 - 0.15))).cut(cylY(cx, DZ, STEM_R + STEM_CLR, CUP_Y0 - 1, DY0 + 1))
     add(f"dial_cup_{side}", c, CASE, "Enclosure", f"{side.capitalize()} dial cup",
         "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Its floor edge sits in a groove round the inside of the end wall, captured when the case halves close, with the dial hood just above. Print floor-down.", True, (sx * 20, 8, 0))
 

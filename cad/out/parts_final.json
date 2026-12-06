@@ -175,7 +175,7 @@
    "name": "hub_left",
    "label": "Left dial hub",
    "group": "Controls",
-   "desc": "PETG insert bonded into the tyre. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.",
+   "desc": "PETG insert bonded into the tyre. Its stem runs 1.4 mm below the dial in a collar in the dial cup (0.25 mm clear), so knocks go into the case, not the encoder. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.",
    "explode": [
     -34,
     -14,
@@ -185,13 +185,13 @@
    "price": null,
    "bbox": [
     -47.30000010000001,
-    19.898601219003663,
+    18.498601219003664,
     -26.500795941051194,
     -27.69999989999999,
     27.005137254455246,
     -6.894703708267171
    ],
-   "volume": 1544.1
+   "volume": 1598.9
   },
   {
    "name": "knob_right",
@@ -219,7 +219,7 @@
    "name": "hub_right",
    "label": "Right dial hub",
    "group": "Controls",
-   "desc": "PETG insert bonded into the tyre. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.",
+   "desc": "PETG insert bonded into the tyre. Its stem runs 1.4 mm below the dial in a collar in the dial cup (0.25 mm clear), so knocks go into the case, not the encoder. Pushes up onto the encoder shaft's D-flat: 6.2 mm D-bore, 4.68 mm across the flat, 6.9 mm long (the whole flat). Print on its big flat end (bore vertical) so the D is accurate.",
    "explode": [
     34,
     -14,
@@ -229,13 +229,13 @@
    "price": null,
    "bbox": [
     27.699999899999995,
-    19.898601219003663,
+    18.498601219003664,
     -26.500795941051187,
     47.300000100000005,
     27.005137254455246,
     -6.894703708267181
    ],
-   "volume": 1544.1
+   "volume": 1598.9
   },
   {
    "name": "dial_hood_left",
@@ -301,7 +301,7 @@
     40.17985386317983,
     -2.4934214461207747
    ],
-   "volume": 1675.5
+   "volume": 1629.7
   },
   {
    "name": "dial_cup_right",
@@ -323,7 +323,7 @@
     40.22934477997579,
     -2.493421446120774
    ],
-   "volume": 1675.5
+   "volume": 1629.7
   },
   {
    "name": "front_buttons",

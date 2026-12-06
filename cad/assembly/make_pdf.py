@@ -94,7 +94,7 @@ story += step(7, "Keys, display and top PCB", [
     "Screw the top PCB onto the plate's four posts with the M2 x 5 self-tapping screws, OLED tail plugged in."], "top_module.png")
 story += step(8, "Dials", [
     "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 6 pan-head screws down through the top plate and the PCB's end notches. The plate has a pad round each notch, so the board ends up clamped flat between the pad and the hood's floor: tighten until snug and it won't bow.",
-    "Glue each hub into its TPU tyre (CA). Line the hub's D-bore up with the flat on the encoder shaft and push the dial up until the shaft end is flush with the dial's bottom; its top stops just under the encoder."])
+    "Glue each hub into its TPU tyre (CA). Line the hub's D-bore up with the flat on the encoder shaft and push the dial up until the shaft end is just inside the hub's stem; its top stops just under the encoder. When the top module goes in, each hub's stem drops into the collar in its cup's floor."])
 story.append(PageBreak())
 story += [Paragraph("Closing the case", H1)]
 story += step(9, "Dial cups and back half", [
