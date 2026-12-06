@@ -35,14 +35,13 @@ story += [Paragraph("OpenTheatreComms beltpack: case assembly", H1),
 story.append(Paragraph("What you need", H2))
 hw = [["Qty", "Part", "Where"],
       ["4", "M2 heat-set insert, 3 or 4 mm long (3.2 mm hole)", "Front shell: corner posts S2, S4 and the two clamp bosses up high (the main-PCB posts are self-tapping)"],
-      ["4", "M2 x 3 heat-set insert", "Top-plate posts: 2 in the front shell, 2 in the back"],
       ["1", "M3 x 4 heat-set insert (4.2 mm hole)", "Back shell, belt-plate lock, from outside"],
       ["5", "M2 x 6 pan-head self-tapping screw", "Main PCB at H1 to H5, straight into the plastic posts"],
             ["2", "M2 x 6 pan-head machine screw", "Clamp screws, back shell into the front inserts (high up)"],
       ["2", "M2 x 12 screw", "S2, S4: back shell into the corner posts"],
       ["4", "M2 x 5 self-tapping pan-head screw", "Top PCB onto the top plate's posts"],
-      ["4", "M2 x 6 pan-head self-tapping screw", "Top plate and top PCB into the dial hoods"],
-      ["4", "M2 x 4 pan-head machine screw (head 1.3 mm or less)", "Top plate into its inserts"],
+      ["4", "M2 x 6 pan-head self-tapping screw", "Top plate and top PCB into the dial hoods (heads sunk deep in the plate)"],
+      ["4", "M2 x 5 pan-head self-tapping screw", "Sideways through the front and back walls into the top plate's lugs"],
       ["1", "2.9 x 6.5 mm self-tapping pan-head screw (PLASTITE type)", "XLR ear, through the bottom"],
       ["1", "M3 x 6 thumb screw (head up to 8 mm x 3.5 mm)", "Belt-plate lock. No longer than 6 mm"],
       ["~120 mm", "1 mm silicone cord", "Joint seal, up the two round ends only"],
@@ -65,7 +64,6 @@ story += [Paragraph("Front half", H1)]
 story += step(1, "Heat-set inserts", [
     "Set the iron to about 220-230 °C for PETG. Press each insert in square, flush with the surface, then hold it flat for a few seconds.",
     "<b>Front shell:</b> an M2 insert in each corner post S2 and S4 (at the joint face, bottom corners), and one in each of the two clamp bosses up high (from the back, just behind where the main PCB sits). The five main-PCB posts take self-tapping screws straight into the plastic: no inserts.",
-    "<b>Top-plate posts:</b> an M2 x 3 insert in each from above, 2 in the front shell and 2 in the back. <b>Stop flush with the top of the wall</b>: the top PCB sits just under them.",
     "<b>Back shell:</b> the M3 x 4 insert into the belt-lock post from outside (top right of the back, above the battery opening)."])
 story += step(2, "Front buttons and power plunger", [
     "From inside the front shell, push the button strip (Back, FN, Menu) into its holes. The flanges stop it falling out the front; the links just sit behind the wall.",
@@ -93,7 +91,7 @@ story += step(7, "Keys, display and top PCB", [
     "Set the OLED glass into its four corner lugs, with the foam tape between the glass and the top PCB.",
     "Screw the top PCB onto the plate's four posts with the M2 x 5 self-tapping screws, OLED tail plugged in."], "top_module.png")
 story += step(8, "Dials", [
-    "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 6 pan-head screws down through the top plate and the PCB's end notches. The plate has a pad round each notch, so the board ends up clamped flat between the pad and the hood's floor: tighten until snug and it won't bow.",
+    "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 6 pan-head screws down the deep counterbores in the top plate (their heads sit in pillars just above the PCB) and through the PCB's end notches. The plate has a pad round each notch, so the board ends up clamped flat between the pad and the hood's floor: tighten until snug and it won't bow.",
     "Glue each hub into its TPU tyre (CA). Line the hub's D-bore up with the flat on the encoder shaft and push the dial up until the shaft end is just inside the hub's stem; its top stops just under the encoder. When the top module goes in, each hub's stem drops into the collar in its cup's floor."])
 story.append(PageBreak())
 story += [Paragraph("Closing the case", H1)]
@@ -104,7 +102,7 @@ story += step(9, "Dial cups and back half", [
     "Push the H1 post onto its stub on the back half's wall first. Screw S2 and S4 (M2 x 12) from the back into the corner posts, and the two clamp screws (M2 x 6, slim screwdriver) down the tubes high up on the back."])
 story += step(10, "Top module on", [
     "Plug the top-to-main JST SH cable in, then lower the top module: the dials go down into the cups, the plate's tongue into the walls.",
-    "Screw the top plate down with the four M2 x 4 pan-head screws into the inserts (snug: they're short so they stop above the top PCB)."])
+    "Fix the top plate with four M2 x 5 pan-head self-tappers, sideways through the holes in the front and back walls just under the top edge, into the plate's lugs. They pull both walls onto the plate. The TPU cap's side band covers the heads."])
 story += step(11, "TPU caps", [
     "Stretch the top cap over the top 7 mm; it hides the screws.",
     "Bottom cap: stretch the band over the bottom first, then roll each end bumper up the end until its lip clicks over the bottom of the dial opening.",

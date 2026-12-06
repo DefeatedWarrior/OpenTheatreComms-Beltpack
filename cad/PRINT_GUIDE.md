@@ -7,7 +7,19 @@ your printer before you print the full parts.
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
 
-## Dial bearing (latest)
+## Enclosed screws (latest)
+
+- **No screws at the top edge any more.** The top plate's edge is chamfered and covered by the TPU cap, so a counterbore
+  there always broke out. Now:
+  - The **top plate is held by four M2 x 5 pan-head self-tappers going in sideways** through the front and back walls at
+    x +/-25.5, 3.6 mm below the top (under the TPU cap's side band), into lugs under the plate. Each hole is wholly in the
+    wall and the lug, and the screws pull the walls onto the plate. No inserts for the top plate any more.
+  - The **four end screws** (top plate into the dial hoods) moved 1.6 mm inward, still inside the top PCB's notches, and
+    their heads sit at the bottom of pillars under the plate, just above the PCB, wrapped in the pillar and the hood. A
+    slim screwdriver reaches them down the counterbore. Still M2 x 6 pan heads.
+- **Dial cups marked:** L and R debossed under each cup's floor.
+
+## Dial bearing
 
 - **Knocks on a dial go into the case, not the encoder.** The PETG hub's stem now runs 1.4 mm below the dial into a collar
   in the dial cup's floor, 0.25 mm clear all round. A sideways hit moves the dial 0.25 mm and then the cup (captured in the
@@ -17,7 +29,7 @@ short bridges and slopes, listed below.
 ## Fit pass: what changed from the sealed-pack zip
 
 - **Top-plate screws fully enclosed:** the four screws into the front and back walls moved 0.8 mm inward, so their inserts
-  sit wholly in PETG, and they're M2 x 4 pan heads in counterbores now (no countersink wedging the walls apart); the TPU cap has a pocket over each head. The two end
+  sit wholly in PETG, and they were M2 x 4 pan heads in counterbores (superseded: see Enclosed screws above). The two end
   screws into the dial hoods are pan heads in counterbores too, sunk 0.8 mm from the bottom of the plate.
 - **Two clamp screws up high** tie the halves together beside the dial cups (x +/-15.5, 8 mm under the top PCB): an M2
   insert in a short front boss just behind the main PCB, and a back-shell tube with the head sunk deep in it, so it takes
@@ -179,12 +191,10 @@ on import with no change to the shape.
 
 - 2 x M2 heat-set inserts in the front half for the back-half screws (S2 and S4 at the bottom corners), plus 2 for the clamp screws
 - 5 x M2 x 6 pan-head self-tapping screws holding the main PCB down (H1 to H5, straight into the plastic posts; the board's holes are 2.2 mm, M2 only). H1 takes the same screw
-- 4 x M2 x 3 heat-set inserts (3.2 mm hole, 3.5 mm or smaller outside) for the top plate, pressed into the wall bosses from above:
-  2 in the front half, 2 in the back half
 - 1 x M3 x 4 heat-set insert (4.2 mm hole) for the belt plate lock, pressed into the back shell from outside
 - 2 x M2 x 12 screws for those two (S2 and S4, both at the bottom corners, under the TPU bumpers)
 - 2 x M2 heat-set inserts and 2 x M2 x 6 pan-head screws for the high clamp screws (inserts in the front bosses, screws from the back)
-- 4 x M2 x 4 pan-head machine screws (head 1.3 mm or less) for the top plate into those inserts, under the TPU cap band
+- 4 x M2 x 5 pan-head self-tapping screws, sideways through the front and back walls into the top plate's lugs, under the TPU cap's side band
 - 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
   screw works too, with a screwdriver). No longer than 6 mm
 - About 120 mm of 1 mm silicone cord for the joint seal (two lengths, one up each end)

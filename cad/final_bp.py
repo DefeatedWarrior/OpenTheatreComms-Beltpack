@@ -48,7 +48,11 @@ CUP_Y0, CUP_T = 18.3, 1.0    # dial cup floor 18.3..19.3 (dial bottom 19.9), its
 DIAL_STEM, STEM_R, STEM_CLR = 1.4, 4.5, 0.25   # bearing pass: hub stem below the dial, its radius, and its clearance in the cup's collar
 CUP_SLOT_R = 14.4            # the groove: r 14.4 round the dial axis, 18.15..19.45, 45 deg ceiling (the floor is r 14.2)
 HOOD_Y0 = DY1 + 0.4     # dial hood (screwed under the top PCB) from here up, 0.4 over the dial; the encoder body sits in its floor
-TOP_FIX = [(sx * 27.5, side) for sx in (-1, 1) for side in ("f", "b")]   # rev C: top plate screws (replace the end screws), under the TPU cap band
+TOP_FIX = [(sx * 25.5, side) for sx in (-1, 1) for side in ("f", "b")]   # top plate fixings, front and back walls (between the key link and the PCB bosses)
+TF_Y = 47.9          # enclosed pass: the top plate is held by M2 x 6 pan heads going in sideways through the front and back walls
+                     # (under the TPU cap's side band) into lugs under the plate. Nothing near the chamfered, TPU-covered top edge,
+                     # and the screws pull each wall onto the plate, so the halves can't spread apart at the top.
+TF_LUG = (5.0, 3.3)  # lug width (x) and how far it reaches in from the wall (an M2 x 5 bites 3.2 mm)
 # rev C talk keys: rounded rectangles (u0, u1, v0, v1) round the original PTS815 positions
 KEYCAP = [(-43.0, -32.4, 7.5, 25.0), (-30.4, -18.4, 8.6, 23.4), (18.4, 30.4, 8.6, 23.4), (32.4, 43.0, 7.5, 25.0)]   # bounding boxes
 KEY_N = 3.2              # rev C: squircle keys (superellipse exponent), not rectangles
@@ -90,7 +94,10 @@ BLOCK = (20.5, 25.0)     # belt plate lock: M3 x 6 thumb screw through the plate
 def end_back_seat(x):    # z of a flat screw-head seat on the back of a round end (the surface slopes there)
     d = min(abs(x) + 2.1 - XE, 14.9)
     return DZ - math.sqrt(15.0 ** 2 - d ** 2) + 0.3 if abs(x) > XE else None
-END_SCREWS = [(sx * (DX + 13.6 * math.cos(math.radians(50))), DZ + sz * 13.6 * math.sin(math.radians(50))) for sx in (-1, 1) for sz in (1, -1)]
+END_NOTCH = [(sx * (DX + 13.6 * math.cos(math.radians(50))), DZ + sz * 13.6 * math.sin(math.radians(50))) for sx in (-1, 1) for sz in (1, -1)]   # the top PCB's end notches (r 2.9)
+END_R = 12.0      # enclosed pass: the end screws 1.6 mm in from the notch centres (still inside the notches), so the plate's counterbore
+                  # has 1.5 mm of PETG outside it instead of breaking out at the edge
+END_SCREWS = [(sx * (DX + END_R * math.cos(math.radians(50))), DZ + sz * END_R * math.sin(math.radians(50))) for sx in (-1, 1) for sz in (1, -1)]
 TOP_PCB_HOLES = [(sx * 20.0, z) for sx in (-1, 1) for z in (-6.0, -25.5)]
 H3_RIB_X = -10.0         # tall pass: H3's support rib, between the Back button's flange (to x -11.7) and the Function pill's (from -8.8)
 def _h3_shelf():
@@ -284,18 +291,21 @@ def topfix_z(x, side): return fz(x) - T if side == "f" else bz(x, T)      # the 
 def topfix_c(x, side): return topfix_z(x, side) + (-0.8 if side == "f" else 0.8)   # fit pass: screw centre 0.8 mm in from the wall face, so the hole is fully in PETG
 tongue = W_(plan_solid(T + 0.15)).intersect(box(-W, W, Y_TOP - 1.8, Y_TOP + 0.01, -120, 20)).cut(plan_solid(T + 1.15))
 tongue = tongue.cut(box(-W, -END_CUT + 0.5, Y_TOP - 3, Y_TOP + 1, -120, 20)).cut(box(END_CUT - 0.5, W, Y_TOP - 3, Y_TOP + 1, -120, 20))   # ends: the band is the plate's own
-for x, sd in TOP_FIX: tongue = tongue.cut(cylY(x, topfix_c(x, sd), TOPFIX_INS[1] + 0.4, Y_TOP - 3, Y_TOP + 1))
 tongue = tongue.cut(box(-GW / 2 - 1.0, GW / 2 + 1.0, Y_TOP - 3, Y_TOP + 1, -40, -20))      # clear the OLED glass and FPC at the back
 top_plate = top_plate.union(tongue)
 for x, z in TOP_PCB_HOLES:
     top_plate = top_plate.union(cylY(x, z, 2.2, TP1, Y_TOP + 0.3)).cut(cylY(x, z, 0.8, TP1 - 1, Y_TOP + 1.2))
-for x, z in END_SCREWS:      # tall pass: a pad round each end notch bears on the top PCB, so the end screws clamp the board between
+for (x, z), (xs, zs_) in zip(END_NOTCH, END_SCREWS):      # tall pass: a pad round each end notch bears on the top PCB, so the end screws clamp the board between
     # the plate and the hood's floor instead of bending its ends up toward the plate (it flexed as the screws were tightened)
     pad = W_(cylY(x, z, 4.4, TP1, Y_TOP + 0.3)).cut(cylY(x, z, 3.1, TP1 - 1, Y_TOP + 1)).intersect(plan_solid(3.0))   # inside the hood's rim
     pad = pad.cut(box(-44.4, 44.4, TP1 - 1, Y_TOP + 1, -26.2, -6.3))      # clear of the big keys' flanges
+    pad = pad.cut(cylY(xs, zs_, 3.0, TP1 - 1, Y_TOP + 1))                 # clear of the screw pillar
     top_plate = top_plate.union(pad)
-for x, z in END_SCREWS:      # fit pass: M2 pan heads sunk in counterbores (0.8 mm floor) through the plate into the dial hoods
-    top_plate = top_plate.cut(cylY(x, z, 1.15, Y_TOP - 1, HT + 2)).cut(cylY(x, z, 2.05, Y_TOP + 0.8, HT + 3))
+END_PIL = (2.8, TP1 + 0.1)   # enclosed pass: pillar radius and bottom: the end screws' heads sit down here, 0.8 mm above the
+for x, z in END_SCREWS:      # pillar's bottom, wrapped in the pillar and the hood round it, well below the chamfered TPU-covered edge
+    top_plate = top_plate.union(W_(cylY(x, z, END_PIL[0], END_PIL[1], Y_TOP + 0.3)).intersect(B0))
+    top_plate = top_plate.cut(cylY(x, z, 1.15, END_PIL[1] - 1, HT + 2)).cut(cylY(x, z, 2.05, END_PIL[1] + 0.8, HT + 3))
+    top_plate = top_plate.cut(W_(box(-44.2, 44.2, 48.5, Y_TOP, -26.2, -6.3)).intersect(cylY(x, z, END_PIL[0] + 0.5, 40, 60)))   # above the head: clear of the big keys' flange corners
 # fit pass: a light baffle under the plate round each status LED's pipe, down to the top PCB, so the status colours don't
 # bleed into the talk keys (or the key LEDs into the pipes)
 for x, z in STATUS:
@@ -306,9 +316,11 @@ for su in (-1, 1):
         cu, cv = su * (GW / 2 + 0.15), vv + sv * 0.15
         lug = W_(box(cu, cu + su * 0.8, cv - sv * 3.5, cv + sv * 0.8, N(GL_Y0 + 0.4), N(Y_TOP) + 0.01)).union(box(cu + su * 0.8, cu - su * 3.5, cv, cv + sv * 0.8, N(GL_Y0 + 0.4), N(Y_TOP) + 0.01))
         top_plate = top_plate.union(to_slope(lug))
-for x, sd in TOP_FIX:      # fit pass: M2 pan heads in counterbores (no countersink wedging the walls apart), 0.8 mm floor
-    z = topfix_c(x, sd)
-    top_plate = top_plate.cut(cylY(x, z, 1.15, Y_TOP - 1, HT + 2)).cut(cylY(x, z, 2.1, Y_TOP + 1.2, HT + 3))     # 1.2 floor: an M2 x 4 stops short of the top PCB
+for x, sd in TOP_FIX:      # enclosed pass: a lug under the plate against each wall takes a sideways M2 self-tapper through the wall
+    zi = topfix_z(x, sd); sg = -1 if sd == "f" else 1           # inner wall face; sg points into the case
+    za, zb_ = zi + sg * 0.3, zi + sg * (0.3 + TF_LUG[1])
+    lug = W_(box(x - TF_LUG[0] / 2, x + TF_LUG[0] / 2, TP1 + 0.25, Y_TOP + 0.3, min(za, zb_), max(za, zb_)))
+    top_plate = top_plate.union(lug).cut(cylZ(x, TF_Y, 0.8, min(za, zb_) - 1, max(za, zb_) + 1))     # pilot right through
 # --- shell halves: bosses
 def teardropZ(x, y, r, z0, z1):
     """Horizontal boss along Z with a 45 deg keel underneath, so it prints without support."""
@@ -337,15 +349,6 @@ for x, sd in TOP_LEDGES:
     zw = topfix_z(x, sd); sg = -1 if sd == "f" else 1; P_ = 1.9; yt = TP0 - 0.05
     sec = cq.Workplane("YZ").polyline([(yt, zw - sg * 0.5), (yt, zw + sg * P_), (yt - P_ - 0.5, zw - sg * 0.5)]).close().extrude(3.0, both=True).translate((x, 0, 0))
     (fs_add if sd == "f" else bs_add)(sec)
-for x, sd in TOP_FIX:      # top plate screw bosses (fit pass: 0.8 mm further in, so the insert is fully enclosed)
-    z = topfix_c(x, sd)
-    # print pass: the top PCB is 0.25 mm under these bosses, so nothing can rise to them from below. Instead they sit half in
-    # the wall (2.6 mm proud of it, was 3.5) with a 45 deg chamfer underneath, leaving a 2.1 mm ledge that prints cleanly.
-    yb_ = TP1 + 0.25
-    bo_ = W_(cylY(x, z, TOPFIX_INS[1], yb_ + 0.5, Y_TOP)).union(Solid.makeCone(TOPFIX_INS[1] - 0.5, TOPFIX_INS[1], 0.5, V(x, yb_, z), V(0, 1, 0)))
-    (fs_add if sd == "f" else bs_add)(bo_)      # M2 x 3 heat-set insert from above
-    if sd == "f": front_shell = front_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
-    else: back_shell = back_shell.cut(cylY(x, z, TOPFIX_INS[0], TP1, Y_TOP + 1))
 bx_, by_ = BLOCK; bzi = bz(bx_) + T      # belt plate lock: boss inside the back wall for an M3 x 4 insert, pressed in from outside
 bs_add(teardropZ(bx_, by_, 3.7, bzi - 0.5, bzi + 2.7))                 # short: the right dial cup is just past its end
 bs_add(keelZ(bx_, by_, 3.7, bzi - 0.3, bzi + 2.7))
@@ -393,8 +396,8 @@ for x, y in CLAMPS:
     zw = bz(x, T - 0.01)
     kl = W_(keelZ(x, y, 3.5, bz(x, T + 0.3), CLAMP_ZJ - 0.05)).intersect(box(-W, W, PACK[3] + 2.6, H, -120, 20))   # stops just above the battery opening and the pack hook
     part = W_(teardropZ(x, y, 3.5, zw, CLAMP_ZJ - 0.05)).union(kl)
-    back_shell = back_shell.union(W_(part).intersect(B0).cut(axis_cyl(R_B + 0.01)))    # past the split, on purpose
-    back_shell = back_shell.cut(cylZ(x, y, 1.15, -50, 0)).cut(cylZ(x, y, 2.1, -50, CLAMP_ZJ - 2.0))     # head sunk to 2 mm from the joint: M2 x 6
+    back_shell = back_shell.union(W_(part).intersect(B0).cut(axis_cyl(R_B + 0.01)), clean=False)    # past the split, on purpose
+    back_shell = back_shell.cut(cylZ(x, y, 1.15, -50, 0), clean=False).cut(cylZ(x, y, 2.1, -50, CLAMP_ZJ - 2.0), clean=False)     # head sunk to 2 mm from the joint: M2 x 6
 # fit pass: a printed post presses the main PCB down round H1's screw head (replaces the M2 x 18 standoff and S3)
 # (the XLR is right under it, so a gusset can't reach: the post is its own part, a tube printed upright, pushed onto a
 # 2.5 mm stub on the back wall)
@@ -409,6 +412,12 @@ for sx in (-1, 1):
     back_shell = back_shell.union(rail)
 back_shell = back_shell.cut(Solid.makeSphere(1.0, V(0, 29.0, bz(0) - 0.3)))      # latch dimple (centre off the surface: a sphere centred on it breaks the boolean)
 log("back shell done")
+# (done last: unions after these cuts failed)
+for x, sd in TOP_FIX:      # enclosed pass: clearance hole through the wall at TF_Y, pan head in a 1.3 mm counterbore on the outside
+    if sd == "f":
+        front_shell = front_shell.cut(cylZ(x, TF_Y, 1.15, fz(x) - T - 1, 5), clean=False).cut(cylZ(x, TF_Y, 2.05, fz(x) + SKIN - 1.3, 5), clean=False)   # clean=False: the unify step wrecked these
+    else:
+        back_shell = back_shell.cut(cylZ(x, TF_Y, 1.15, -60, bz(x, T) + 1), clean=False).cut(cylZ(x, TF_Y, 2.05, -60, bz(x, -SKIN) + 1.3), clean=False)
 def biggest(w):
     sol = W_(w).val().Solids()
     if len(sol) > 1: print("dropped slivers:", [round(x.Volume(), 2) for x in sorted(sol, key=lambda x: x.Volume())[:-1]])
@@ -449,9 +458,6 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
             xr = (sx * BUMP_X, sx * (W + 5))
             cap = cap.union(ring.intersect(box(*xr, -(H / 2 - CAP_H) - 0.01, WIN_Y0 + 1.0, -120, 20)))
             cap = cap.union(W_(B0).cut(plan_solid(1.2 - SKIN)).intersect(box(*xr, WIN_Y0, WIN_Y0 + 1.0, -120, 20)))
-    if sgn > 0:      # fit pass: pockets under the cap band for the pan heads of the plate's screws
-        for x, sd in TOP_FIX: cap = cap.cut(cylY(x, topfix_c(x, sd), 2.4, HT - 1, HT + 0.5))
-        for x, z in END_SCREWS: cap = cap.cut(cylY(x, z, 2.35, HT - 1, HT + 0.2))
     add(name, cap, TPU, "Enclosure", "TPU top cap" if sgn > 0 else "TPU bottom cap",
         "TPU 95A in the department colour; stretches over the top 7 mm and hides the top screws. Its rim stands 0.8 mm above the keycaps, so a face-down drop lands on TPU." if sgn > 0 else
         "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and the bottom openings, with a hinged flap that plugs the USB-C opening.", True, (0, 72 if sgn > 0 else -50, 0))
@@ -496,15 +502,15 @@ for sx, side in ((-1, "left"), (1, "right")):
     fl_in = W_(cylY(cx, DZ, 17.2, HOOD_Y0, TP0 - 0.05)).intersect(plan_solid(T + 0.2))
     hd = rim.union(fl_end).union(fl_in)
     for x, z in END_SCREWS:
-        if x * sx > 0: hd = hd.union(W_(cylY(x, z, 2.2, HOOD_Y0, Y_TOP)).intersect(plan_solid(0)))
+        if x * sx > 0: hd = hd.union(W_(cylY(x, z, 2.2, HOOD_Y0, TP1 + 0.05)).intersect(plan_solid(0)))
     hd = hd.cut(W_(rrect(15.3, 16.1, HOOD_Y0 - 1, TP0 + 1, 2.0, cx, 15.9)).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, 0, 0)))   # encoder body + lugs
     for x, z in END_SCREWS:
-        if x * sx > 0: hd = hd.cut(cylY(x, z, 0.8, HOOD_Y0 - 1, Y_TOP + 1))
+        if x * sx > 0: hd = hd.cut(cylY(x, z, 0.8, HOOD_Y0 - 1, Y_TOP + 1)).cut(cylY(x, z, END_PIL[0] + 0.15, END_PIL[1] - 0.05, Y_TOP + 1))   # room for the plate's pillar
     if sx > 0:
         for kx, ky, w, h in TOPB:
             hd = hd.cut(box(kx - 150 - w / 2 - 0.3, kx - 150 + w / 2 + 0.3, TP0 - 1.2, TP0 + 1, ky - 120 - h / 2 - 0.3, ky - 120 + h / 2 + 0.3))
     pcbzone = W_(plan_solid(2.6 - 0.2)).intersect(box(-W, W, TP0 - 0.05, TP1 + 0.2, -120, 20))
-    for x, z in END_SCREWS: pcbzone = pcbzone.cut(cylY(x, z, 2.9 - 0.2, TP0 - 1, TP1 + 1))         # the board's end notches: keep the boss whole there
+    for x, z in END_NOTCH: pcbzone = pcbzone.cut(cylY(x, z, 2.9 - 0.2, TP0 - 1, TP1 + 1))         # the board's end notches: keep the boss whole there
     hd = hd.cut(pcbzone)                                                                        # top PCB
     hd = hd.intersect(B0).cut(front_shell).cut(back_shell)                                      # inside the chamfers under the TPU cap; clear of the wall ends
     add(f"dial_hood_{side}", hd, CASE, "Enclosure", f"{side.capitalize()} dial hood",
@@ -527,6 +533,8 @@ for sx, side in ((-1, "left"), (1, "right")):
     c = c.cut(box(sx * END_CUT, sx * (W + 5), CUP_Y0 + CUP_T, H, -120, 20))                # open to the outside at the window
     c = c.cut(W_(shell).cut(CUP_SLOT))                                                     # trimmed to the shell, except its edge in the end wall's groove
     c = c.union(W_(cylY(cx, DZ, STEM_R + STEM_CLR + 1.6, CUP_Y0 + 0.5, DY0 - 0.15))).cut(cylY(cx, DZ, STEM_R + STEM_CLR, CUP_Y0 - 1, DY0 + 1))
+    # enclosed pass: L / R debossed 0.5 mm into the underside of the floor (hidden in the case; reads from below)
+    c = c.cut(cq.Workplane("XZ", origin=(cx - sx * 9.0, CUP_Y0, DZ)).text("L" if sx < 0 else "R", 6.0, -0.5, combine=False, halign="center", valign="center", font="DejaVu Sans", kind="bold"))
     add(f"dial_cup_{side}", c, CASE, "Enclosure", f"{side.capitalize()} dial cup",
         "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Its floor edge sits in a groove round the inside of the end wall, captured when the case halves close, with the dial hood just above. Print floor-down.", True, (sx * 20, 8, 0))
 
@@ -626,7 +634,7 @@ for i, (x, z) in enumerate(STATUS):
 # ================================================================= top PCB and its parts
 log("top pcb")
 tpcb = W_(plan_solid(2.6)).intersect(box(-W, W, TP0, TP1, -120, 20))
-for x, z in END_SCREWS: tpcb = tpcb.cut(cylY(x, z, 2.9, TP0 - 1, TP1 + 1))
+for x, z in END_NOTCH: tpcb = tpcb.cut(cylY(x, z, 2.9, TP0 - 1, TP1 + 1))
 tpcb = tpcb.cut(W_(axis_cyl(R_B + 4.0)).intersect(box(-16, 16, TP0 - 1, TP1 + 1, -120, 20)))
 for x, z in TOP_PCB_HOLES: tpcb = tpcb.cut(cylY(x, z, 1.1, TP0 - 1, TP1 + 1))
 add("top_pcb", tpcb, PCB, "Electronics", "Top PCB", "1.6 mm FR4, 2 layers. Keys, OLED, status LEDs on top; both encoders, OLED connector, IO expander and the JST SH link underneath.", False, (0, 26, 0))
