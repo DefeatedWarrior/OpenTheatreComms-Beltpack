@@ -48,7 +48,7 @@ hw = [["Qty", "Part", "Where"],
       ["1", "M3 x 6 thumb screw (head up to 8 mm x 3.5 mm)", "Belt-plate lock. No longer than 6 mm"],
       ["~120 mm", "1 mm silicone cord", "Joint seal, up the two round ends only"],
       ["2 x 4.7 mm", "2.4 mm clear acrylic rod", "Status light pipes"],
-      ["", "1.5 mm double-sided foam tape; 1 mm foam pad", "Under the OLED glass; behind the cell"],
+      ["", "1.5 mm double-sided foam tape", "Under the OLED glass"],
       ["~5 x 60 mm", "Thin stranded wire, about 28 AWG", "XLR carrier to main J3"],
       ["", "CA glue, hot-melt glue, Kapton tape, a small zip tie", ""]]
 TC = ParagraphStyle("tc", parent=B, fontSize=8.4, leading=10.4, spaceAfter=0)
@@ -112,7 +112,7 @@ story += step(11, "TPU caps", [
     "Flex the USB flap open and shut a few times; it's printed shut."], "closed_front.png")
 story += step(12, "Battery, belt plate and lanyard", [
     "Feed the cell's wires through the slot in the front of the tray and solder them to the pad board (BAT+, NTC on a 3-wire cell, BAT-); bond the pad board into its recess.",
-    "Sit the cell in the tray from the back, foam pad behind it (leave the foam out for a 13 mm cell), then press the lid in flush. A dab of glue or tape if it's loose.",
+    "Lead the cell's three wires (26 AWG silicone: red +, NTC, black -) down its front face and out through the three holes in the tray's front, then through the pad board's holes from behind; solder them on the front and trim low. Sit the cell in the tray from the back. Run thin CA or epoxy round the tray's stepped rim, press the lid in until its ridges click and the flange sits flush, and let it set: the pack is sealed.",
     "Hook the pack in at the top, then press the bottom until it snaps.",
     "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, unclip the pack.",
     "Lanyard: thread it in through the window at the bottom of the belt plate and out under the bar."], "battery.png")

@@ -73,6 +73,7 @@ USB_OVM = (13.4, 7.8, 3.3)         # pocket for the cable overmold, so the plug 
 TRRS_X, TRRS_Z = 22.0, MZ1 + 2.5
 PWR_X, PWR_Z = -3.0, MZ1 + 1.75
 LAMP_X, LAMP_Z = 32.0, MZ1 + 2.0
+PACK_WIRE_X = (2.2, 9.0, 21.8)     # pack pass: the pad board's plated wire holes (red BAT+, NTC, black BAT-), at y -15
 PACK = (-13.4, 28.6, -33.3, 18.1, -13.8)          # x0, x1, y0, y1, front face z. rev C: cell stood on end (40 wide, 50 tall), clear of the XLR and the right encoder shaft
 PK_CLR = 0.3
 # rev C drop pass: the front, ends and bottom grow 0.6 mm outward (walls 2.8 there; the inside, top face and back are
@@ -708,8 +709,18 @@ PK_DEEP = bz(0.0) + 1.6 - pz      # battery pass: cavity down to 1.6 mm from the
 # hollow pass: the tray is open at the back (it was a closed box, so the cell couldn't go in); a separate 1.6 mm lid closes it
 # flush with the case back, and the belt plate holds the lid in when the pack is fitted
 pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, -60))
-pk = pk.cut(box(24.7, 27.6, -17.5, -12.5, pz + 1, pz - 1.6))           # slot for the cell's three wires to the pad board
-pk = pk.cut(box(10.0, 16.0, py0 - 1, py0 + 0.7, bz(13.0) - 1, bz(13.0) + 1.0))   # nail slot to lift the lid (beside the snap tooth)
+# pack pass: the cell's three leads come straight through the tray's front wall into the pad board's plated holes (red +,
+# NTC, black -) and are soldered on its front, instead of round the side through a slot. They run down the cell's front
+# face in the 1.5 mm left in front of it (26 AWG silicone wire).
+for x in PACK_WIRE_X: pk = pk.cut(cylZ(x, -15.0, 1.0, pz - 1.3, pz + 1))
+# pack pass: sealed pack. The rim of the tray steps down 0.6 mm at the back face and the lid's flange sits on it, flush with
+# the case back: it locates the lid and gives a real glue face (plus the plug's edges). Two detent ridges hold it while the
+# glue sets.
+pk = pk.cut(W_(axis_cyl(R_B + 0.6)).intersect(box(px0 - 1, px1 + 1, py0 - 1, py1 + 1, -60, 0)))
+PK_DET = []
+for sxd, xw in ((-1, px0 + 0.8), (1, px1 - 0.8)):
+    xc = xw - sxd * 0.3; zc = Z_AX + math.sqrt((R_B + 1.1) ** 2 - xc ** 2); PK_DET.append((xc, zc))
+    pk = pk.cut(W_(Solid.makeCylinder(0.55, 5.0, V(xc, (py0 + py1) / 2 - 2.5, zc), V(0, 1, 0))))
 pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
 pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
 for x in (2.0, 15.0):                       # top hooks under the back shell edge
@@ -717,13 +728,16 @@ for x in (2.0, 15.0):                       # top hooks under the back shell edg
 pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 0.6, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
 for x in (16.3, 20.0):                     # two ribs hold the dock contact board down when the pack is in (rev C: the right one moved in with the pack)
     pk = pk.union(box(x - 0.8, x + 0.8, DOCK_Y0 + 0.85, py0 + 0.5, -18.5, -13.5))
-add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its wires through the slot to the pad board on the front. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.", True, (0, 0, -50))
+add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.", True, (0, 0, -50))
 lid = W_(B0).intersect(box(px0 + 0.9, px1 - 0.9, py0 + 0.7, py1 - 0.7, -60, 0)).intersect(axis_cyl(R_B + 1.6))
 try: lid = lid.faces(">Z").edges().chamfer(0.4)        # lead-in on the inner edges so it presses in easily
 except Exception as e: print("lid chamfer skipped", e)
+lid = W_(lid.findSolid()).union(W_(B0).intersect(box(px0 + 0.05, px1 - 0.05, py0 + 0.05, py1 - 0.05, -60, 0)).intersect(axis_cyl(R_B + 0.6)))   # flange over the stepped rim
+for xc, zc in PK_DET:     # detent ridges into the grooves in the tray's side walls
+    lid = lid.union(W_(Solid.makeCylinder(0.5, 4.0, V(xc, (py0 + py1) / 2 - 2.0, zc), V(0, 1, 0))).intersect(box(px0 + 0.5, px1 - 0.5, -H, H, -60, 0)))
 add("battery_lid", lid, (0.24, 0.26, 0.29), "Power", "Battery lid",
-    "PETG, 1.6 mm, curved to the case back: presses into the back of the tray over the cell (0.1 mm clear all round; a dab of glue or a strip of tape if it's loose). The belt plate covers it in use. Print inner face down.", True, (0, 0, -70))
-add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 13.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "124050 Li-ion cell", "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, plus a 1 mm foam pad behind it; a 3-wire cell's 10k NTC goes to the pack's NTC pad. The cavity also takes a 13 x 40 x 50 cell without the foam.", False, (0, 0, -50))
+    "PETG, curved to the case back: a plug that presses into the back of the tray over the cell, with a 0.6 mm flange over the tray's stepped rim, flush with the case back. Two ridges click into the side walls to hold it while the glue (thin CA or epoxy on the step and the plug's edges) sets: a sealed pack. Print flange face down.", True, (0, 0, -70))
+add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 14.5, pz - 2.5)).edges().fillet(0.8), CELL, "Power", "124050 Li-ion cell", "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.", False, (0, 0, -50))
 lid = W_(box(0.0, 24.0, -19.0, -11.0, pz - 0.8, pz))
 for x in (6.0, 12.0, 18.0): lid = lid.cut(cylZ(x, -15.0, 1.5, pz - 0.05, pz + 1))
 add("pack_lid_pcb", lid, PCB, "Power", "Pack pad board", "0.8 mm FR4, 3 pads (BAT+, NTC, BAT-) for the beltpack's spring pins.", False, (0, 0, -50))

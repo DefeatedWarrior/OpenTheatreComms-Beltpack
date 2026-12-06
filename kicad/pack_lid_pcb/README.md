@@ -37,10 +37,10 @@ cell and no NTC, fit R5 on the main PCB instead: it ties TEMP to ground and turn
 
 ## Check before ordering
 
-1. **How the wires reach the lid.** The lid sits right against the cell, so wires can't run behind it, and the pack
-   tray in the case model holds the cell with only 0.2 mm to spare. The tray needs a wire channel from the cell's
-   protection board to the lid, ending at the lid's edge so the leads come in from the front. The solder joints then
-   sit on the front face, where the main PCB leaves 2.8 mm or more above them.
+1. **How the wires reach the board.** (Case pack pass) The leads come straight through: the pack tray has a 2 mm hole
+   behind each wire hole, the cell sits at the back of the tray, and the leads (26 AWG silicone) run down the cell's
+   front face in the 1.5 mm in front of it, through the tray and the board from behind, and are soldered on the front,
+   where the main PCB leaves 2.8 mm or more above them. Trim the joints low.
 2. **Pad wear.** The spring pins compress 0.8 mm onto the pads every time the pack goes in. HASL is fine for a
    prototype (wipe the pads with IPA if contact gets flaky); ENIG lasts longer.
 

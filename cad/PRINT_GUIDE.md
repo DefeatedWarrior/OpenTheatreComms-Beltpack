@@ -34,7 +34,12 @@ short bridges and slopes, listed below.
 - **Dial cups are captive:** the top of each end wall is 1.8 mm higher, with a groove round its inside. The cup's floor edge
   slides into the front half's groove and the back half closes over it, so the cups can't fall out. The groove has a
   45-degree ceiling: no support.
-- **Battery unchanged:** the extra height is all above the main PCB and the dials, so it doesn't help the cell. The pack still
+- **Sealed battery pack:** the cell's leads now go straight through three 2 mm holes in the tray's front wall into the
+  pad board's plated holes (soldered on its front), instead of round the side through a slot; they run down the cell's
+  front face in the 1.5 mm in front of it, so use 26 AWG silicone wire and no foam pad. The tray's rim steps down 0.6 mm at
+  the back and the lid's flange sits on it, flush: glue the lid on (thin CA or epoxy on the step and the plug's edges). Two
+  ridges on the lid click into the side walls to hold it while the glue sets.
+- **Battery size unchanged:** the extra height is all above the main PCB and the dials, so it doesn't help the cell. The pack still
   takes a 124050 cell.
 
 ## What changed from rev B
@@ -102,8 +107,8 @@ short bridges and slopes, listed below.
   1.6 mm lid that presses in flush with the case back; the belt plate covers it in use. The cell's three wires go through a
   slot in the tray's front to the pad board.
 - **Bigger battery:** the pack's cell space is now 40.4 x 50.2 x 13.5 mm (was 10.4 deep): the tray's back wall is 1.6 mm at
-  its thinnest instead of 4.7. That takes a 12 x 40 x 50 cell (124050, about 3000 mAh) with the 1 mm foam pad, or a 13 mm cell
-  without it. Nothing else moved. Wider or taller would mean moving the encoders, dial cups, XLR or belt rails.
+  its thinnest instead of 4.7. That takes a 12 x 40 x 50 cell (124050, about 3000 mAh) (pack pass: 12 mm cell plus 1.5 mm in front for its leads; no
+  foam). Nothing else moved. Wider or taller would mean moving the encoders, dial cups, XLR or belt rails.
 - **Buttons pass:**
   - **Talk keys read 1 2 3 4 from left to right as you look down at the pack on your belt** (they read 4 3 2 1 before). The
     firmware's Talk 1 is the switch at the end on your left as worn (the top PCB's switch at x = +37.5 in the model).
@@ -132,8 +137,8 @@ short bridges and slopes, listed below.
 | top_plate | Face down | Shallow OLED recess and short slopes only |
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
-| battery_pack | Front face down (open back up) | The pad-board recess and wire slot are on the bed side: short bridges only; the hooks are 2 mm ledges |
-| battery_lid | Inner (flat) face down | Nothing overhangs |
+| battery_pack | Front face down (open back up) | The pad-board recess and wire holes are on the bed side; the hooks are 2 mm ledges |
+| battery_lid | Flange (outer) face down | Nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycaps_1_2, keycaps_3_4 | Flange down (the link is the first 0.5 mm on the bed); the numerals are part of the file | Nothing overhangs. Translucent PETG at 100% infill (infill shows through otherwise). Add a filament change at 4.4 mm (the top of the caps; layer 23 at 0.2 mm) to opaque PETG, or paint everything above 4.4 mm in the AMS colour tool, so the numerals print dark |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
@@ -177,8 +182,8 @@ on import with no change to the shape.
 
 - **U.FL plugs:** after clicking both antenna leads onto J5 and J6, put a dab of hot-melt glue or a strip of Kapton over each
   plug, so a knock can't pop them off.
-- **Cell:** stick a 1 mm foam pad (or double-sided foam tape) on the back of the cell before it goes in the pack, so it
-  can't rattle or slam into the tray. With a 13 mm cell, leave the foam out.
+- **Cell:** the glued lid holds the cell against the back of the tray; its leads fill the 1.5 mm in front. No foam pad
+  (there's no room for one now).
 - **XLR wires:** twist the five wires together and tie them to the carrier's top edge with a small zip tie or a dab of
   hot-melt, so a yanked cable or a drop doesn't load the solder joints on J3.
 - **Fitting the bottom TPU:** stretch the bottom band over the bottom first, then roll each end bumper up the end until its

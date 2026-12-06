@@ -1451,7 +1451,7 @@
    "name": "battery_pack",
    "label": "Battery pack",
    "group": "Power",
-   "desc": "Printed tray, open at the back: the cell goes in from behind and its wires through the slot to the pad board on the front. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.",
+   "desc": "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.",
    "explode": [
     0,
     0,
@@ -1460,20 +1460,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -13.4590044037572,
+    -13.458915833937782,
     -36.450000100000004,
-    -31.082764509700347,
-    28.6590044037572,
+    -30.4811386740962,
+    28.658915833937783,
     20.300000100000005,
     -13.499999899999994
    ],
-   "volume": 4295.0
+   "volume": 4232.0
   },
   {
    "name": "battery_lid",
    "label": "Battery lid",
    "group": "Power",
-   "desc": "PETG, 1.6 mm, curved to the case back: presses into the back of the tray over the cell (0.1 mm clear all round; a dab of glue or a strip of tape if it's loose). The belt plate covers it in use. Print inner face down.",
+   "desc": "PETG, curved to the case back: a plug that presses into the back of the tray over the cell, with a 0.6 mm flange over the tray's stepped rim, flush with the case back. Two ridges click into the side walls to hold it while the glue (thin CA or epoxy on the step and the plug's edges) sets: a sealed pack. Print flange face down.",
    "explode": [
     0,
     0,
@@ -1482,20 +1482,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -12.556178927358182,
-    -32.65617892735818,
-    -31.016444063773452,
-    27.756178927358185,
-    17.456178927358188,
+    -13.411035164488835,
+    -33.311035164488835,
+    -31.081214246187255,
+    28.611035164488833,
+    18.111035164488833,
     -28.34643289995012
    ],
-   "volume": 3203.5
+   "volume": 3289.4
   },
   {
    "name": "cell",
    "label": "124050 Li-ion cell",
    "group": "Power",
-   "desc": "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, plus a 1 mm foam pad behind it; a 3-wire cell's 10k NTC goes to the pack's NTC pad. The cavity also takes a 13 x 40 x 50 cell without the foam.",
+   "desc": "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.",
    "explode": [
     0,
     0,
@@ -1504,12 +1504,12 @@
    "printed": false,
    "price": null,
    "bbox": [
-    -12.401901719937086,
+    -12.401901719937085,
     -32.60190171993708,
-    -27.10190171993709,
+    -28.30190171993709,
     27.60190171993709,
-    17.40190171993709,
-    -15.098098280062915
+    17.401901719937094,
+    -16.298098280062913
    ],
    "volume": 23944.6
   },
