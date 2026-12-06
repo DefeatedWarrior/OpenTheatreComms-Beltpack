@@ -5,7 +5,7 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from PIL import Image as PI
 
-OUT = "/home/claude/work/asmdoc/OpenTheatreComms_beltpack_assembly.pdf"
+OUT = "OpenTheatreComms_beltpack_assembly.pdf"
 ss = getSampleStyleSheet()
 H1 = ParagraphStyle("h1", parent=ss["Heading1"], fontName="Helvetica-Bold", fontSize=20, spaceAfter=4, textColor=colors.HexColor("#1d2330"))
 H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontName="Helvetica-Bold", fontSize=13.5, spaceBefore=10, spaceAfter=4, textColor=colors.HexColor("#b03a2e"))
@@ -111,7 +111,8 @@ story += step(11, "TPU caps", [
     "Bottom cap: stretch the band over the bottom first, then roll each end bumper up the end until its lip clicks over the bottom of the dial opening.",
     "Flex the USB flap open and shut a few times; it's printed shut."], "closed_front.png")
 story += step(12, "Battery, belt plate and lanyard", [
-    "Solder the cell to the pack lid PCB (BAT+, NTC on a 3-wire cell, BAT-), stick the foam pad on the cell's back (leave it out for a 13 mm cell) and fit it in the tray.",
+    "Feed the cell's wires through the slot in the front of the tray and solder them to the pad board (BAT+, NTC on a 3-wire cell, BAT-); bond the pad board into its recess.",
+    "Sit the cell in the tray from the back, foam pad behind it (leave the foam out for a 13 mm cell), then press the lid in flush. A dab of glue or tape if it's loose.",
     "Hook the pack in at the top, then press the bottom until it snaps.",
     "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, unclip the pack.",
     "Lanyard: thread it in through the window at the bottom of the belt plate and out under the bar."], "battery.png")

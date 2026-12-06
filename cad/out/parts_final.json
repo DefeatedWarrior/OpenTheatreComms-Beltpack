@@ -1583,7 +1583,7 @@
    "name": "battery_pack",
    "label": "Battery pack",
    "group": "Power",
-   "desc": "Printed tray: its back is the case back. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in.",
+   "desc": "Printed tray, open at the back: the cell goes in from behind and its wires through the slot to the pad board on the front. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.",
    "explode": [
     0,
     0,
@@ -1592,14 +1592,36 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -13.461327110426039,
+    -13.4590044037572,
     -36.450000100000004,
-    -31.085087216369185,
-    28.66132711042604,
+    -31.082764509700347,
+    28.6590044037572,
     20.300000100000005,
     -13.499999899999994
    ],
-   "volume": 8051.0
+   "volume": 4295.0
+  },
+  {
+   "name": "battery_lid",
+   "label": "Battery lid",
+   "group": "Power",
+   "desc": "PETG, 1.6 mm, curved to the case back: presses into the back of the tray over the cell (0.1 mm clear all round; a dab of glue or a strip of tape if it's loose). The belt plate covers it in use. Print inner face down.",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -12.556178927358182,
+    -32.65617892735818,
+    -31.016444063773452,
+    27.756178927358185,
+    17.456178927358188,
+    -28.34643289995012
+   ],
+   "volume": 3203.5
   },
   {
    "name": "cell",

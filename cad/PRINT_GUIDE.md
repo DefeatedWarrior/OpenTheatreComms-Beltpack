@@ -70,6 +70,9 @@ short bridges and slopes, listed below.
     top-plate posts can't have one (the top PCB is right under them) and keep their chamfered 2.1 mm ledge.
   - **Back shell corner:** the inner bottom corners of the dial openings are now 45-degree gussets, so the strip of back wall
     over the battery opening joins the side through about 6 mm of wall (it was 1.6 mm).
+- **Hollow battery tray:** the tray was a closed box (the cell couldn't go in). It's now open at the back, with a separate
+  1.6 mm lid that presses in flush with the case back; the belt plate covers it in use. The cell's three wires go through a
+  slot in the tray's front to the pad board.
 - **Bigger battery:** the pack's cell space is now 40.4 x 50.2 x 13.5 mm (was 10.4 deep): the tray's back wall is 1.6 mm at
   its thinnest instead of 4.7. That takes a 12 x 40 x 50 cell (124050, about 3000 mAh) with the 1 mm foam pad, or a 13 mm cell
   without it. Nothing else moved. Wider or taller would mean moving the encoders, dial cups, XLR or belt rails.
@@ -88,7 +91,7 @@ short bridges and slopes, listed below.
 
 - **Translucent PETG** (natural or clear): keycaps 1-4
 - **Opaque PETG** (black reads best, lit or unlit): keycap_1_numeral to keycap_4_numeral
-- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack, belt plate, dial
+- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, dial
   hubs, power plunger, front_buttons (the Back/Function/Menu strip)
 - **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), knob_left, knob_right (dial tyres)
 
@@ -101,7 +104,8 @@ short bridges and slopes, listed below.
 | top_plate | Face down | Shallow OLED recess and short slopes only |
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
-| battery_pack | Standing on one end | One 10 mm bridge over the cell cavity |
+| battery_pack | Front face down (open back up) | The pad-board recess and wire slot are on the bed side: short bridges only; the hooks are 2 mm ledges |
+| battery_lid | Inner (flat) face down | Nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
 | keycap_1 to keycap_4, with keycap_N_numeral | Flange down; load each cap and its numeral as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
@@ -155,7 +159,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 25 printed parts (21, plus the four keycap numerals)
+- parts/: the 26 printed parts (22, plus the four keycap numerals)
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD

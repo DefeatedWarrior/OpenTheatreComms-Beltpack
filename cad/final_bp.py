@@ -650,7 +650,11 @@ log("pack")
 px0, px1, py0, py1, pz = PACK
 pk = W_(B0).intersect(box(px0, px1, py0, py1, pz, -60))
 PK_DEEP = bz(0.0) + 1.6 - pz      # battery pass: cavity down to 1.6 mm from the case back (was 4.7): 13.5 mm deep, was 10.4
-pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, pz + PK_DEEP))
+# hollow pass: the tray is open at the back (it was a closed box, so the cell couldn't go in); a separate 1.6 mm lid closes it
+# flush with the case back, and the belt plate holds the lid in when the pack is fitted
+pk = pk.cut(box(px0 + 0.8, px1 - 0.8, py0 + 0.6, py1 - 0.6, pz - 1.1, -60))
+pk = pk.cut(box(24.7, 27.6, -17.5, -12.5, pz + 1, pz - 1.6))           # slot for the cell's three wires to the pad board
+pk = pk.cut(box(10.0, 16.0, py0 - 1, py0 + 0.7, bz(13.0) - 1, bz(13.0) + 1.0))   # nail slot to lift the lid (beside the snap tooth)
 pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
 pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
 for x in (2.0, 15.0):                       # top hooks under the back shell edge
@@ -658,7 +662,12 @@ for x in (2.0, 15.0):                       # top hooks under the back shell edg
 pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 0.6, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
 for x in (16.3, 20.0):                     # two ribs hold the dock contact board down when the pack is in (rev C: the right one moved in with the pack)
     pk = pk.union(box(x - 0.8, x + 0.8, DOCK_Y0 + 0.85, py0 + 0.5, -18.5, -13.5))
-add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray: its back is the case back. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in.", True, (0, 0, -50))
+add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its wires through the slot to the pad board on the front. Cell space 40.4 x 50.2 x 13.5 mm. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.", True, (0, 0, -50))
+lid = W_(B0).intersect(box(px0 + 0.9, px1 - 0.9, py0 + 0.7, py1 - 0.7, -60, 0)).intersect(axis_cyl(R_B + 1.6))
+try: lid = lid.faces(">Z").edges().chamfer(0.4)        # lead-in on the inner edges so it presses in easily
+except Exception as e: print("lid chamfer skipped", e)
+add("battery_lid", lid, (0.24, 0.26, 0.29), "Power", "Battery lid",
+    "PETG, 1.6 mm, curved to the case back: presses into the back of the tray over the cell (0.1 mm clear all round; a dab of glue or a strip of tape if it's loose). The belt plate covers it in use. Print inner face down.", True, (0, 0, -70))
 add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 13.3, pz - 1.3)).edges().fillet(0.8), CELL, "Power", "124050 Li-ion cell", "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, plus a 1 mm foam pad behind it; a 3-wire cell's 10k NTC goes to the pack's NTC pad. The cavity also takes a 13 x 40 x 50 cell without the foam.", False, (0, 0, -50))
 lid = W_(box(0.0, 24.0, -19.0, -11.0, pz - 0.8, pz))
 for x in (6.0, 12.0, 18.0): lid = lid.cut(cylZ(x, -15.0, 1.5, pz - 0.05, pz + 1))
