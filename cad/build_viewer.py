@@ -48,14 +48,14 @@ rep("const GROUP_TITLE = { Enclosure: 'Enclosure', Controls: 'Controls', Display
 rep("const CASE_PARTS = new Set(['case_front', 'case_back', 'battery_pack', 'belt_clip', 'clip_screw_1', 'clip_screw_2']);",
     "const CASE_PARTS = new Set(['front_shell', 'back_shell', 'top_plate', 'tpu_top', 'tpu_bottom', 'battery_pack', 'belt_plate']);")
 rep("const EDGE_PARTS = /^(case_front|case_back|battery_pack|keycap_\\d|knob_(left|right)|reply_key)$/;",
-    "const EDGE_PARTS = /^(front_shell|back_shell|top_plate|battery_pack|belt_plate|keycap_\\d|knob_(left|right)|front_(back|function|menu))$/;")
+    "const EDGE_PARTS = /^(front_shell|back_shell|top_plate|battery_pack|belt_plate|keycaps_\\d_\\d|knob_(left|right)|front_buttons)$/;")
 rep("const METAL = /shield|xlr4_shell|xlr4_pins|_nut|_shaft|_pins|usb_c|screw|insert|magnet|springs|esp32_antenna|rf_trace|trrs_collar|belt_clip|ufl|pack_pads/;",
     "const METAL = /xlr4|usb_c|enc_|ufl|pack_pads|dock_pads|pogo|standoff|vib_motor|esp32s3/;")
 rep("const INTERNAL = new Set(['esp32_shield', 'lr2021_shield', 'nau88c22', 'cell_pouch', 'antenna_flex', 'keypad_pcb']);",
     "const INTERNAL = new Set(['esp32s3', 'lr2021', 'codec', 'cell', 'antenna', 'antenna_b', 'rf_switch', 'top_pcb', 'main_pcb', 'enc_right', 'dock_pcb']);")
 rep(re.search(r"const LABELS = \[.*?\];", t, re.S).group(0), """const LABELS = [
   ['xlr4', 'Headset XLR-4 (NC4MAH)'], ['trrs', '3.5 mm'], ['usb_c', 'USB-C'], ['power_plunger', 'Power'], ['lamp_led', 'Flashlight'],
-  ['knob_left', 'Keys 1–2 level'], ['knob_right', 'Keys 3–4 level'], ['oled_glass', 'OLED'], ['keycap_1', 'Talk 1'], ['keycap_4', 'Talk 4'],
+  ['knob_left', 'Keys 3–4 level'], ['knob_right', 'Keys 1–2 level'], ['oled_glass', 'OLED'], ['keycaps_1_2', 'Talk 1–2'], ['keycaps_3_4', 'Talk 3–4'],
   ['front_buttons', 'Front buttons (Back, Function, Menu)'],
   ['antenna', '915 MHz antenna A'], ['antenna_b', '915 MHz antenna B'], ['lr2021', 'LR2021 radio'], ['rf_switch', 'RF switch'], ['esp32s3', 'ESP32-S3'], ['codec', 'Codec'],
   ['top_pcb', 'Top PCB'], ['main_pcb', 'Main PCB'], ['enc_right', 'EC11 encoder'], ['cell', '2500 mAh cell'], ['dock_pcb', 'Dock contacts'],
@@ -63,7 +63,7 @@ rep(re.search(r"const LABELS = \[.*?\];", t, re.S).group(0), """const LABELS = [
 ];""")
 rep(re.search(r"const FACE = \{.*?\};", t, re.S).group(0), """const FACE = {
   xlr4: [0, -1, 0], trrs: [0, -1, 0], usb_c: [0, -1, 0], power_plunger: [0, -1, 0], lamp_led: [0, -1, 0],
-  knob_left: [0, 1, 0], knob_right: [0, 1, 0], oled_glass: SN, keycap_1: SN, keycap_4: SN,
+  knob_left: [0, 1, 0], knob_right: [0, 1, 0], oled_glass: SN, keycaps_1_2: SN, keycaps_3_4: SN,
   front_buttons: [0, 0, 1], joint_seal: [0, 0, -1], battery_pack: [0, 0, -1], belt_plate: [0, 0, -1],
 };""")
 rep("else if (/light_pipe|status_pipe|lamp_lens/.test(name))", "else if (/light_pipe|status_pipe|lamp_led/.test(name))")

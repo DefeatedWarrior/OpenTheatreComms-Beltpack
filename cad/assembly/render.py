@@ -30,9 +30,9 @@ front = ["front_shell", "front_buttons", "xlr4", "xlr_pcb", "antenna", "antenna_
 shot("front_inside.png", front, [(-40, 40, -220), (0, -5, -10), (0, 1, 0)], zoom=1.35)
 shot("main_board_in.png", front + ["main_pcb", "standoff_H1", "esp32s3", "lr2021", "usb_c", "trrs", "codec", "charger"], [(-40, 40, -220), (0, -5, -10), (0, 1, 0)], zoom=1.35)
 top = ["top_plate", "top_pcb", "dial_hood_left", "dial_hood_right", "hub_left", "hub_right", "knob_left", "knob_right", "enc_left", "enc_right", "oled_glass",
-       "keycap_1", "keycap_2", "keycap_3", "keycap_4", "keycap_1_numeral", "keycap_2_numeral", "keycap_3_numeral", "keycap_4_numeral", "status_pipe_L", "status_pipe_R"]
-shot("top_module.png", top, [(110, 150, -210), (0, 28, -16), (0, 1, 0)], zoom=1.35)
-closed = ["front_shell", "back_shell", "top_plate", "tpu_top", "tpu_bottom", "knob_left", "knob_right", "keycap_1", "keycap_2", "keycap_3", "keycap_4",
+       "keycaps_1_2", "keycaps_3_4", "keycap_1_numeral", "keycap_2_numeral", "keycap_3_numeral", "keycap_4_numeral", "status_pipe_L", "status_pipe_R"]
+shot("top_module.png", top, [(110, 163, -210), (0, 41, -16), (0, 1, 0)], zoom=1.35)
+closed = ["front_shell", "back_shell", "top_plate", "tpu_top", "tpu_bottom", "knob_left", "knob_right", "keycaps_1_2", "keycaps_3_4",
           "keycap_1_numeral", "keycap_2_numeral", "keycap_3_numeral", "keycap_4_numeral", "front_buttons", "dial_hood_left", "dial_hood_right", "power_plunger", "xlr4"]
 shot("closed_front.png", closed, [(160, 110, 230), (0, 0, -15), (0, 1, 0)], zoom=1.3)
 back = ["front_shell", "back_shell", "top_plate", "tpu_top", "tpu_bottom", "knob_left", "knob_right", "dial_hood_left", "dial_hood_right", "battery_pack", "belt_plate", "cell", "battery_lid"]

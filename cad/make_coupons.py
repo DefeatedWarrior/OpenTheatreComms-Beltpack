@@ -1,4 +1,4 @@
-"""Test coupons cut from the rev C case: small prints that check fits before the full parts."""
+"""Test coupons cut from the rev C (tall) case: small prints that check fits before the full parts."""
 import cadquery as cq, os, zipfile
 from cadquery import Solid, Vector as V
 B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "brep")
@@ -7,8 +7,8 @@ P = {n[:-5]: cq.Shape.importBrep(os.path.join(B, n)) for n in os.listdir(B) if n
 def box(x0, x1, y0, y1, z0, z1): return Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
 def piece(part, *bx): return P[part].intersect(box(*bx))
 C = {
- "1_keys":   [("top_plate", piece("top_plate", -48, -16, 30, 42, -33, 1)), ("keycap_4", P["keycap_4"]), ("keycap_4_numeral", P["keycap_4_numeral"]), ("keycap_3", P["keycap_3"]), ("keycap_3_numeral", P["keycap_3_numeral"])],
- "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 27, -10, 1)), ("front_buttons", P["front_buttons"])],
+ "1_keys":   [("top_plate", piece("top_plate", -48, -16, 43, 55, -33, 1)), ("keycaps_3_4", P["keycaps_3_4"]), ("keycap_4_numeral", P["keycap_4_numeral"]), ("keycap_3_numeral", P["keycap_3_numeral"])],
+ "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 28.5, -10, 1)), ("front_buttons", P["front_buttons"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
  "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
  "5_dock_pocket": [("front_shell", piece("front_shell", 12, 39, -40, -33, -25, -7)), ("back_shell", piece("back_shell", 12, 39, -40, -33, -25, -7))],
@@ -17,8 +17,8 @@ C = {
  "7_usb_port": [("front_shell", piece("front_shell", -1, 19, -40, -33, -14, 1)), ("tpu_bottom", piece("tpu_bottom", -1, 19, -42, -33, -14, 2))],
  "8_xlr": [("front_shell", piece("front_shell", -45, -12, -40, -27, -40, 2)), ("back_shell", piece("back_shell", -45, -12, -40, -27, -40, 2))],
  "10_belt_lock": [("back_shell", piece("back_shell", 12, 29, 17, 33, -40, -20)), ("belt_plate", piece("belt_plate", 12, 26, 17, 32, -45, -20))],
- "9_end_bumper": [("front_shell", piece("front_shell", -58, -42, 8, 20, -40, 2)), ("back_shell", piece("back_shell", -58, -42, 8, 20, -40, 2)),
-                  ("tpu_bottom", piece("tpu_bottom", -58, -42, 8, 20, -40, 4))],
+ "9_end_bumper": [("front_shell", piece("front_shell", -58, -42, 10, 22.5, -40, 2)), ("back_shell", piece("back_shell", -58, -42, 10, 22.5, -40, 2)),
+                  ("tpu_bottom", piece("tpu_bottom", -58, -42, 10, 22.5, -40, 4)), ("dial_cup_left", piece("dial_cup_left", -58, -30.5, 17, 19.5, -40, 2))],
 }
 files = []
 for name, parts in C.items():

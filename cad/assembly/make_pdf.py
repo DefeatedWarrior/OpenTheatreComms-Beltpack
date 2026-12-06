@@ -28,16 +28,16 @@ def step(n, title, items, image=None, iw=78 * mm, note=None):
 
 story = []
 story += [Paragraph("OpenTheatreComms beltpack: case assembly", H1),
-          Paragraph("Case rev C. Assumes the main PCB, top PCB and XLR carrier are built and tested, and every part is printed as the print guide says "
+          Paragraph("Case rev C (tall: 13 mm higher than the first rev C print). Assumes the main PCB, top PCB and XLR carrier are built and tested, and every part is printed as the print guide says "
                     "(test coupons first). Do the steps in order: some parts can't go in once the next one is fitted.", B), Spacer(1, 3 * mm),
           img("exploded.png", 120 * mm), Spacer(1, 2 * mm)]
 
 story.append(Paragraph("What you need", H2))
 hw = [["Qty", "Part", "Where"],
-      ["7", "M2 heat-set insert, 3 or 4 mm long (3.2 mm hole)", "Front shell: 5 main-PCB posts, 2 corner posts (S2, S4)"],
+      ["2", "M2 heat-set insert, 3 or 4 mm long (3.2 mm hole)", "Front shell corner posts S2, S4 (the main-PCB posts are self-tapping now)"],
       ["4", "M2 x 3 heat-set insert", "Top-plate posts: 2 in the front shell, 2 in the back"],
       ["1", "M3 x 4 heat-set insert (4.2 mm hole)", "Back shell, belt-plate lock, from outside"],
-      ["4", "M2 x 5 pan-head machine screw", "Main PCB at H2 to H5"],
+      ["4", "M2 x 6 pan-head self-tapping screw", "Main PCB at H2 to H5, straight into the plastic posts"],
       ["1", "M2 x 18 male-female hex standoff", "Main PCB at H1"],
       ["1", "M2 x 6 screw", "S3: back shell into the standoff"],
       ["2", "M2 x 12 screw", "S2, S4: back shell into the corner posts"],
@@ -46,7 +46,7 @@ hw = [["Qty", "Part", "Where"],
       ["4", "M2 x 5 countersunk machine screw", "Top plate into its inserts"],
       ["1", "2.9 x 6.5 mm self-tapping pan-head screw (PLASTITE type)", "XLR ear, through the bottom"],
       ["1", "M3 x 6 thumb screw (head up to 8 mm x 3.5 mm)", "Belt-plate lock. No longer than 6 mm"],
-      ["~160 mm", "1 mm silicone cord", "Joint seal"],
+      ["~120 mm", "1 mm silicone cord", "Joint seal, up the two round ends only"],
       ["2 x 4.7 mm", "2.4 mm clear acrylic rod", "Status light pipes"],
       ["", "1.5 mm double-sided foam tape; 1 mm foam pad", "Under the OLED glass; behind the cell"],
       ["~5 x 60 mm", "Thin stranded wire, about 28 AWG", "XLR carrier to main J3"],
@@ -65,7 +65,7 @@ story.append(PageBreak())
 story += [Paragraph("Front half", H1)]
 story += step(1, "Heat-set inserts", [
     "Set the iron to about 220-230 °C for PETG. Press each insert in square, flush with the surface, then hold it flat for a few seconds.",
-    "<b>Front shell:</b> an M2 insert in each of the five main-PCB posts (from the inside), and one in each corner post S2 and S4 (at the joint face, bottom corners).",
+    "<b>Front shell:</b> an M2 insert in each corner post S2 and S4 (at the joint face, bottom corners). The five main-PCB posts take self-tapping screws straight into the plastic: no inserts.",
     "<b>Top-plate posts:</b> an M2 x 3 insert in each from above, 2 in the front shell and 2 in the back. <b>Stop flush with the top of the wall</b>: the top PCB sits just under them.",
     "<b>Back shell:</b> the M3 x 4 insert into the belt-lock post from outside (top right of the back, above the battery opening)."])
 story += step(2, "Front buttons and power plunger", [
@@ -82,29 +82,29 @@ story.append(PageBreak())
 story += step(5, "Main PCB", [
     "Click the antenna leads onto J5 (A, right) and J6 (B, left), then cover each plug with a dab of hot-melt or a strip of Kapton.",
     "Lift the board about 2.5 mm so the USB-C, jack and lamp clear the bottom wall, slide it in from the back, then drop it onto the five posts. The switches end up just behind the button strip.",
-    "Screw M2 x 5 screws into H2 to H5, and the standoff's male end through H1.",
+    "Screw M2 x 6 self-tapping screws into H2 to H5: snug, don't strip the plastic. Turn the standoff's male end through H1 gently; it cuts its own thread.",
     "Solder the XLR wires to J3, pad for pad (1 mic common, 2 mic +, 3 ear -, 4 ear +, 5 shell)."], "main_board_in.png")
 story += step(6, "Dock contact board", [
     "Lay it in its pocket in the bottom wall, pads out to the four windows, and tack it with CA. Plug its JST SH lead into the main PCB."])
 
 story += [Paragraph("Top module", H1)]
 story += step(7, "Keys, display and top PCB", [
-    "Drop the four keycaps into the top plate from underneath. Seen from behind (as worn), they read 1 2 3 4 from left to right.",
+    "Drop the two keycap pairs (1+2 and 3+4, each joined by a thin squiggly link) into the top plate from underneath. Seen from behind (as worn), they read 1 2 3 4 from left to right.",
     "Push a 4.7 mm length of 2.4 mm rod into each status-light hole.",
     "Set the OLED glass into its four corner lugs, with the foam tape between the glass and the top PCB.",
     "Screw the top PCB onto the plate's four posts with the M2 x 5 self-tapping screws, OLED tail plugged in."], "top_module.png")
 story += step(8, "Dials", [
-    "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 8 countersunk screws down through the top plate and the PCB's end notches.",
-    "Glue each hub into its TPU tyre (CA), then push the hub onto the encoder shaft, full length, under the hood. It's a tight push fit: a drop of CA if it ever slips."])
+    "Put a dial hood over each encoder, up against the underside of the top PCB, and screw it with two M2 x 8 countersunk screws down through the top plate and the PCB's end notches. The plate has a pad round each notch, so the board ends up clamped flat between the pad and the hood's floor: tighten until snug and it won't bow.",
+    "Glue each hub into its TPU tyre (CA). Line the hub's D-bore up with the flat on the encoder shaft and push the dial up until the shaft end is flush with the dial's bottom; its top stops just under the encoder."])
 story.append(PageBreak())
 story += [Paragraph("Closing the case", H1)]
-story += step(9, "Back half", [
-    "Press the silicone cord into the back half's groove: from one top end, across the bottom, up to the other. Cut it where the dock pocket and the XLR cross the joint.",
-    "Close the back half onto the front: the tongue goes into the groove. It should close fully by hand, with no gap.",
+story += step(9, "Dial cups and back half", [
+    "Slide a dial cup into each end of the front half: the edge of its floor goes into the groove just under the top of the end wall, from the back. The back half's groove captures the other side when it closes, so the cups can't fall out.",
+    "Press a length of silicone cord into the back half's groove up each round end. The bottom has no groove: the two halves meet on a 45 degree scarf there (the front half is the lower half of the wall).",
+    "Close the back half onto the front: the tongues go into the end grooves and the bottom scarf seats. It should close fully by hand, with no gap.",
     "Screw S2 and S4 (M2 x 12) from the back into the corner posts, and S3 (M2 x 6) into the standoff."])
 story += step(10, "Top module on", [
-    "Sit a dial cup in each end of the case, on the end wall's top edge.",
-    "Plug the top-to-main JST SH cable in, then lower the top module: the dials go into the cups, the plate's tongue into the walls.",
+    "Plug the top-to-main JST SH cable in, then lower the top module: the dials go down into the cups, the plate's tongue into the walls.",
     "Screw the top plate down with the four M2 x 5 countersunk screws into the inserts."])
 story += step(11, "TPU caps", [
     "Stretch the top cap over the top 7 mm; it hides the screws.",

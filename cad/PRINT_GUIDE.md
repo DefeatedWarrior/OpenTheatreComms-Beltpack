@@ -1,4 +1,4 @@
-# OpenTheatreComms beltpack case, rev C: print guide
+# OpenTheatreComms beltpack case, rev C (tall): print guide
 
 The STLs are in the case's own frame. Rotate each one in the slicer to the orientation below.
 Start with the test coupons (test_coupons/, see their README): about an hour, and they tell you whether the clearances suit
@@ -6,6 +6,36 @@ your printer before you print the full parts.
 
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
+
+## Tall pass (latest): what changed from the first rev C print
+
+- **13 mm taller.** Everything above the main PCB moved up 13 mm (top PCB, keys, OLED, dial hoods, top cap); the main PCB,
+  the bottom and the battery stay put. The top board now clears the main board's J4 plug with room for the cable (it hit
+  it before), and the case is 94.8 mm tall overall (was about 82).
+- **Dials 20 mm tall** (were 11.4), sides 8 degrees off vertical, 30 mm across the top. They're hollow, round the encoder's
+  7 mm bushing and shaft.
+- **Hub on the D-flat.** The EC11N's shaft is 6 mm with a 4.5 mm D-flat on its last 7 mm, under a 10 mm M7 bushing. The shaft
+  end now sits 0.2 mm inside the dial's bottom face, so the PETG hub grips the whole flat with a D-bore (6.2 mm, 4.68 mm
+  across the flat, 6.9 mm long). Print the hub on its big flat end so the D comes out accurate.
+- **USB-C opening 10.0 x 4.4 mm** (was 9.3 x 3.7), and the overmold pocket 13.4 x 7.8 (was 12.8 x 7.2). The flap follows.
+- **Bottom joint is a 45-degree scarf.** Across the bottom the front half takes the lower half of the wall and the back half
+  the upper half, meeting on a 45-degree slope: no tongue or groove there, so nothing to support or clean out. The tongue,
+  groove and seal cord stay up the two round ends only.
+- **H3 post:** it now sits on a 45-degree shelf that rises from a rib on the wall just left of the Function button, so the
+  slicer has no reason to bridge support over the button hole. The Function button's flange has a small notch to clear it,
+  and the squiggly links between the face buttons moved below centre.
+- **Top PCB supported:** the top plate has a pad round each of the board's end notches, so the end screws clamp the board
+  flat between the pad and the dial hood's floor (before, they pulled the board's ends up toward the plate). Six short
+  45-degree ledges on the front and back walls carry the board's long edges from below.
+- **Main PCB posts are self-tapping:** 1.7 mm pilot holes, no inserts. Only S2 and S4 (the back-half screws) and the top-plate
+  posts keep inserts.
+- **Talk keys in pairs:** 1+2 and 3+4 are each one part, joined by one squiggly link at the flange in front of the gap, so they
+  don't rattle but each key still clicks on its own.
+- **Dial cups are captive:** the top of each end wall is 1.8 mm higher, with a groove round its inside. The cup's floor edge
+  slides into the front half's groove and the back half closes over it, so the cups can't fall out. The groove has a
+  45-degree ceiling: no support.
+- **Battery unchanged:** the extra height is all above the main PCB and the dials, so it doesn't help the cell. The pack still
+  takes a 124050 cell.
 
 ## What changed from rev B
 
@@ -19,8 +49,8 @@ short bridges and slopes, listed below.
   - **TPU end bumpers.** The TPU bottom cap now runs up both round ends as a 1.6 mm bumper, to the bottom of the dial opening,
     where a lip hooks over the sill. The corners and ends, where most drops land, are all TPU now. The dials sit about 2 mm
     inside the bumper, so they don't take the hit either.
-  - **Tongue and groove** along the whole joint between the halves (the bottom and both ends): a 1 x 1.5 mm tongue on the
-    front half in a groove in the back half, so a knock can't shear the halves apart or open a gap.
+  - **Tongue and groove** up both round ends of the joint (tall pass: a 45-degree scarf across the bottom instead): a 1 x 1.5 mm
+    tongue on the front half in a groove in the back half, so a knock can't shear the halves apart or open a gap.
   - **Raised top rim.** The top TPU cap's rim stands 2.4 mm above the top face, 0.8 mm above the keycaps, so a face-down drop
     lands on TPU and not on the keys. The OLED was already below the surface.
   - **Gussets** on the five main-PCB bosses (four 45-degree ribs each, two on H3 where the Function button sits).
@@ -31,8 +61,7 @@ short bridges and slopes, listed below.
   through a 22 mm hole, and one 2.9 mm self-tapping screw goes up through the bottom into its ear. No flange outside, so the
   bottom stays flat; the TPU cap just has a round hole for the nose and two small holes for the screw head. The carrier stands
   upright on the left-end side of the connector; five wires go from its pads to the main board's J3, 1 to 1.
-- **Encoder shafts stay full length.** The dial hub pushes onto the round part of the 6 mm shaft: a 6.3 mm bore with three
-  crush ribs, 10.6 mm long, with a 2.7 mm wall (rev B's was under 1 mm). Add a drop of CA if a hub ever slips.
+- **Encoder shafts stay full length.** (Tall pass: the hub now grips the D-flat, see above.)
 - **No thin bands or knife edges at the ends.** The case is open round each dial. A printed **dial hood** covers each dial from
   above and forms the end of the case up to the TPU cap: one solid L-section piece, screwed under the top PCB through the
   board's end notches by the top plate's end screws. A printed **dial cup** closes off the inside below, so no board shows.
@@ -48,7 +77,7 @@ short bridges and slopes, listed below.
   - **USB-C flap:** a TPU flap on the bottom cap, hinged on a thin strip, plugs the USB-C opening. Lift it with a fingernail
     in the notch.
   - **Joint seal:** the groove along the joint is deeper and takes a 1 mm silicone cord, which the tongue squeezes. It runs
-    across the bottom and up both ends, except where the dock pocket and the XLR cross the joint.
+    up both round ends (tall pass: the bottom is a scarf joint with no groove).
 - **Battery lock:** the belt plate (which is also the battery door) now locks with an M3 thumb screw at its top right into a
   heat-set insert in the back shell, so it can't slide off and drop the pack. Undo the screw to slide the plate down.
 - **Top plate inserts:** its four screws go into M2 heat-set inserts in the wall bosses instead of self-tapping into PETG, so
@@ -61,8 +90,7 @@ short bridges and slopes, listed below.
     half in the wall, 2.6 mm proud of it (were 3.5), with a 45-degree chamfer underneath: what's left is a 2.1 mm ledge.
   - **Front recess:** its top wall slopes out at 45 degrees instead of a 2.6 mm ceiling, the thickened wall behind it has a
     45-degree bottom edge instead of a 2 mm ledge. The button holes stay plain round and pill shapes; they print as short arches.
-  - **Still there, all short:** the tongue (1.5 mm) and groove (2.7 mm) along the bottom joint are horizontal ledges inside
-    the wall; the 42 mm bridge over the battery opening is hidden behind the pack; holes up to 4.2 mm print as arches.
+  - **Still there, all short:** the 42 mm bridge over the battery opening is hidden behind the pack; holes up to 4.2 mm print as arches.
 - **Print pass 2:**
   - **Insert posts:** every post that sticks out sideways from a wall now has a 45-degree gusset under it, running from low on
     the wall up to the post's tip, so the printer works out from the wall instead of starting in mid-air (main PCB posts, the
@@ -89,7 +117,7 @@ short bridges and slopes, listed below.
 
 ## Materials
 
-- **Translucent PETG** (natural or clear): keycaps 1-4
+- **Translucent PETG** (natural or clear): keycaps_1_2 and keycaps_3_4
 - **Opaque PETG** (black reads best, lit or unlit): keycap_1_numeral to keycap_4_numeral
 - **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, dial
   hubs, power plunger, front_buttons (the Back/Function/Menu strip)
@@ -99,17 +127,17 @@ short bridges and slopes, listed below.
 
 | Part | Orientation | Notes |
 |---|---|---|
-| front_shell | Standing on its bottom face | Bridges up to 7 mm (USB overmold pocket); the tongue along the bottom is a 1.5 mm ledge; the rest are short slopes |
-| back_shell | Standing on its bottom face, with a brim | One 42 mm bridge along the top edge of the battery opening, hidden behind the pack; the groove along the bottom is a 1.7 mm-deep slot |
+| front_shell | Standing on its bottom face | Bridges up to 7 mm (USB overmold pocket); the bottom scarf, H3 shelf, top PCB ledges and cup grooves are all 45-degree slopes |
+| back_shell | Standing on its bottom face, with a brim | One 42 mm bridge along the top edge of the battery opening, hidden behind the pack; the bottom scarf and cup grooves are 45-degree slopes |
 | top_plate | Face down | Shallow OLED recess and short slopes only |
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Front face down (open back up) | The pad-board recess and wire slot are on the bed side: short bridges only; the hooks are 2 mm ledges |
 | battery_lid | Inner (flat) face down | Nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
-| keycap_1 to keycap_4, with keycap_N_numeral | Flange down; load each cap and its numeral as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
+| keycaps_1_2, keycaps_3_4, with keycap_N_numeral | Flange down (the link is the first 0.5 mm on the bed); load each pair and its two numerals as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
-| hub_left, hub_right | Big flat end down | Nothing overhangs; the bore and crush ribs print vertical |
+| hub_left, hub_right | Big flat end down | Nothing overhangs; the D-bore prints vertical |
 | power_plunger | On its side | Short slopes only |
 | knob_left, knob_right (TPU) | Wide end down | Nothing overhangs |
 | tpu_top, tpu_bottom (TPU) | Open side up, with a 5 mm brim | Outer edges are 45-degree chamfers, so nothing overhangs at the bed. tpu_bottom is a U about 60 mm tall with the end bumpers: print it slowly (TPU at 20–25 mm/s); the only ledge is the 1.2 mm lip at the top of each bumper. 1.6 mm walls = four 0.4 mm lines |
@@ -119,8 +147,8 @@ on import with no change to the shape.
 
 ## Hardware
 
-- 7 x M2 heat-set inserts in the front half: 5 for the main PCB, 2 for the back-half screws (S2 and S4 at the bottom corners)
-- 4 x M2 x 5 pan-head screws holding the main PCB down (H2 to H5; the board's holes are 2.2 mm, M2 only). H1 takes the standoff
+- 2 x M2 heat-set inserts in the front half for the back-half screws (S2 and S4 at the bottom corners)
+- 4 x M2 x 6 pan-head self-tapping screws holding the main PCB down (H2 to H5, straight into the plastic posts; the board's holes are 2.2 mm, M2 only). H1 takes the standoff, whose male end cuts its own thread
 - 4 x M2 x 3 heat-set inserts (3.2 mm hole, 3.5 mm or smaller outside) for the top plate, pressed into the wall bosses from above:
   2 in the front half, 2 in the back half
 - 1 x M3 x 4 heat-set insert (4.2 mm hole) for the belt plate lock, pressed into the back shell from outside
@@ -129,7 +157,7 @@ on import with no change to the shape.
 - 4 x M2 x 5 countersunk machine screws for the top plate into those inserts, under the TPU cap band
 - 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
   screw works too, with a screwdriver). No longer than 6 mm
-- About 160 mm of 1 mm silicone cord for the joint seal
+- About 120 mm of 1 mm silicone cord for the joint seal (two lengths, one up each end)
 - 4 x M2 x 8 countersunk self-tapping screws through the top plate and the top PCB's end notches into the dial hoods
 - 4 x M2 x 5 self-tapping pan-head screws holding the top PCB onto the top plate's four posts
 - 2 x 4.7 mm lengths of 2.4 mm clear acrylic rod (status light pipes); 1.5 mm double-sided foam tape under the OLED glass
@@ -140,8 +168,9 @@ on import with no change to the shape.
 
 - **Front buttons:** put the strip into its holes from inside the front half before the main PCB goes in; the flanges stop
   it falling out the front, and the main PCB's switches sit just behind it.
-- **Joint seal:** press the silicone cord into the back half's groove (start at one top end, run across the bottom, finish
-  at the other top end; cut it at the dock pocket and the XLR) before closing the case.
+- **Dial cups:** slide each cup's floor edge into the groove at the top of the front half's end wall before closing the case;
+  the back half captures the other side.
+- **Joint seal:** press a length of silicone cord into the back half's groove up each round end before closing the case.
 - **USB flap:** it's printed shut; flex it open a few times before first use so the hinge loosens.
 
 ## Assembly notes for drops
@@ -159,7 +188,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 26 printed parts (22, plus the four keycap numerals)
+- parts/: the 24 printed parts (20, plus the four keycap numerals)
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD
