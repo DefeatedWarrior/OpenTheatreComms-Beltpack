@@ -326,94 +326,6 @@
    "volume": 1675.5
   },
   {
-   "name": "keycap_4_numeral",
-   "label": "Talk key 4 numeral",
-   "group": "Controls",
-   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_4 as one object and give it the second filament, or pause at its first layer and swap.",
-   "explode": [
-    0,
-    66,
-    0
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    -41.32402353750001,
-    53.09999989999999,
-    -20.40429697500001,
-    -34.064257712499995,
-    53.60000010000001,
-    -11.656249899999994
-   ],
-   "volume": 17.4
-  },
-  {
-   "name": "keycap_3_numeral",
-   "label": "Talk key 3 numeral",
-   "group": "Controls",
-   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_3 as one object and give it the second filament, or pause at its first layer and swap.",
-   "explode": [
-    0,
-    66,
-    0
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    -27.89227958835993,
-    53.09385179693857,
-    -20.687739084428507,
-    -20.744141708725603,
-    53.60614820306143,
-    -10.84699293032867
-   ],
-   "volume": 19.8
-  },
-  {
-   "name": "keycap_2_numeral",
-   "label": "Talk key 2 numeral",
-   "group": "Controls",
-   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_2 as one object and give it the second filament, or pause at its first layer and swap.",
-   "explode": [
-    0,
-    66,
-    0
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    21.00717763437499,
-    53.094418713357825,
-    -20.50048838125001,
-    27.894384865625007,
-    53.60558128664218,
-    -10.848776886286009
-   ],
-   "volume": 19.3
-  },
-  {
-   "name": "keycap_1_numeral",
-   "label": "Talk key 1 numeral",
-   "group": "Controls",
-   "desc": "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_1 as one object and give it the second filament, or pause at its first layer and swap.",
-   "explode": [
-    0,
-    66,
-    0
-   ],
-   "printed": true,
-   "price": null,
-   "bbox": [
-    34.351367087499995,
-    53.09999989999999,
-    -20.40429697500001,
-    40.52128916250001,
-    53.60000010000001,
-    -11.656249899999994
-   ],
-   "volume": 14.0
-  },
-  {
    "name": "front_buttons",
    "label": "Front buttons",
    "group": "Controls",
@@ -439,7 +351,7 @@
    "name": "keycaps_3_4",
    "label": "Talk keys 3 + 4",
    "group": "Controls",
-   "desc": "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately. Flanges retained under the top plate; each sits straight on a PTS815 and its key LED lights it from below. Print flange-down at 100% infill.",
+   "desc": "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately, with their numerals 0.5 mm raised on top as part of the same file. Print flange-down at 100% infill; change to an opaque filament at 4.4 mm (the top of the caps) so the numerals come out dark.",
    "explode": [
     0,
     64,
@@ -452,16 +364,16 @@
     48.68126926107845,
     -25.80472317975944,
     -17.59745335336634,
-    53.123788152450444,
+    53.60614820306143,
     -6.686602595226683
    ],
-   "volume": 1435.5
+   "volume": 1472.6
   },
   {
    "name": "keycaps_1_2",
    "label": "Talk keys 1 + 2",
    "group": "Controls",
-   "desc": "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately. Flanges retained under the top plate; each sits straight on a PTS815 and its key LED lights it from below. Print flange-down at 100% infill.",
+   "desc": "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately, with their numerals 0.5 mm raised on top as part of the same file. Print flange-down at 100% infill; change to an opaque filament at 4.4 mm (the top of the caps) so the numerals come out dark.",
    "explode": [
     0,
     64,
@@ -474,10 +386,10 @@
     48.682328079214486,
     -25.81607820414708,
     43.81697170576089,
-    53.12378977664298,
+    53.60558128664218,
     -6.68355739675729
    ],
-   "volume": 1437.1
+   "volume": 1470.5
   },
   {
    "name": "power_plunger",

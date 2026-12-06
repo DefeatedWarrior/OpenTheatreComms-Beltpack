@@ -497,7 +497,7 @@ for sx, side in ((-1, "left"), (1, "right")):
         "PETG. Encloses the dial's inner side and bottom, so no board shows round the dial. Its floor edge sits in a groove round the inside of the end wall, captured when the case halves close, with the dial hood just above. Print floor-down.", True, (sx * 20, 8, 0))
 
 # ================================================================= keys, buttons, light pipes
-KEYCAPS_ = {}
+KEYCAPS_ = {}; NUMS_ = {}
 for i, (u, kw, kd) in enumerate(KEYS):
     u0, u1, v0, v1 = KEYCAP[i]; uc, vc, ww, dd = (u0 + u1) / 2, (v0 + v1) / 2, u1 - u0, v1 - v0
     cap = squircle(ww, dd, -T, 1.6, uc, vc)
@@ -512,8 +512,7 @@ for i, (u, kw, kd) in enumerate(KEYS):
     lab = len(KEYS) - i          # buttons pass: 1-2-3-4 left to right as worn (from behind, +x is on the left); was 4-3-2-1
     KEYCAPS_[i] = cap
     num = text_solid(str(lab), 12.0 if kw > 12 else 13.0, 0.5).rotate((0, 0, 0), (0, 0, 1), 180).translate((uc, vc, 1.6))
-    add(f"keycap_{lab}_numeral", to_slope(num), (0.08, 0.08, 0.09), "Controls", f"Talk key {lab} numeral",
-        "Opaque PETG (black or white), 0.5 mm raised on the keycap's top. Load with keycap_" + str(lab) + " as one object and give it the second filament, or pause at its first layer and swap.", True, (0, 66, 0))
+    NUMS_[i] = num      # numerals pass: part of the keycap now (filament change at the cap's top, 4.4 mm up)
 # Front buttons (buttons pass): three separate PETG buttons again, each floating in its own hole with a flange behind the
 # wall, so each moves on its own and clicks its PTS815 directly (the one-piece TPU keypad was too stiff). Tops 1.1 mm below the
 # front surface, with an engraved symbol, sized for a 0.4 mm nozzle (strokes 1.0 mm, 0.6 mm deep): Back an arrow, Function
@@ -580,10 +579,10 @@ add("front_buttons", tree, CAP, "Controls", "Front buttons",
 # between them (where both squircle flanges round away), so they stop rattling but each still clicks on its own.
 KEY_LINK_V = 8.0
 for (ia, ib), sx, nm_ in (((0, 1), -1, "3_4"), ((3, 2), 1, "1_2")):
-    pr = KEYCAPS_[ia].union(KEYCAPS_[ib])
+    pr = KEYCAPS_[ia].union(KEYCAPS_[ib]).union(NUMS_[ia]).union(NUMS_[ib])
     pr = pr.union(squiggle((sx * 33.6, KEY_LINK_V), (sx * 27.0, KEY_LINK_V), amp=0.8, z0=N(TP1 + SW_H)))
     add(f"keycaps_{nm_}", to_slope(pr), CAP, "Controls", f"Talk keys {nm_.replace('_', ' + ')}",
-        "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately. Flanges retained under the top plate; each sits straight on a PTS815 and its key LED lights it from below. Print flange-down at 100% infill.", True, (0, 64, 0))
+        "Translucent (natural/clear) PETG, two squircle caps (about 11 x 17 and 12 x 15 mm) joined by one squiggly link at the flange plane, so they can't rattle but press separately, with their numerals 0.5 mm raised on top as part of the same file. Print flange-down at 100% infill; change to an opaque filament at 4.4 mm (the top of the caps) so the numerals come out dark.", True, (0, 64, 0))
 pw = W_(ob_y(PWR_W, PWR_D, PWR_D / 2 - 0.01, PWR_X, PWR_Z, -H / 2 - SKIN + 0.2, -37.0)).union(ob_y(PWR_W + 2.0, PWR_D + 2.0, (PWR_D + 2.0) / 2 - 0.01, PWR_X, PWR_Z, -36.98, -36.45))
 pw = pw.union(cylY(PWR_X, PWR_Z, 1.0, -36.46, -36.09))     # nub: reaches the Alps SKRT plunger, which ends 0.04 mm past the board edge
 add("power_plunger", pw, CAP, "Controls", "Power button", "9 x 6.5 mm stadium (rev C), recessed 0.2 mm below the bottom face so it is hard to knock; long-press to turn on/off.", True, (0, -42, 0))

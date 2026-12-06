@@ -29,7 +29,7 @@ short bridges and slopes, listed below.
   45-degree ledges on the front and back walls carry the board's long edges from below.
 - **Main PCB posts are self-tapping:** 1.7 mm pilot holes, no inserts. Only S2 and S4 (the back-half screws) and the top-plate
   posts keep inserts.
-- **Talk keys in pairs:** 1+2 and 3+4 are each one part, joined by one squiggly link at the flange in front of the gap, so they
+- **Talk keys in pairs:** 1+2 and 3+4 are each one part, numerals included (change to opaque filament at 4.4 mm, the top of the caps), joined by one squiggly link at the flange in front of the gap, so they
   don't rattle but each key still clicks on its own.
 - **Dial cups are captive:** the top of each end wall is 1.8 mm higher, with a groove round its inside. The cup's floor edge
   slides into the front half's groove and the back half closes over it, so the cups can't fall out. The groove has a
@@ -112,13 +112,13 @@ short bridges and slopes, listed below.
     next. The links flex for the press but stop the round buttons spinning. The one-piece TPU keypad was too stiff. Each
     button has an engraved symbol sized for a 0.4 mm nozzle (1 mm strokes, 0.6 mm deep): an arrow on Back, FN on Function,
     three bars on Menu. The tops sit 1.1 mm below the front.
-- **Keycaps:** translucent caps with big (about 9 mm) raised numerals as separate parts in an opaque filament, so a key reads
+- **Keycaps:** translucent caps with big (about 9 mm) raised numerals (part of the cap file now) in an opaque filament, so a key reads
   as a dark figure on a glowing cap when lit, and still reads unlit. No more engraving.
 
 ## Materials
 
 - **Translucent PETG** (natural or clear): keycaps_1_2 and keycaps_3_4
-- **Opaque PETG** (black reads best, lit or unlit): keycap_1_numeral to keycap_4_numeral
+- **Opaque PETG** (black reads best, lit or unlit): the keycap numerals, by a filament change at 4.4 mm
 - **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, dial
   hubs, power plunger, front_buttons (the Back/Function/Menu strip)
 - **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), knob_left, knob_right (dial tyres)
@@ -135,7 +135,7 @@ short bridges and slopes, listed below.
 | battery_pack | Front face down (open back up) | The pad-board recess and wire slot are on the bed side: short bridges only; the hooks are 2 mm ledges |
 | battery_lid | Inner (flat) face down | Nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
-| keycaps_1_2, keycaps_3_4, with keycap_N_numeral | Flange down (the link is the first 0.5 mm on the bed); load each pair and its two numerals as one object (Bambu Studio: import both, then Assemble, or Add part) | Nothing overhangs. Cap in translucent PETG at 100% infill (infill shows through otherwise); numeral in opaque PETG via a second AMS slot, or a filament change/pause at the numeral's first layer (the top of the cap) |
+| keycaps_1_2, keycaps_3_4 | Flange down (the link is the first 0.5 mm on the bed); the numerals are part of the file | Nothing overhangs. Translucent PETG at 100% infill (infill shows through otherwise). Add a filament change at 4.4 mm (the top of the caps; layer 23 at 0.2 mm) to opaque PETG, or paint everything above 4.4 mm in the AMS colour tool, so the numerals print dark |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the D-bore prints vertical |
 | power_plunger | On its side | Short slopes only |
@@ -188,7 +188,7 @@ on import with no change to the shape.
 
 ## Files
 
-- parts/: the 24 printed parts (20, plus the four keycap numerals)
+- parts/: the 20 printed parts
 - xlr_carrier_pcb/: Gerbers for the XLR carrier board (2 layers, 1.6 mm, 23.6 x 20.5 mm)
 - test_coupons/: fit-test sections cut from the real parts, with their own README
 - step/beltpack_final.step: the full assembly, for checking or editing in CAD
