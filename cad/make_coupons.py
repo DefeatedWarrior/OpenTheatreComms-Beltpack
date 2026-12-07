@@ -18,7 +18,8 @@ C = {
  "8_xlr": [("front_shell", piece("front_shell", -45, -12, -40, -27, -40, 2)), ("back_shell", piece("back_shell", -45, -12, -40, -27, -40, 2))],
  "11_top_fix": [("front_shell", piece("front_shell", 20, 31, 42, 52, -10, 2)), ("top_plate", piece("top_plate", 20, 31, 42, 53, -10, 2))],
  "12_end_screw": [("top_plate", piece("top_plate", 40, 53, 44, 53, -14, 0)), ("dial_hood_right", piece("dial_hood_right", 40, 53, 38, 53, -14, 0))],
- "10_belt_lock": [("back_shell", piece("back_shell", 12, 29, 17, 33, -40, -20)), ("belt_plate", piece("belt_plate", 12, 26, 17, 32, -45, -20))],
+ "10_belt_lock": [("back_shell", piece("back_shell", 12, 36, 4, 33, -40, -20)), ("belt_plate", piece("belt_plate", 12, 36, 4, 32, -45, -20))],
+ "13_clip": [("belt_plate", piece("belt_plate", -17, 17, -18, 18, -50, -20)), ("belt_clip", P["belt_clip"])],
  "9_end_bumper": [("front_shell", piece("front_shell", -58, -42, 10, 22.5, -40, 2)), ("back_shell", piece("back_shell", -58, -42, 10, 22.5, -40, 2)),
                   ("tpu_bottom", piece("tpu_bottom", -58, -42, 10, 22.5, -40, 4)), ("dial_cup_left", piece("dial_cup_left", -58, -30.5, 17, 19.5, -40, 2))],
 }

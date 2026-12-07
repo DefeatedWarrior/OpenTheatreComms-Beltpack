@@ -36,6 +36,8 @@ story.append(Paragraph("What you need", H2))
 hw = [["Qty", "Part", "Where"],
       ["4", "M2 heat-set insert, 3 or 4 mm long (3.2 mm hole)", "Front shell: corner posts S2, S4 and the two clamp bosses up high (the main-PCB posts are self-tapping)"],
       ["1", "M3 x 4 heat-set insert (4.2 mm hole)", "Back shell, belt-plate lock, from outside"],
+      ["2", "M4 x 4 heat-set insert (5.6 mm hole)", "Belt plate clip pad, from outside"],
+      ["2", "M4 x 8 button-head screw", "Belt clip (printed, or a 2-hole 5/8 in steel holster clip)"],
       ["5", "M2 x 6 pan-head self-tapping screw", "Main PCB at H1 to H5, straight into the plastic posts"],
             ["2", "M2 x 6 pan-head machine screw", "Clamp screws, back shell into the front inserts (high up)"],
       ["2", "M2 x 12 screw", "S2, S4: back shell into the corner posts"],
@@ -111,8 +113,8 @@ story += step(12, "Battery, belt plate and lanyard", [
     "Feed the cell's wires through the slot in the front of the tray and solder them to the pad board (BAT+, NTC on a 3-wire cell, BAT-); bond the pad board into its recess.",
     "Lead the cell's three wires (26 AWG silicone: red +, NTC, black -) down its front face and out through the three holes in the tray's front, then through the pad board's holes from behind; solder them on the front and trim low. Sit the cell in the tray from the back. Run thin CA or epoxy round the tray's stepped rim, press the lid in until its ridges click and the flange sits flush, and let it set: the pack is sealed.",
     "Push the pack straight into the opening until its side bumps click: the two ribs at its bottom go through the notches under the opening.",
-    "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, pull the pack out by its bottom edge at the finger scoop, push the new one in. The plate's pads hold the pack flush against the spring pins.",
-    "Lanyard: thread it in through the window at the bottom of the belt plate and out under the bar."], "battery.png")
+    "Bolt the belt clip to the belt plate's pad (two M4 x 8 into the inserts). Slide the belt plate up onto the two T rails from below until it stops, then turn the M3 thumb screw in. The rails carry the weight; the screw just stops the plate sliding off. To change the battery: thumb screw out, slide the plate down, pull the pack out by its bottom edge at the finger scoop, push the new one in. The plate's pads hold the pack flush against the spring pins.",
+    "Lanyard: thread it through the window at the bottom left of the belt plate."], "battery.png")
 story += [Paragraph("Final checks", H2)] + bullets([
     "Each front button and talk key clicks on its own; the dials turn freely and don't rub.",
     "USB-C plugs fully home; the headset XLR latches; the power button needs a deliberate press.",

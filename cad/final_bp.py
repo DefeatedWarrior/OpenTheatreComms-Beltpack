@@ -110,7 +110,11 @@ BACK_SCREWS = {"S2": (44.2, -33.0), "S4": (-46.0, -31.5)}   # fit pass: S3 and t
 CLAMPS = [(sx * 15.5, 36.3) for sx in (-1, 1)]   # fit pass: back-to-front clamp screws high up, beside the dial cups (under the top PCB's J1)
 CLAMP_ZJ = -10.0   # where a clamp's back tube meets its front boss: just behind the main PCB, so the front boss is short
 STATUS = [(sx * 45.8, DZ) for sx in (-1, 1)]       # top PCB D5 / D6
-RAIL_X = 10.0
+RAIL_X = 10.0      # (old short top rails, replaced in the belt pass)
+PK_BACK = 2.0      # belt pass: the pack stands 2 mm proud of the case back (room for a 14 mm cell); the belt plate covers it
+BP_IN, BP_OUT = 1.75, 5.5   # belt plate from 1.75 mm (clear of the 1.6 mm TPU bands) to 5.5 mm behind the case back
+RAILS = [(-21.0, -31.3, 31.0), (31.5, -31.3, 18.0)]   # full-length T rails (x, y0, y1): clear of the battery opening and the right dial window
+CLIP_HOLES = [(0.0, -7.95), (0.0, 7.95)]             # belt clip: the 2-hole holster standard, 5/8" (15.9 mm) apart, M4 inserts
 MAIN_PTS = [(-13.0, -36.0), (41.0, -36.0), (41.0, 16.0), (21.0, 16.0), (21.0, 28.5), (-21.0, 28.5),
             (-21.0, 16.0), (-46.5, 16.0), (-46.5, -14.3), (-13.0, -14.3)]
 
@@ -408,11 +412,11 @@ bs_add(cylZ(hx, hy, 2.15, bz(hx, T - 0.01), bz(hx, T) + 2.5))
 for nm, (x, y) in BACK_SCREWS.items():
     seat = end_back_seat(x) if nm in ("S2", "S4") else None
     back_shell = back_shell.cut(cylZ(x, y, 1.15, -50, 0)).cut(cylZ(x, y, 2.1, -50, seat if seat is not None else bz(x) + 1.3))
-for sx in (-1, 1):
-    x = sx * RAIL_X; zb = bz(x)
-    rail = W_(box(x - 1.5, x + 1.5, 19.0, 31.0, zb - 1.0, zb + 0.4)).union(box(x - 2.5, x + 2.5, 19.0, 31.0, zb - 2.0, zb - 1.0))   # rev C: start 3 mm higher, above the taller battery opening
+for x, y0, y1 in RAILS:       # belt pass: full-length T rails the belt plate slides up onto (stem 3 wide to 2 mm out, cap 5 wide 1 mm)
+    zb = bz(x)
+    rail = W_(box(x - 1.5, x + 1.5, y0, y1, zb - 2.0, zb + 0.4)).union(box(x - 2.5, x + 2.5, y0, y1, zb - 3.0, zb - 2.0))
+    rail = rail.cut(W_(box(x - 3, x + 3, y1 - 2.0, y1 + 1, zb - 3.2, zb - 1.9)).cut(Solid.makeCone(3.2, 0.01, 2.0, V(x, y1 - 2.0, zb - 2.0), V(0, 1, 0))))   # lead-in at the top end
     back_shell = back_shell.union(rail)
-back_shell = back_shell.cut(Solid.makeSphere(1.0, V(0, 29.0, bz(0) - 0.3)))      # latch dimple (centre off the surface: a sphere centred on it breaks the boolean)
 log("back shell done")
 # (done last: unions after these cuts failed)
 for x in PK_RIB_X:          # push-in pass: notches under the battery opening for the pack's dock ribs to pass
@@ -467,6 +471,7 @@ for name, sgn in (("tpu_top", 1), ("tpu_bottom", -1)):
             xr = (sx * BUMP_X, sx * (W + 5))
             cap = cap.union(ring.intersect(box(*xr, -(H / 2 - CAP_H) - 0.01, WIN_Y0 + 1.0, -120, 20)))
             cap = cap.union(W_(B0).cut(plan_solid(1.2 - SKIN)).intersect(box(*xr, WIN_Y0, WIN_Y0 + 1.0, -120, 20)))
+    if sgn < 0: cap = cap.cut(pack_clear)     # belt pass: the pack stands 2 mm proud of the back, through the bottom band
     add(name, cap, TPU, "Enclosure", "TPU top cap" if sgn > 0 else "TPU bottom cap",
         "TPU 95A in the department colour; stretches over the top 7 mm and hides the top screws. Its rim stands 0.8 mm above the keycaps, so a face-down drop lands on TPU." if sgn > 0 else
         "TPU 95A bumper: the bottom band plus a bumper up each round end, hooked over the sill of the dial opening; cut round the XLR nose, its screw heads and the bottom openings, with a hinged flap that plugs the USB-C opening.", True, (0, 72 if sgn > 0 else -50, 0))
@@ -752,7 +757,7 @@ add("xlr_pcb", cp, PCB, "Connectors", "XLR carrier PCB",
 # ================================================================= battery pack
 log("pack")
 px0, px1, py0, py1, pz = PACK
-pk = W_(B0).intersect(box(px0, px1, py0, py1, pz, -60))
+pk = W_(arc_shell(R_B - PK_BACK, R_B + 60)).intersect(box(px0, px1, py0, py1, pz, -60))   # belt pass: 2 mm proud at the back
 PK_DEEP = bz(0.0) + 1.6 - pz      # battery pass: cavity down to 1.6 mm from the case back (was 4.7): 13.5 mm deep, was 10.4
 # hollow pass: the tray is open at the back (it was a closed box, so the cell couldn't go in); a separate 1.6 mm lid closes it
 # flush with the case back, and the belt plate holds the lid in when the pack is fitted
@@ -764,10 +769,10 @@ for x in PACK_WIRE_X: pk = pk.cut(cylZ(x, -15.0, 1.0, pz - 1.3, pz + 1))
 # pack pass: sealed pack. The rim of the tray steps down 0.6 mm at the back face and the lid's flange sits on it, flush with
 # the case back: it locates the lid and gives a real glue face (plus the plug's edges). Two detent ridges hold it while the
 # glue sets.
-pk = pk.cut(W_(axis_cyl(R_B + 0.6)).intersect(box(px0 - 1, px1 + 1, py0 - 1, py1 + 1, -60, 0)))
+pk = pk.cut(W_(axis_cyl(R_B - PK_BACK + 0.6)).intersect(box(px0 - 1, px1 + 1, py0 - 1, py1 + 1, -60, 0)))
 PK_DET = []
 for sxd, xw in ((-1, px0 + 0.8), (1, px1 - 0.8)):
-    xc = xw - sxd * 0.3; zc = Z_AX + math.sqrt((R_B + 1.1) ** 2 - xc ** 2); PK_DET.append((xc, zc))
+    xc = xw - sxd * 0.3; zc = Z_AX + math.sqrt((R_B - PK_BACK + 1.1) ** 2 - xc ** 2); PK_DET.append((xc, zc))
     pk = pk.cut(W_(Solid.makeCylinder(0.55, 5.0, V(xc, (py0 + py1) / 2 - 2.5, zc), V(0, 1, 0))))
 pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
 pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
@@ -783,15 +788,15 @@ for xc, yc, zc in PK_BUMP:                 # side detent bumps, 0.25 mm into the
 from OCP.ShapeFix import ShapeFix_Shape as _SF
 _f = _SF(pk.findSolid().wrapped); _f.Perform(); pk = W_(cq.Shape.cast(_f.Shape()))    # tidy the tolerances (the brep checked invalid)
 add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Pushes straight in (no hooks): the belt plate's pads hold it flush against the spring pins, a small bump each side clicks it in place with the plate off, and two ribs at the bottom hold the dock board down. Pull it out by its bottom edge at the finger scoop. Print front face down.", True, (0, 0, -50))
-lid = W_(B0).intersect(box(px0 + 0.9, px1 - 0.9, py0 + 0.7, py1 - 0.7, -60, 0)).intersect(axis_cyl(R_B + 1.6))
+lid = W_(arc_shell(R_B - PK_BACK, R_B - PK_BACK + 1.6)).intersect(box(px0 + 0.9, px1 - 0.9, py0 + 0.7, py1 - 0.7, -60, 0))
 try: lid = lid.faces(">Z").edges().chamfer(0.4)        # lead-in on the inner edges so it presses in easily
 except Exception as e: print("lid chamfer skipped", e)
-lid = W_(lid.findSolid()).union(W_(B0).intersect(box(px0 + 0.05, px1 - 0.05, py0 + 0.05, py1 - 0.05, -60, 0)).intersect(axis_cyl(R_B + 0.6)))   # flange over the stepped rim
+lid = W_(lid.findSolid()).union(W_(arc_shell(R_B - PK_BACK, R_B - PK_BACK + 0.6)).intersect(box(px0 + 0.05, px1 - 0.05, py0 + 0.05, py1 - 0.05, -60, 0)))   # flange over the stepped rim
 for xc, zc in PK_DET:     # detent ridges into the grooves in the tray's side walls
     lid = lid.union(W_(Solid.makeCylinder(0.5, 4.0, V(xc, (py0 + py1) / 2 - 2.0, zc), V(0, 1, 0))).intersect(box(px0 + 0.5, px1 - 0.5, -H, H, -60, 0)))
 add("battery_lid", lid, (0.24, 0.26, 0.29), "Power", "Battery lid",
     "PETG, curved to the case back: a plug that presses into the back of the tray over the cell, with a 0.6 mm flange over the tray's stepped rim, flush with the case back. Two ridges click into the side walls to hold it while the glue (thin CA or epoxy on the step and the plug's edges) sets: a sealed pack. Print flange face down.", True, (0, 0, -70))
-add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 14.5, pz - 2.5)).edges().fillet(0.8), CELL, "Power", "124050 Li-ion cell", "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.", False, (0, 0, -50))
+add("cell", W_(box(px0 + 1.0, px1 - 1.0, py0 + 0.7, py1 - 0.7, pz - 16.5, pz - 2.5)).edges().fillet(0.8), CELL, "Power", "14 x 40 x 50 Li-ion cell", "1S 3.7 V, up to 14 x 40 x 50 mm (belt pass: the pack is 2 mm deeper; a 124050 still fits with a 2 mm foam pad behind it), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.", False, (0, 0, -50))
 lid = W_(box(0.0, 24.0, -19.0, -11.0, pz - 0.8, pz))
 for x in (6.0, 12.0, 18.0): lid = lid.cut(cylZ(x, -15.0, 1.5, pz - 0.05, pz + 1))
 add("pack_lid_pcb", lid, PCB, "Power", "Pack pad board", "0.8 mm FR4, 3 pads (BAT+, NTC, BAT-) for the beltpack's spring pins.", False, (0, 0, -50))
@@ -841,24 +846,43 @@ hx, hy = MAIN_HOLES["H1"]
 post = W_(cylZ(hx, hy, 3.3, bz(hx, T) + 0.5, MZ0 - 0.1)).cut(cylZ(hx, hy, 2.25, bz(hx, T) - 1, MZ0 + 1))
 add("h1_post", post, (0.24, 0.26, 0.29), "Hardware", "H1 post", "PETG tube 6.6 mm OD, printed standing on end: pushes onto the stub on the back wall and presses the main PCB down round H1's screw head when the case closes (replaces the M2 x 18 standoff and screw S3).", True, (0, 0, -12))
 
-# ================================================================= belt plate
-BP = 0.0
-pl = W_(arc_shell(R_B - 6.6, R_B - 0.6)).intersect(box(-25, 25, -31.2 + BP, 31 + BP, -80, 0)).edges("|Z").fillet(4.0)   # sealing pass: 2.2 mm longer, for the lanyard bar
-for sx in (-1, 1): pl = pl.cut(box(sx * 15.5, sx * 20.5, -26 + BP, 13 + BP, -80, 0))
-pl = pl.cut(W_(arc_shell(R_B - 4.1, R_B)).intersect(box(-15.5, 15.5, -26 + BP, 13 + BP, -80, 0)))
-for sx in (-1, 1):
-    x = sx * RAIL_X; zb = bz(x)
-    pl = pl.cut(box(x - 1.7, x + 1.7, 18.8, 32 + BP, zb - 1.0, zb + 2)).cut(box(x - 2.7, x + 2.7, 18.8, 32 + BP, zb - 2.2, zb - 0.9))
-pl = pl.cut(box(-5.5, -4.0, 22.0 + BP, 32 + BP, -80, 0)).cut(box(4.0, 5.5, 22.0 + BP, 32 + BP, -80, 0))
-pl = pl.union(Solid.makeSphere(0.8, V(0, 29.0 + BP, bz(0) - 0.6)))
-for x, y in ((-8.0, -20.0), (8.0, -20.0), (-8.0, 6.0), (8.0, 6.0)):     # push-in pass: pads in the belt relief stop the pack flush (0.1 mm)
-    pl = pl.union(W_(arc_shell(R_B - 4.2, R_B - 0.1)).intersect(cylZ(x, y, 3.0, -80, 0)))
-# lanyard: a 14 x 3.6 mm window with a bar under it; relieved behind the bar so a cord or strap goes in the window and out underneath
-pl = pl.cut(box(-7.0, 7.0, -28.6, -25.0, -80, 0)).cut(W_(arc_shell(R_B - 3.0, R_B)).intersect(box(-7.0, 7.0, -32, -28.5, -80, 0)))
-# lock: M3 thumb screw (head up to 8 mm x 3.5 mm) in a recess, through the plate into the insert in the back shell
-bx_, by_ = BLOCK
-pl = pl.cut(cylZ(bx_, by_, 1.7, -60, 0)).cut(W_(cylZ(bx_, by_, 4.3, -60, 0)).cut(axis_cyl(R_B - 3.1)))
-add("belt_plate", pl, PLATE, "Enclosure", "Belt plate", "PETG. Slides up onto the rails until the tongue clicks, then an M3 thumb screw locks it; doubles as the battery door, so the pack can't come out in a drop. Belt slots take up to 38 mm; lanyard bar at the bottom.", True, (0, 0, -76))
+# ================================================================= belt plate (belt pass)
+# 3.75 mm PETG, 1.75 mm off the case back so it clears the TPU bands as it slides up two full-length T rails; a 0.35 mm pocket
+# takes the pack (2 mm proud) and holds it 0.1 mm off; the M3 thumb screw locks it. A pad on the outside carries two M4
+# inserts 15.9 mm apart for a standard 2-hole steel holster clip, or the printed clip below on the same screws.
+pl = W_(arc_shell(R_B - BP_OUT, R_B - BP_IN)).intersect(box(-25.0, 35.5, -34.5, 31.0, -80, 0)).edges("|Z").fillet(4.0)
+pl = pl.cut(W_(arc_shell(R_B - PK_BACK - 0.1, R_B)).intersect(box(px0 - 0.6, px1 + 0.6, -40, 40, -80, 0)))   # pack channel, full length so it slides past the pack
+for x, y0, y1 in RAILS:        # T slots, open at the top (the plate slides up from below; the rails' bottom ends stop it)
+    zb = bz(x)
+    pl = pl.cut(box(x - 1.7, x + 1.7, y0 - 0.3, 40, zb - 2.1, zb + 1)).cut(box(x - 2.7, x + 2.7, y0 - 0.3, 40, zb - 3.25, zb - 2.0))
+bx_, by_ = BLOCK               # lock: M3 x 6 thumb screw in a recess, a spacer boss behind so it can't bend the plate
+pl = pl.union(W_(arc_shell(R_B - BP_IN - 0.01, R_B - 0.1)).intersect(cylZ(bx_, by_, 3.5, -80, 0)))
+pl = pl.cut(cylZ(bx_, by_, 1.7, -80, 0)).cut(W_(cylZ(bx_, by_, 4.3, -80, 0)).cut(axis_cyl(R_B - BP_OUT + 2.3)))
+# lanyard: a 6 x 4 mm window with a bar under it, at the bottom left (clear of the pack)
+pl = pl.cut(box(-23.0, -16.0, -30.0, -26.0, -80, 0))
+# clip pad: 2.5 mm proud, 32 x 34, with two M4 x 4 insert holes (5.6 mm, 5 mm deep)
+CLIP_Z = Z_AX + (R_B - BP_OUT - 2.5)          # the pad's outer face, at x = 0
+pad = W_(box(-16.0, 16.0, -17.0, 17.0, CLIP_Z, Z_AX + R_B - BP_OUT + 0.5)).intersect(axis_cyl(R_B - BP_OUT + 0.6)).edges("|Z").fillet(3.0)
+pl = pl.union(pad)
+for x, y in CLIP_HOLES: pl = pl.cut(cylZ(x, y, 2.8, CLIP_Z - 1, CLIP_Z + 5.0))
+add("belt_plate", pl, PLATE, "Enclosure", "Belt plate", "PETG, 3.75 mm, slides up two full-length T rails and locks with the M3 x 6 thumb screw; doubles as the battery door and holds the pack flush against the spring pins. The pad on the outside has two M4 x 4 heat-set inserts 15.9 mm (5/8 in) apart for a standard 2-hole steel holster clip (fits 1.75 in belts) or the printed clip. Lanyard window bottom left. Print outside face down.", True, (0, 0, -30))
+
+# printed belt clip on the same two M4 screws: 25 mm wide, 3.5 mm thick, takes belts up to 45 mm wide and 4.5 mm thick
+CW, CT_, CG = 25.0, 3.5, 5.0
+zb0 = CLIP_Z                       # base sits on the pad
+yb0, ybend = -15.0, 46.0
+base = W_(box(-CW / 2, CW / 2, yb0, ybend, zb0 - CT_, zb0))
+zc_ = zb0 - CT_ - CG / 2
+bend = W_(cq.Solid.makeCylinder(CG / 2 + CT_, CW, V(-CW / 2, ybend, zc_), V(1, 0, 0))).cut(cq.Solid.makeCylinder(CG / 2, CW + 2, V(-CW / 2 - 1, ybend, zc_), V(1, 0, 0))).intersect(box(-CW, CW, ybend, ybend + 10, -90, 0))
+leg = W_(box(-CW / 2, CW / 2, -3.0, ybend, zc_ - CG / 2 - CT_, zc_ - CG / 2))
+lip = W_(box(-CW / 2, CW / 2, 1.0, 5.0, zc_ - CG / 2 - 0.01, zc_ - CG / 2 + 1.2))      # retention lip: pinches the belt below its bottom edge
+tip = W_(box(-CW / 2, CW / 2, -3.0, 1.0, zc_ - CG / 2 - 0.01, zc_ - CG / 2 + 3)).cut(  # flared tip for easy entry
+    cq.Workplane("YZ").polyline([(-3.0, zc_ - CG / 2 - 0.02), (-3.0, zc_ - CG / 2 + 3.1), (1.0, zc_ - CG / 2 + 3.1)]).close().extrude(CW + 2, both=True))
+clip = base.union(bend).union(leg).union(lip).union(tip)
+for x, y in CLIP_HOLES:
+    clip = clip.cut(cylZ(x, y, 2.25, zb0 - 10, zb0 + 1)).cut(cylZ(x, y, 4.1, zb0 - 20, zb0 - CT_ + 1.6))   # M4 clearance, counterbore for the head
+    clip = clip.cut(cylZ(x, y, 4.6, zb0 - 30, zc_ - CG / 2 + 0.01)) if y > -3.0 else clip                  # screwdriver access through the leg
+add("belt_clip", clip, (0.12, 0.12, 0.13), "Enclosure", "Printed belt clip", "PETG (nylon or PC if you have it), on the plate's two M4 inserts with M4 x 8 button-head screws, interchangeable with a 2-hole steel holster clip. Hooks over belts up to 45 mm wide, 4.5 mm thick; the lip below the belt keeps it on. Print on its side (one 25 mm face down) so the layers run round the bend.", True, (0, 0, -45))
 
 # ================================================================= export
 log("export", len(PARTS), "parts")

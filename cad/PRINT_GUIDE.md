@@ -7,7 +7,20 @@ your printer before you print the full parts.
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
 
-## Push-in battery (latest)
+## Belt plate and clip (latest)
+
+- **New belt plate:** 3.75 mm thick, it slides up two full-length T rails (left x -21 and right x 31.5; the right one stops
+  under the dial window) from below until the rails' bottom ends stop it, and the M3 x 6 thumb screw keeps it from sliding
+  back off. The rails carry the weight, not the screw. It rides 1.75 mm off the case back so it clears the TPU bands.
+- **Belt clip:** a pad on the outside has two M4 x 4 heat-set inserts 15.9 mm (5/8 in) apart, the common 2-hole holster
+  clip pattern (e.g. QuickClip Pro Hybrid or a Hazmat Tough Clip: 25 mm wide, for belts up to 45 mm). Or print belt_clip
+  (PETG; nylon or PC if you have it) and bolt it to the same holes with M4 x 8 button heads. Print the clip on its side.
+- **2 mm more battery:** the pack stands 2 mm proud of the case back (the plate has a channel for it), so the cell space is
+  14 x 40.4 x 50.2 mm. A 124050 still fits with a 2 mm foam pad behind it.
+- **Lanyard:** a window at the plate's bottom left.
+- Reprint belt_plate, belt_clip, back_shell (the rails), battery_pack, battery_lid and tpu_bottom.
+
+## Push-in battery
 
 - **The pack pushes straight in now.** No hooks or snap tooth (they meant hinging it in top-first, and it couldn't seat
   pushed straight). The belt plate has four pads that hold the pack flush against the spring pins (at their 4.0 mm working
@@ -169,7 +182,7 @@ short bridges and slopes, listed below.
 
 - **Translucent PETG** (natural or clear): keycaps_1_2 and keycaps_3_4
 - **Opaque PETG** (black reads best, lit or unlit): the keycap numerals, by a filament change at 4.4 mm
-- **PETG:** front shell, back shell, top plate, both dial cups, both dial hoods, battery pack and its lid, belt plate, H1 post, dial
+- **PETG:** front shell, back shell, top plate, belt clip, both dial cups, both dial hoods, battery pack and its lid, belt plate, H1 post, dial
   hubs, power plunger, front_buttons (the Back/Function/Menu strip)
 - **TPU 95A:** tpu_top (top cap), tpu_bottom (bottom cap with the end bumpers and USB flap), knob_left, knob_right (dial tyres)
 
@@ -184,8 +197,9 @@ short bridges and slopes, listed below.
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
 | battery_pack | Front face down (open back up) | The pad-board recess and wire holes are on the bed side; nothing overhangs |
 | battery_lid | Flange (outer) face down | Nothing overhangs |
+| belt_clip | On its side (a 25 mm face down) | So the layers run round the bend; 5 walls, 50% infill |
 | h1_post | Standing on end | A plain tube: nothing overhangs |
-| belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |
+| belt_plate | Outside face (the clip pad) down | The T slots are 5.4 mm wide bridges over the stems; the pack channel is open-faced |
 | keycaps_1_2, keycaps_3_4 | Flange down (the link is the first 0.5 mm on the bed); the numerals are part of the file | Nothing overhangs. Translucent PETG at 100% infill (infill shows through otherwise). Add a filament change at 4.4 mm (the top of the caps; layer 23 at 0.2 mm) to opaque PETG, or paint everything above 4.4 mm in the AMS colour tool, so the numerals print dark |
 | front_buttons | Back down (flat on the bed), symbols up | The links are the first 0.5 mm on the bed; the only overhangs are the 4 mm switch pockets in the back. For coloured symbols on an AMS, change filament at 4.2 mm: every symbol's floor is on that layer (0.2 mm layers), so everything up to 4.2 mm is the symbol colour and the button tops above it the main colour |
 | hub_left, hub_right | Big flat end down | Nothing overhangs; the D-bore prints vertical |
@@ -204,6 +218,8 @@ on import with no change to the shape.
 - 2 x M2 x 12 screws for those two (S2 and S4, both at the bottom corners, under the TPU bumpers)
 - 2 x M2 heat-set inserts and 2 x M2 x 6 pan-head screws for the high clamp screws (inserts in the front bosses, screws from the back)
 - 4 x M2 x 5 pan-head self-tapping screws, sideways through the front and back walls into the top plate's lugs, under the TPU cap's side band
+- 2 x M4 x 4 heat-set inserts (5.6 mm hole) for the belt clip pad, and 2 x M4 x 8 button-head screws
+- A 2-hole steel holster clip with 5/8 in (15.9 mm) hole spacing (optional: the printed belt_clip uses the same holes)
 - 1 x M3 x 6 knurled thumb screw, head no more than 8 mm across and 3.5 mm tall, for the belt plate lock (an M3 x 6 pan-head
   screw works too, with a screwdriver). No longer than 6 mm
 - About 120 mm of 1 mm silicone cord for the joint seal (two lengths, one up each end)

@@ -2,7 +2,7 @@
  "envelope": [
   109.56,
   94.83,
-  39.77
+  52.32
  ],
  "slope": {
   "y0": 51.5,
@@ -76,12 +76,12 @@
    "bbox": [
     -53.061286441209745,
     -39.173763384206076,
-    -32.18763890743879,
+    -34.27303411563519,
     53.06128644120976,
     49.38799303967643,
     -10.04892345747212
    ],
-   "volume": 18627.6
+   "volume": 19655.1
   },
   {
    "name": "top_plate",
@@ -142,12 +142,12 @@
    "bbox": [
     -54.76916689837052,
     -40.80876053375274,
-    -33.75198466116236,
+    -33.737357011546614,
     54.783541996012225,
-    21.199111172954627,
+    21.19132427774765,
     2.2913242777476417
    ],
-   "volume": 14145.2
+   "volume": 14002.0
   },
   {
    "name": "knob_left",
@@ -1440,12 +1440,12 @@
    "bbox": [
     -13.95124272998845,
     -36.20021245028259,
-    -30.801116259032852,
+    -32.48657723390949,
     29.151242729988457,
-    18.158915833937783,
-    -13.799999899999882
+    18.15921210708587,
+    -13.799999899999898
    ],
-   "volume": 4224.6
+   "volume": 4486.3
   },
   {
    "name": "battery_lid",
@@ -1460,20 +1460,20 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -13.411035164488835,
-    -33.311035164488835,
-    -31.081214246187255,
-    28.611035164488833,
-    18.111035164488833,
-    -28.34643289995012
+    -13.411342648745814,
+    -33.311342648745814,
+    -33.08666146617971,
+    28.61134264874581,
+    18.11134264874581,
+    -30.3461644744505
    ],
-   "volume": 3289.4
+   "volume": 3289.2
   },
   {
    "name": "cell",
-   "label": "124050 Li-ion cell",
+   "label": "14 x 40 x 50 Li-ion cell",
    "group": "Power",
-   "desc": "1S 3.7 V about 3000 mAh 124050 (12 x 40 x 50), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.",
+   "desc": "1S 3.7 V, up to 14 x 40 x 50 mm (belt pass: the pack is 2 mm deeper; a 124050 still fits with a 2 mm foam pad behind it), stood on end, with protection board, pushed to the back of the tray; its leads (26 AWG silicone) run down its front face in the 1.5 mm in front of it to the pad board's holes. A 3-wire cell's 10k NTC goes to the pack's NTC pad.",
    "explode": [
     0,
     0,
@@ -1484,12 +1484,12 @@
    "bbox": [
     -12.401901719937085,
     -32.60190171993708,
-    -28.30190171993709,
+    -30.30190171993709,
     27.60190171993709,
     17.401901719937094,
     -16.298098280062913
    ],
-   "volume": 23944.6
+   "volume": 27943.6
   },
   {
    "name": "pack_lid_pcb",
@@ -1715,23 +1715,45 @@
    "name": "belt_plate",
    "label": "Belt plate",
    "group": "Enclosure",
-   "desc": "PETG. Slides up onto the rails until the tongue clicks, then an M3 thumb screw locks it; doubles as the battery door, so the pack can't come out in a drop. Belt slots take up to 38 mm; lanyard bar at the bottom.",
+   "desc": "PETG, 3.75 mm, slides up two full-length T rails and locks with the M3 x 6 thumb screw; doubles as the battery door and holds the pack flush against the spring pins. The pad on the outside has two M4 x 4 heat-set inserts 15.9 mm (5/8 in) apart for a standard 2-hole steel holster clip (fits 1.75 in belts) or the printed clip. Lanyard window bottom left. Print outside face down.",
    "explode": [
     0,
     0,
-    -76
+    -30
    ],
    "printed": true,
    "price": null,
    "bbox": [
-    -25.05511560298116,
-    -31.25511560298116,
-    -37.45027610147939,
-    25.05511560298116,
-    31.055115602981164,
-    -29.799131267575028
+    -25.121060455606198,
+    -34.6210604556062,
+    -38.000903643911386,
+    35.6210604556062,
+    31.121060455606198,
+    -31.99272773596603
    ],
-   "volume": 11592.3
+   "volume": 15062.2
+  },
+  {
+   "name": "belt_clip",
+   "label": "Printed belt clip",
+   "group": "Enclosure",
+   "desc": "PETG (nylon or PC if you have it), on the plate's two M4 inserts with M4 x 8 button-head screws, interchangeable with a 2-hole steel holster clip. Hooks over belts up to 45 mm wide, 4.5 mm thick; the lip below the belt keeps it on. Print on its side (one 25 mm face down) so the layers run round the bend.",
+   "explode": [
+    0,
+    0,
+    -45
+   ],
+   "printed": true,
+   "price": null,
+   "bbox": [
+    -12.50186500799511,
+    -15.000000100000015,
+    -50.00186500799511,
+    12.50186500799511,
+    52.00000010000001,
+    -37.99813499200489
+   ],
+   "volume": 10599.6
   }
  ],
  "top_parts": [
