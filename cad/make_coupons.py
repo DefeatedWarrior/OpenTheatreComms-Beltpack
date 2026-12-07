@@ -10,7 +10,7 @@ C = {
  "1_keys":   [("top_plate", piece("top_plate", -48, -16, 43, 55, -33, 1)), ("keycaps_3_4", P["keycaps_3_4"])],
  "2_buttons":[("front_shell", piece("front_shell", -27, 5, 7, 28.5, -10, 1)), ("front_buttons", P["front_buttons"])],
  "3_dial":   [("dial_cup_right", P["dial_cup_right"]), ("dial_hood_right", P["dial_hood_right"]), ("knob_right", P["knob_right"]), ("hub_right", P["hub_right"])],
- "4_pack_snap": [("back_shell", piece("back_shell", 0, 26, -37, -22, -40, 0)), ("battery_pack", piece("battery_pack", 0, 26, -37, -22, -40, 0))],
+ "4_pack_fit": [("back_shell", piece("back_shell", -16, 31, -40, -2, -40, -24)), ("battery_pack", piece("battery_pack", -16, 31, -40, -2, -40, -24))],
  "5_dock_pocket": [("back_shell", piece("back_shell", 3, 31, -40, -34, -32, -13)), ("front_shell", piece("front_shell", 3, 31, -40, -34, -32, -13))],
  "6_tpu_corner": [("front_shell", piece("front_shell", 28, 56, -40, -29, -40, 2)), ("back_shell", piece("back_shell", 28, 56, -40, -29, -40, 2)),
                   ("tpu_bottom", piece("tpu_bottom", 28, 56, -43, -29, -40, 3))],

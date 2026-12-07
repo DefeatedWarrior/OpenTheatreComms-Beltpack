@@ -7,7 +7,16 @@ your printer before you print the full parts.
 **No part needs supports.** Every overhang was checked (faces steeper than 45 degrees that aren't on the bed); what's left is
 short bridges and slopes, listed below.
 
-## Enclosed screws (latest)
+## Push-in battery (latest)
+
+- **The pack pushes straight in now.** No hooks or snap tooth (they meant hinging it in top-first, and it couldn't seat
+  pushed straight). The belt plate has four pads that hold the pack flush against the spring pins (at their 4.0 mm working
+  height), a small bump each side clicks into a dimple so it can't drop out with the plate off, and the two ribs that hold
+  the dock board down run back to the pack's back face through notches under the opening. A finger scoop under the
+  opening (hidden by the belt plate) lets you pull it out by its bottom edge. Reprint battery_pack, back_shell and
+  belt_plate; the glued lid is unchanged.
+
+## Enclosed screws
 
 - **No screws at the top edge any more.** The top plate's edge is chamfered and covered by the TPU cap, so a counterbore
   there always broke out. Now:
@@ -173,7 +182,7 @@ short bridges and slopes, listed below.
 | top_plate | Face down | Shallow OLED recess and short slopes only |
 | dial_cup_left, dial_cup_right | Floor down | Nothing overhangs |
 | dial_hood_left, dial_hood_right | Floor down (rim up) | A 0.4 mm ledge at the board edge only |
-| battery_pack | Front face down (open back up) | The pad-board recess and wire holes are on the bed side; the hooks are 2 mm ledges |
+| battery_pack | Front face down (open back up) | The pad-board recess and wire holes are on the bed side; nothing overhangs |
 | battery_lid | Flange (outer) face down | Nothing overhangs |
 | h1_post | Standing on end | A plain tube: nothing overhangs |
 | belt_plate | Standing on its bottom edge | Bridges of 6.5 mm and 14 mm (the lanyard window); the thumb-screw recess is a short arch |

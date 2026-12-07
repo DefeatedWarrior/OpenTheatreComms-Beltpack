@@ -244,6 +244,8 @@ for x, _ in DOCK_PADS: shell = shell.cut(cylY(x, DOCK_PZ, 1.7, -H / 2 - 1, DOCK_
 # --- battery opening (pack is the back face there)
 px0, px1, py0, py1, pz = PACK
 pack_clear = box(px0 - PK_CLR, px1 + PK_CLR, py0 - PK_CLR, py1 + PK_CLR, pz + PK_CLR, -60)
+PK_RIB_X = (9.0, 24.5)      # push-in pass: the pack's dock-board ribs
+PK_BUMP = [(x_ - sxb * 0.45, (py0 + py1) / 2, bz(x_, T / 2)) for x_, sxb in ((px0, -1), (px1, 1))]   # side detent bumps
 shell = shell.cut(pack_clear)
 log("shell done")
 
@@ -413,6 +415,13 @@ for sx in (-1, 1):
 back_shell = back_shell.cut(Solid.makeSphere(1.0, V(0, 29.0, bz(0) - 0.3)))      # latch dimple (centre off the surface: a sphere centred on it breaks the boolean)
 log("back shell done")
 # (done last: unions after these cuts failed)
+for x in PK_RIB_X:          # push-in pass: notches under the battery opening for the pack's dock ribs to pass
+    back_shell = back_shell.cut(box(x - 1.0, x + 1.0, DOCK_Y0 + 0.65, PACK[2], -60, bz(x, T) + 0.6), clean=False)
+for xc, yc, zc in PK_BUMP:  # dimples for the pack's side bumps
+    back_shell = back_shell.cut(Solid.makeSphere(1.15, V(xc, yc, zc)), clean=False)
+# finger scoop under the opening's bottom edge (under the belt plate), to pull the pack out by its bottom edge
+_sx0, _sx1 = 0.0, 16.0
+back_shell = back_shell.cut(W_(Solid.makeCylinder(2.2, _sx1 - _sx0, V(_sx0, PACK[2] - PK_CLR, bz(8.0, -SKIN)), V(1, 0, 0))), clean=False)
 for x, sd in TOP_FIX:      # enclosed pass: clearance hole through the wall at TF_Y, pan head in a 1.3 mm counterbore on the outside
     if sd == "f":
         front_shell = front_shell.cut(cylZ(x, TF_Y, 1.15, fz(x) - T - 1, 5), clean=False).cut(cylZ(x, TF_Y, 2.05, fz(x) + SKIN - 1.3, 5), clean=False)   # clean=False: the unify step wrecked these
@@ -762,12 +771,18 @@ for sxd, xw in ((-1, px0 + 0.8), (1, px1 - 0.8)):
     pk = pk.cut(W_(Solid.makeCylinder(0.55, 5.0, V(xc, (py0 + py1) / 2 - 2.5, zc), V(0, 1, 0))))
 pk = pk.cut(box(21.4, 29.6, py0 - 1, -30.6, pz + 1, pz - 0.6))      # relief for the main PCB's dock socket J12
 pk = pk.cut(box(0.0 - 0.2, 24.0 + 0.2, -19.2, -10.8, pz - 0.85, pz + 1))   # pad board recess
-for x in (2.0, 15.0):                       # top hooks under the back shell edge
-    pk = pk.union(box(x - 3, x + 3, py1 - 0.6, py1 + 2.2, bz(x, T) + 0.4, bz(x, T) + 1.4))      # battery pass: start at the cavity's edge
-pk = pk.union(box(10.0, 16.0, py0 - 2.2, py0 + 0.6, bz(13.0, T) + 0.4, bz(13.0, T) + 1.4))   # bottom snap tooth
-for x in (9.0, 24.5):                      # two ribs hold the dock contact board down when the pack is in (dock pass: behind its socket)
-    pk = pk.union(box(x - 0.8, x + 0.8, DOCK_Y0 + 0.85, py0 + 0.5, -26.0, -21.5))
-add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.", True, (0, 0, -50))
+# push-in pass: no hooks or snap tooth. The pack pushes straight in; the belt plate's pads stop it flush (spring pins at
+# their 4.0 mm working height) and a small bump each side clicks into a dimple so it doesn't drop out with the plate off.
+for x in PK_RIB_X:                         # two ribs hold the dock contact board down; they run back to the pack's back face
+    # 0.1 mm above the floor so it slides in over it; the board (0.2 mm below the floor) can lift 0.3 mm at most, then it's held
+    rib = W_(box(x - 0.8, x + 0.8, -H / 2 + T + 0.1, py0 + 0.5, -60, -21.5)).cut(box(x - 1, x + 1, py0, py0 + 1, -60, pz - 13.0))
+    pk = pk.union(rib.intersect(B0))       # the rear part runs back under the pack, through a notch, to its back face
+for xc, yc, zc in PK_BUMP:                 # side detent bumps, 0.25 mm into the opening's sides, in the back wall's thickness
+    side = box(px0 - 2, px0 + 0.4, -H, H, -60, 0) if xc < 0 else box(px1 - 0.4, px1 + 2, -H, H, -60, 0)
+    pk = pk.union(W_(Solid.makeSphere(1.0, V(xc, yc, zc))).intersect(side))
+from OCP.ShapeFix import ShapeFix_Shape as _SF
+_f = _SF(pk.findSolid().wrapped); _f.Perform(); pk = W_(cq.Shape.cast(_f.Shape()))    # tidy the tolerances (the brep checked invalid)
+add("battery_pack", pk, (0.24, 0.26, 0.29), "Power", "Battery pack", "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Pushes straight in (no hooks): the belt plate's pads hold it flush against the spring pins, a small bump each side clicks it in place with the plate off, and two ribs at the bottom hold the dock board down. Pull it out by its bottom edge at the finger scoop. Print front face down.", True, (0, 0, -50))
 lid = W_(B0).intersect(box(px0 + 0.9, px1 - 0.9, py0 + 0.7, py1 - 0.7, -60, 0)).intersect(axis_cyl(R_B + 1.6))
 try: lid = lid.faces(">Z").edges().chamfer(0.4)        # lead-in on the inner edges so it presses in easily
 except Exception as e: print("lid chamfer skipped", e)
@@ -836,6 +851,8 @@ for sx in (-1, 1):
     pl = pl.cut(box(x - 1.7, x + 1.7, 18.8, 32 + BP, zb - 1.0, zb + 2)).cut(box(x - 2.7, x + 2.7, 18.8, 32 + BP, zb - 2.2, zb - 0.9))
 pl = pl.cut(box(-5.5, -4.0, 22.0 + BP, 32 + BP, -80, 0)).cut(box(4.0, 5.5, 22.0 + BP, 32 + BP, -80, 0))
 pl = pl.union(Solid.makeSphere(0.8, V(0, 29.0 + BP, bz(0) - 0.6)))
+for x, y in ((-8.0, -20.0), (8.0, -20.0), (-8.0, 6.0), (8.0, 6.0)):     # push-in pass: pads in the belt relief stop the pack flush (0.1 mm)
+    pl = pl.union(W_(arc_shell(R_B - 4.2, R_B - 0.1)).intersect(cylZ(x, y, 3.0, -80, 0)))
 # lanyard: a 14 x 3.6 mm window with a bar under it; relieved behind the bar so a cord or strap goes in the window and out underneath
 pl = pl.cut(box(-7.0, 7.0, -28.6, -25.0, -80, 0)).cut(W_(arc_shell(R_B - 3.0, R_B)).intersect(box(-7.0, 7.0, -32, -28.5, -80, 0)))
 # lock: M3 thumb screw (head up to 8 mm x 3.5 mm) in a recess, through the plate into the insert in the back shell

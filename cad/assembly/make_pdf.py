@@ -110,8 +110,8 @@ story += step(11, "TPU caps", [
 story += step(12, "Battery, belt plate and lanyard", [
     "Feed the cell's wires through the slot in the front of the tray and solder them to the pad board (BAT+, NTC on a 3-wire cell, BAT-); bond the pad board into its recess.",
     "Lead the cell's three wires (26 AWG silicone: red +, NTC, black -) down its front face and out through the three holes in the tray's front, then through the pad board's holes from behind; solder them on the front and trim low. Sit the cell in the tray from the back. Run thin CA or epoxy round the tray's stepped rim, press the lid in until its ridges click and the flange sits flush, and let it set: the pack is sealed.",
-    "Hook the pack in at the top, then press the bottom until it snaps.",
-    "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, unclip the pack.",
+    "Push the pack straight into the opening until its side bumps click: the two ribs at its bottom go through the notches under the opening.",
+    "Slide the belt plate up the rails until the tongue clicks, then turn the M3 thumb screw in. To change the battery: thumb screw out, slide the plate down, pull the pack out by its bottom edge at the finger scoop, push the new one in. The plate's pads hold the pack flush against the spring pins.",
     "Lanyard: thread it in through the window at the bottom of the belt plate and out under the bar."], "battery.png")
 story += [Paragraph("Final checks", H2)] + bullets([
     "Each front button and talk key clicks on its own; the dials turn freely and don't rub.",

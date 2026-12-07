@@ -81,7 +81,7 @@
     49.38799303967643,
     -10.04892345747212
    ],
-   "volume": 18690.0
+   "volume": 18627.6
   },
   {
    "name": "top_plate",
@@ -1429,7 +1429,7 @@
    "name": "battery_pack",
    "label": "Battery pack",
    "group": "Power",
-   "desc": "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Hooks at the top, snap at the bottom; the belt plate locks it in. Print front face down.",
+   "desc": "Printed tray, open at the back: the cell goes in from behind and its three leads through 2 mm holes in the front wall, straight into the pad board's plated holes. Cell space 40.4 x 50.2 x 13.5 mm (12 mm cell plus 1.5 mm for the leads). Stepped rim for the glued lid. Pushes straight in (no hooks): the belt plate's pads hold it flush against the spring pins, a small bump each side clicks it in place with the plate off, and two ribs at the bottom hold the dock board down. Pull it out by its bottom edge at the finger scoop. Print front face down.",
    "explode": [
     0,
     0,
@@ -1438,14 +1438,14 @@
    "printed": true,
    "price": null,
    "bbox": [
-    -13.458915833937782,
-    -36.450000100000004,
-    -30.4811386740962,
-    28.658915833937783,
-    20.300000100000005,
-    -13.799999899999973
+    -13.95124272998845,
+    -36.20021245028259,
+    -30.801116259032852,
+    29.151242729988457,
+    18.158915833937783,
+    -13.799999899999882
    ],
-   "volume": 4226.5
+   "volume": 4224.6
   },
   {
    "name": "battery_lid",
@@ -1731,7 +1731,7 @@
     31.055115602981164,
     -29.799131267575028
    ],
-   "volume": 11139.8
+   "volume": 11592.3
   }
  ],
  "top_parts": [
